@@ -111,6 +111,16 @@ const getTotalByRange = async (startDate: Date, endDate: Date, groupId?: string)
     });
 }
 
+// Expense total per month (by dueDate) for dueDate in [startDate, endDate). One row per month that has expenses.
+// month is "YYYY-MM". The sum stays a Decimal: no float math. Parameters are bound by $queryRaw (no SQL injection).
+const getMonthlyTotals = async (groupId: string, startDate: Date, endDate: Date) => {
+    return await prisma.$queryRaw<{ month: string, total: Prisma.Decimal }[]>`
+        SELECT to_char(date_trunc('month', "dueDate"), 'YYYY-MM') AS "month", SUM("amount") AS "total"
+        FROM "Expense"
+        WHERE "groupId" = ${groupId} AND "dueDate" >= ${startDate} AND "dueDate" < ${endDate}
+        GROUP BY 1`;
+}
+
 // deleteMany with groupId: deletes nothing if the expense belongs to another group. Returns how many were deleted.
 const remove = async (id: string, groupId: string) => {
     const result = await prisma.expense.deleteMany({
@@ -129,4 +139,4 @@ const countByCategorySince = async (groupId: string, since: Date) => {
     });
 }
 
-export default { create, createMany, getByRangeAndTitle, getByTitle, getSummarizedByRange, getByIdInGroup, getTotalByRange, update, remove, countByCategorySince };
+export default { create, createMany, getByRangeAndTitle, getByTitle, getSummarizedByRange, getByIdInGroup, getTotalByRange, getMonthlyTotals, update, remove, getLatestByTitleInGroup, countByCategorySince };
