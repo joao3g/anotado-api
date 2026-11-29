@@ -119,6 +119,24 @@ const getByMonth = async (req: Request, res: Response) => {
     }
 }
 
+// Carryover ("saldo anterior") into the month of :date. Money as strings.
+const getCarryover = async (req: Request, res: Response) => {
+    try {
+        if (!req.user) return res.status(401).json({ message: "Authentication failed!" });
+
+        const parsed = incomeSchema.getByDate.safeParse(req.params);
+
+        if (!parsed.success) return res.status(400).json(z.treeifyError(parsed.error).properties);
+
+        const result = await incomeService.getCarryover(req.user.login, parsed.data);
+
+        return res.status(200).json(result);
+    } catch (error) {
+        console.error("[getCarryover(controller)]: ", error);
+        return res.status(500).json({ message: "Failed to calculate carryover!" })
+    }
+}
+
 const totalByRange = async (req: Request, res: Response) => {
     try {
         if (!req.user) return res.status(401).json({ message: "Authentication failed!" });
@@ -195,4 +213,4 @@ const remove = async (req: Request, res: Response) => {
     }
 }
 
-export default { create, getById, getByMonth, getByGroup, getByUser, totalByRange, update, remove };
+export default { create, getById, getByMonth, getCarryover, getByGroup, getByUser, totalByRange, update, remove };

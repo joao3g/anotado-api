@@ -75,6 +75,15 @@ const getTotalByRange = async (startDate: Date, endDate: Date, groupId: string) 
     });
 }
 
+// Income total per month for date in [startDate, endDate). Income dates are always the 1st of the month, so grouping by date = by month.
+const getMonthlyTotals = async (groupId: string, startDate: Date, endDate: Date) => {
+    return await prisma.income.groupBy({
+        where: { groupId, date: { gte: startDate, lt: endDate } },
+        by: ["date"],
+        _sum: { amount: true }
+    });
+}
+
 const update = async (id: string, data: Prisma.IncomeUpdateInput) => {
     if (data.date && (typeof data.date === 'string' || data.date instanceof Date)) {
         const firstDayOfMonthDate = new Date(data.date);
@@ -98,4 +107,4 @@ const remove = async (id: string, groupId: string) => {
     return result.count;
 }
 
-export default { create, getByIdInGroup, getByGroup, getByUser, getByDate, getTotalByRange, update, remove };
+export default { create, getByIdInGroup, getByGroup, getByUser, getByDate, getTotalByRange, getMonthlyTotals, update, remove };
