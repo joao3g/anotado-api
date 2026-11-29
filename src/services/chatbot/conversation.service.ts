@@ -167,19 +167,14 @@ async function handleText(context: Context, text: string) {
     }
     if (parsed.dateProblem) return await channel.sendText(to, "Essa data não existe. Use dia/mês, por exemplo *25/12*, ou *ontem*.");
 
-    // Fill what was not typed with the latest expense of the same title (category, payment method, card).
-    const history = parsed.title ? await expenseModel.getLatestByTitleInGroup(parsed.title, context.user.groupId) : null;
-    const cardExists = (id: string | null | undefined) => Boolean(id && context.cards.some(card => card.id === id));
-    const categoryExists = (id: string | null | undefined) => Boolean(id && context.categories.some(category => category.id === id));
-
-    const paymentMethod: PaymentMethod | null = parsed.paymentMethod ?? history?.paymentMethod ?? null;
+    // Only what was typed is used: anything missing is asked next (no copy from earlier expenses).
+    const paymentMethod: PaymentMethod | null = parsed.paymentMethod ?? null;
     let cardId: string | null = null;
     if (paymentMethod === "CREDIT") {
         if (parsed.cardId) cardId = parsed.cardId;
-        else if (history?.paymentMethod === "CREDIT" && cardExists(history.cardId)) cardId = history.cardId;
-        else if (context.cards.length === 1) cardId = context.cards[0]!.id;
+        else if (context.cards.length === 1) cardId = context.cards[0]!.id; // The only card: nothing to choose
     }
-    const categoryId = parsed.categoryId ?? (categoryExists(history?.categoryId) ? history!.categoryId : null);
+    const categoryId = parsed.categoryId ?? null;
 
     await botModel.replaceDraft(context.user.id, {
         title: parsed.title,
