@@ -139,4 +139,4 @@ const countByCategorySince = async (groupId: string, since: Date) => {
     });
 }
 
-export default { create, createMany, getByRangeAndTitle, getByTitle, getSummarizedByRange, getByIdInGroup, getTotalByRange, getMonthlyTotals, update, remove, getLatestByTitleInGroup, countByCategorySince };
+export default { create, createMany, getByRangeAndTitle, getByTitle, getSummarizedByRange, getByIdInGroup, getTotalByRange, getMonthlyTotals, update, remove, countByCategorySince };
