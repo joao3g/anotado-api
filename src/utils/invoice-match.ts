@@ -120,3 +120,45 @@ export function matchInvoice(lines: InvoiceLine[], expenses: AppExpense[]) {
         }
     };
 }
+
+export type PreviousInvoiceExpense = AppExpense & { recurrenceId: string | null };
+
+// Purchases made a few days before the closing day: the app put them in the previous invoice, but the bank
+// posted them after the closing, so they are on this invoice. For each line still missing in the app, look for an
+// expense of the previous invoice with the same amount, near the closing date. Only a suggestion: the user confirms.
+// `closingDate` = the day the previous invoice closed ("YYYY-MM-DD"). A purchase on that day already goes to this invoice,
+// so it is also the date suggested for the move when the invoice line's own date would not move it.
+export function matchPreviousInvoice(missingLines: InvoiceLine[], previousExpenses: PreviousInvoiceExpense[], closingDate: string) {
+    // Installments and recurrences follow their own dates: never suggest moving them.
+    const candidates = previousExpenses.filter(expense => expense.installmentNumber === null && expense.recurrenceId === null
+        && daysApart(expense.transactionDate, closingDate) <= MAX_DAYS_APART);
+
+    type Pair = { line: number, expense: number, score: number };
+    const pairs: Pair[] = [];
+    missingLines.forEach((line, lineIndex) => {
+        if (line.installment) return;
+        const cents = toCents(line.amount);
+        candidates.forEach((expense, expenseIndex) => {
+            if (toCents(expense.amount) !== cents) return;
+            const days = line.date ? daysApart(line.date, expense.transactionDate) : MAX_DAYS_APART;
+            if (days > MAX_DAYS_APART) return;
+            pairs.push({ line: lineIndex, expense: expenseIndex, score: days - titleSimilarity(line.description, expense.title) * 0.5 });
+        });
+    });
+
+    pairs.sort((a, b) => a.score - b.score || a.line - b.line || a.expense - b.expense);
+    const usedLines = new Set<number>(), usedExpenses = new Set<number>();
+    const moves: { line: InvoiceLine, expense: AppExpense, suggestedDate: string }[] = [];
+    for (const pair of pairs) {
+        if (usedLines.has(pair.line) || usedExpenses.has(pair.expense)) continue;
+        usedLines.add(pair.line);
+        usedExpenses.add(pair.expense);
+        const line = missingLines[pair.line]!;
+        const { recurrenceId: _, ...expense } = candidates[pair.expense]!;
+        // The bank's date moves it when it is on or after the closing day; otherwise the closing day itself.
+        const suggestedDate = line.date && line.date >= closingDate ? line.date : closingDate;
+        moves.push({ line, expense, suggestedDate });
+    }
+
+    return { moves, stillMissing: missingLines.filter((_, index) => !usedLines.has(index)) };
+}

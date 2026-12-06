@@ -11,7 +11,7 @@ import recurrenceService from './recurrence.service.js';
 import cardSchema from '../schemas/card.schema.js';
 import { claudeConfig } from '../utils/claude-config.js';
 import { endOfMonth } from '../utils/date.js';
-import { matchInvoice, InvoiceLine } from '../utils/invoice-match.js';
+import { matchInvoice, matchPreviousInvoice, InvoiceLine } from '../utils/invoice-match.js';
 
 const MAX_BYTES = { "application/pdf": 10 * 1024 * 1024, "text/csv": 1024 * 1024 } as const;
 const RATE_LIMIT = { checks: 10, minutes: 60 }; // Per user. Protects the API bill.
@@ -133,17 +133,36 @@ const check = async (userLogin: string, cardId: string, data: z.infer<typeof car
     await recurrenceService.ensureGeneratedForMonth(groupId, endOfMonth(monthStart));
     const expenses = await expenseModel.getByCardAndDueRange(groupId, card.id, monthStart, nextMonthStart);
 
-    const result = matchInvoice(lines, expenses.map(expense => ({
+    const toAppExpense = (expense: typeof expenses[number]) => ({
         id: expense.id,
         title: expense.title,
         amount: expense.amount.toFixed(2),
         transactionDate: isoDate(expense.transactionDate),
         installmentNumber: expense.installmentNumber
-    })));
+    });
 
-    console.log(`[invoiceCheck]: ${lines.length} lines, ${result.matched.length} matched, ${result.missingInApp.length} missing, ${result.notOnInvoice.length} not on invoice`);
+    const { missingInApp, ...result } = matchInvoice(lines, expenses.map(toAppExpense));
 
-    return { ok: true, data: { month: dueMonth, card: { id: card.id, title: card.title }, ...result } };
+    // Lines still missing may be in the previous invoice: bought just before the closing day, posted by the bank after it.
+    // The previous invoice is due in the month before; it closed on closingDay of that month when dueDay > closingDay, else one month earlier.
+    const previousMonthStart = new Date(Date.UTC(monthStart.getUTCFullYear(), monthStart.getUTCMonth() - 1, 1));
+    const closingMonthOffset = card.dueDay > card.closingDay ? -1 : -2;
+    const closingDate = isoDate(new Date(Date.UTC(monthStart.getUTCFullYear(), monthStart.getUTCMonth() + closingMonthOffset, card.closingDay)));
+    const previousExpenses = missingInApp.length
+        ? await expenseModel.getByCardAndDueRange(groupId, card.id, previousMonthStart, monthStart)
+        : [];
+    const { moves, stillMissing } = matchPreviousInvoice(
+        missingInApp,
+        previousExpenses.map(expense => ({ ...toAppExpense(expense), recurrenceId: expense.recurrenceId })),
+        closingDate
+    );
+
+    console.log(`[invoiceCheck]: ${lines.length} lines, ${result.matched.length} matched, ${moves.length} in previous invoice, ${stillMissing.length} missing, ${result.notOnInvoice.length} not on invoice`);
+
+    return {
+        ok: true,
+        data: { month: dueMonth, card: { id: card.id, title: card.title }, ...result, missingInApp: stillMissing, inPreviousInvoice: moves }
+    };
 }
 
 export default { check };

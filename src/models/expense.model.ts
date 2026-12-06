@@ -125,7 +125,7 @@ const getMonthlyTotals = async (groupId: string, startDate: Date, endDate: Date)
 const getByCardAndDueRange = async (groupId: string, cardId: string, startDate: Date, endDate: Date) => {
     return await prisma.expense.findMany({
         where: { groupId, cardId, paymentMethod: "CREDIT", dueDate: { gte: startDate, lt: endDate } },
-        select: { id: true, title: true, amount: true, transactionDate: true, dueDate: true, installmentNumber: true },
+        select: { id: true, title: true, amount: true, transactionDate: true, dueDate: true, installmentNumber: true, recurrenceId: true },
         orderBy: { transactionDate: "asc" }
     });
 }
