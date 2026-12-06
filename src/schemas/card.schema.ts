@@ -34,4 +34,13 @@ const remove = z.object({
     id: z.uuid()
 });
 
-export default { create, update, remove };
+// "Conferir fatura": the invoice file as base64 (PDF or CSV) and the month the invoice is due (any day of it).
+const invoiceCheck = z.object({
+    month: z.iso.date(),
+    mediaType: z.enum(["application/pdf", "text/csv"]),
+    data: z.base64().min(1)
+});
+
+const invoiceCheckParams = z.object({ id: z.uuid() });
+
+export default { create, update, remove, invoiceCheck, invoiceCheckParams };

@@ -22,7 +22,11 @@ const app = express();
 // WhatsApp webhook: keep the raw body to check Meta's signature. Must come before express.json(),
 // which then skips this request (its body is already read).
 app.use("/whatsapp/webhook", express.raw({ type: "application/json", limit: "1mb" }));
-app.use(express.json());
+// JSON bodies up to 100 kB. "Conferir fatura" is skipped here: it parses its own bigger body (the invoice file)
+// in card.router.ts, only after the login check, so anonymous requests can never send 15 MB.
+const jsonParser = express.json();
+const INVOICE_CHECK_PATH = /^\/card\/[^/]+\/invoice-check\/?$/;
+app.use((req, res, next) => INVOICE_CHECK_PATH.test(req.path) ? next() : jsonParser(req, res, next));
 app.use(cors());
 
 app.use("/auth", UserRouter);
