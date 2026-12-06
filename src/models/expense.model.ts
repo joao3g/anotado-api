@@ -121,6 +121,15 @@ const getMonthlyTotals = async (groupId: string, startDate: Date, endDate: Date)
         GROUP BY 1`;
 }
 
+// Expenses of one card with dueDate in [startDate, endDate) (one invoice). Scoped by group.
+const getByCardAndDueRange = async (groupId: string, cardId: string, startDate: Date, endDate: Date) => {
+    return await prisma.expense.findMany({
+        where: { groupId, cardId, paymentMethod: "CREDIT", dueDate: { gte: startDate, lt: endDate } },
+        select: { id: true, title: true, amount: true, transactionDate: true, dueDate: true, installmentNumber: true },
+        orderBy: { transactionDate: "asc" }
+    });
+}
+
 // deleteMany with groupId: deletes nothing if the expense belongs to another group. Returns how many were deleted.
 const remove = async (id: string, groupId: string) => {
     const result = await prisma.expense.deleteMany({
@@ -139,4 +148,4 @@ const countByCategorySince = async (groupId: string, since: Date) => {
     });
 }
 
-export default { create, createMany, getByRangeAndTitle, getByTitle, getSummarizedByRange, getByIdInGroup, getTotalByRange, getMonthlyTotals, update, remove, countByCategorySince };
+export default { create, createMany, getByRangeAndTitle, getByTitle, getSummarizedByRange, getByIdInGroup, getTotalByRange, getMonthlyTotals, getByCardAndDueRange, update, remove, countByCategorySince };
