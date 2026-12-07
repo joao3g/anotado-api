@@ -5,7 +5,7 @@ import { PaymentMethod } from '../generated/prisma/enums.js';
 const amount = z.float64().positive().multipleOf(0.01).max(99999999.99);
 
 const create = z.object({
-    title: z.string(),
+    title: z.string().trim().min(1),
     description: z.string().optional(),
     amount,
     date: z.iso.date(),
@@ -34,10 +34,10 @@ const getSummarizedByMonth = z.object({
     date: z.iso.date()
 });
 
-// Fields not sent keep their current value. Fields sent must be valid: no empty title, no amount <= 0, no empty category.
+// Fields not sent keep their current value. Fields sent must be valid: no blank title, no amount <= 0, no empty category.
 const update = z.object({
     id: z.string(),
-    title: z.string().min(1).optional(),
+    title: z.string().trim().min(1).optional(),
     description: z.string().optional(),
     amount: amount.optional(),
     date: z.iso.date().optional(),

@@ -4,7 +4,7 @@ import { z } from 'zod';
 const amount = z.number().positive().multipleOf(0.01).max(99999999.99);
 
 const create = z.object({
-    title: z.string(),
+    title: z.string().trim().min(1),
     date: z.iso.date(),
     amount
 });
@@ -33,7 +33,7 @@ const getByDate = z.object({
 // Fields not sent keep their current value. Fields sent must be valid: no empty title, no amount <= 0.
 const update = z.object({
     id: z.string(),
-    title: z.string().min(1).optional(),
+    title: z.string().trim().min(1).optional(),
     date: z.iso.date().optional(),
     amount: amount.optional()
 });
