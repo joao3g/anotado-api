@@ -26,19 +26,22 @@ const create = async (userLogin: string, data: z.infer<typeof expenseSchema.crea
         const card = data.paymentMethod === "CREDIT" && data.card ? await cardModel.getByIdInGroup(data.card, userData.group.id) : null;
         if (data.paymentMethod === "CREDIT" && !card) return false;
 
+        const dueDate = card ? calculateNextInvoiceDate(new Date(data.date), card) : new Date(data.date);
+
         await expenseModel.create({
             title: data.title,
             description: data.description,
             paymentMethod: data.paymentMethod,
             amount: data.amount,
             transactionDate: new Date(data.date),
-            dueDate: card ? calculateNextInvoiceDate(new Date(data.date), card) : new Date(data.date),
+            dueDate,
             category: { connect: { id: data.category } },
             ...(card ? { card: { connect: { id: card.id } } } : {}),
             group: { connect: { id: userData.group.id } }
         });
 
-        return true;
+        // The due date tells the user which invoice a CREDIT purchase went to.
+        return { dueDate };
     } catch (error) {
         console.error("[createExpense(service)]: ", error);
         throw error;
