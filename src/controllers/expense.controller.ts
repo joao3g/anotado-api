@@ -16,7 +16,8 @@ const create = async (req: Request, res: Response) => {
         const created = await expenseService.create(req.user.login, parsed.data);
         if (!created) return res.status(404).json({ message: "Category or card not found!" });
 
-        return res.sendStatus(201);
+        // "YYYY-MM-DD": for CREDIT, the due date of the invoice the purchase went to.
+        return res.status(201).json({ dueDate: created.dueDate.toISOString().slice(0, 10) });
     } catch (error) {
         console.error("[createExpense(controller)]: ", error);
         return res.status(500).json({ message: "Failed to create expense!" });
