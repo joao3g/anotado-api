@@ -11,6 +11,7 @@ import WhatsappRouter from './routers/whatsapp.router.js';
 import TelegramRouter from './routers/telegram.router.js';
 import BotsRouter from './routers/bots.router.js';
 import FeedbackRouter from './routers/feedback.router.js';
+import HealthRouter from './routers/health.router.js';
 import { registerTelegramWebhook } from './services/chatbot/telegram.channel.js';
 import authMiddleware from './middlewares/auth.middleware.js';
 import groupMiddleware from './middlewares/group.middleware.js';
@@ -18,6 +19,9 @@ import groupMiddleware from './middlewares/group.middleware.js';
 const port = 3000;
 
 const app = express();
+
+// Public and first: no login, no body needed.
+app.use("/health", HealthRouter);
 
 // WhatsApp webhook: keep the raw body to check Meta's signature. Must come before express.json(),
 // which then skips this request (its body is already read).
