@@ -63,7 +63,13 @@ export function extractWhatsappMessages(body: unknown): IncomingMessage[] {
     for (const entry of entries) {
         for (const change of (entry as { changes?: unknown[] })?.changes ?? []) {
             const value = (change as { field?: string, value?: any })?.field === "messages" ? (change as { value?: any }).value : null;
-            if (!value || value.metadata?.phone_number_id !== whatsappConfig.phoneNumberId) continue;
+            if (!value) continue;
+            if (value.metadata?.phone_number_id !== whatsappConfig.phoneNumberId) {
+                // Only the last 4 digits of the IDs (not secret, but no need for more), to spot a wrong WHATSAPP_PHONE_NUMBER_ID.
+                const got = String(value.metadata?.phone_number_id ?? "").slice(-4) || "none";
+                console.warn(`[whatsappWebhook]: ignored, phone number ID ends ${got}, expected ends ${whatsappConfig.phoneNumberId.slice(-4)}`);
+                continue;
+            }
 
             for (const message of Array.isArray(value.messages) ? value.messages : []) {
                 const id = typeof message?.id === "string" ? message.id : null;
