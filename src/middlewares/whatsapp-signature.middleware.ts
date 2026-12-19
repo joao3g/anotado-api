@@ -10,11 +10,18 @@ export default (req: Request, res: Response, next: NextFunction) => {
 
     const rawBody = req.body;
     const header = req.get("x-hub-signature-256") ?? "";
-    if (!Buffer.isBuffer(rawBody) || !header.startsWith("sha256=")) return res.sendStatus(401);
+    // Refusals are logged without the body or the header, so a wrong WHATSAPP_APP_SECRET shows in the logs.
+    if (!Buffer.isBuffer(rawBody) || !header.startsWith("sha256=")) {
+        console.warn("[whatsappWebhook]: refused, no signature");
+        return res.sendStatus(401);
+    }
 
     const expected = Buffer.from(createHmac("sha256", whatsappConfig.appSecret).update(rawBody).digest("hex"), "utf8");
     const received = Buffer.from(header.slice("sha256=".length), "utf8");
-    if (received.length !== expected.length || !timingSafeEqual(received, expected)) return res.sendStatus(401);
+    if (received.length !== expected.length || !timingSafeEqual(received, expected)) {
+        console.warn("[whatsappWebhook]: refused, bad signature (check WHATSAPP_APP_SECRET)");
+        return res.sendStatus(401);
+    }
 
     try {
         req.body = JSON.parse(rawBody.toString("utf8"));
