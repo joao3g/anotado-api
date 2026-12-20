@@ -29,6 +29,9 @@ export type GroupMinAggregateOutputType = {
   title: string | null
   description: string | null
   inviteCode: string | null
+  plan: $Enums.GroupPlan | null
+  planSource: $Enums.PlanSource | null
+  premiumUntil: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -38,6 +41,9 @@ export type GroupMaxAggregateOutputType = {
   title: string | null
   description: string | null
   inviteCode: string | null
+  plan: $Enums.GroupPlan | null
+  planSource: $Enums.PlanSource | null
+  premiumUntil: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -47,6 +53,9 @@ export type GroupCountAggregateOutputType = {
   title: number
   description: number
   inviteCode: number
+  plan: number
+  planSource: number
+  premiumUntil: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -58,6 +67,9 @@ export type GroupMinAggregateInputType = {
   title?: true
   description?: true
   inviteCode?: true
+  plan?: true
+  planSource?: true
+  premiumUntil?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -67,6 +79,9 @@ export type GroupMaxAggregateInputType = {
   title?: true
   description?: true
   inviteCode?: true
+  plan?: true
+  planSource?: true
+  premiumUntil?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -76,6 +91,9 @@ export type GroupCountAggregateInputType = {
   title?: true
   description?: true
   inviteCode?: true
+  plan?: true
+  planSource?: true
+  premiumUntil?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -158,6 +176,9 @@ export type GroupGroupByOutputType = {
   title: string
   description: string | null
   inviteCode: string
+  plan: $Enums.GroupPlan
+  planSource: $Enums.PlanSource | null
+  premiumUntil: Date | null
   createdAt: Date
   updatedAt: Date
   _count: GroupCountAggregateOutputType | null
@@ -188,6 +209,9 @@ export type GroupWhereInput = {
   title?: Prisma.StringFilter<"Group"> | string
   description?: Prisma.StringNullableFilter<"Group"> | string | null
   inviteCode?: Prisma.StringFilter<"Group"> | string
+  plan?: Prisma.EnumGroupPlanFilter<"Group"> | $Enums.GroupPlan
+  planSource?: Prisma.EnumPlanSourceNullableFilter<"Group"> | $Enums.PlanSource | null
+  premiumUntil?: Prisma.DateTimeNullableFilter<"Group"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Group"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Group"> | Date | string
   users?: Prisma.UserListRelationFilter
@@ -203,6 +227,9 @@ export type GroupOrderByWithRelationInput = {
   title?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   inviteCode?: Prisma.SortOrder
+  plan?: Prisma.SortOrder
+  planSource?: Prisma.SortOrderInput | Prisma.SortOrder
+  premiumUntil?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   users?: Prisma.UserOrderByRelationAggregateInput
@@ -221,6 +248,9 @@ export type GroupWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.GroupWhereInput | Prisma.GroupWhereInput[]
   title?: Prisma.StringFilter<"Group"> | string
   description?: Prisma.StringNullableFilter<"Group"> | string | null
+  plan?: Prisma.EnumGroupPlanFilter<"Group"> | $Enums.GroupPlan
+  planSource?: Prisma.EnumPlanSourceNullableFilter<"Group"> | $Enums.PlanSource | null
+  premiumUntil?: Prisma.DateTimeNullableFilter<"Group"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Group"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Group"> | Date | string
   users?: Prisma.UserListRelationFilter
@@ -236,6 +266,9 @@ export type GroupOrderByWithAggregationInput = {
   title?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   inviteCode?: Prisma.SortOrder
+  plan?: Prisma.SortOrder
+  planSource?: Prisma.SortOrderInput | Prisma.SortOrder
+  premiumUntil?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.GroupCountOrderByAggregateInput
@@ -251,6 +284,9 @@ export type GroupScalarWhereWithAggregatesInput = {
   title?: Prisma.StringWithAggregatesFilter<"Group"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"Group"> | string | null
   inviteCode?: Prisma.StringWithAggregatesFilter<"Group"> | string
+  plan?: Prisma.EnumGroupPlanWithAggregatesFilter<"Group"> | $Enums.GroupPlan
+  planSource?: Prisma.EnumPlanSourceNullableWithAggregatesFilter<"Group"> | $Enums.PlanSource | null
+  premiumUntil?: Prisma.DateTimeNullableWithAggregatesFilter<"Group"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Group"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Group"> | Date | string
 }
@@ -260,6 +296,9 @@ export type GroupCreateInput = {
   title: string
   description?: string | null
   inviteCode: string
+  plan?: $Enums.GroupPlan
+  planSource?: $Enums.PlanSource | null
+  premiumUntil?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserCreateNestedManyWithoutGroupInput
@@ -275,6 +314,9 @@ export type GroupUncheckedCreateInput = {
   title: string
   description?: string | null
   inviteCode: string
+  plan?: $Enums.GroupPlan
+  planSource?: $Enums.PlanSource | null
+  premiumUntil?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserUncheckedCreateNestedManyWithoutGroupInput
@@ -290,6 +332,9 @@ export type GroupUpdateInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  plan?: Prisma.EnumGroupPlanFieldUpdateOperationsInput | $Enums.GroupPlan
+  planSource?: Prisma.NullableEnumPlanSourceFieldUpdateOperationsInput | $Enums.PlanSource | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUpdateManyWithoutGroupNestedInput
@@ -305,6 +350,9 @@ export type GroupUncheckedUpdateInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  plan?: Prisma.EnumGroupPlanFieldUpdateOperationsInput | $Enums.GroupPlan
+  planSource?: Prisma.NullableEnumPlanSourceFieldUpdateOperationsInput | $Enums.PlanSource | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUncheckedUpdateManyWithoutGroupNestedInput
@@ -320,6 +368,9 @@ export type GroupCreateManyInput = {
   title: string
   description?: string | null
   inviteCode: string
+  plan?: $Enums.GroupPlan
+  planSource?: $Enums.PlanSource | null
+  premiumUntil?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -329,6 +380,9 @@ export type GroupUpdateManyMutationInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  plan?: Prisma.EnumGroupPlanFieldUpdateOperationsInput | $Enums.GroupPlan
+  planSource?: Prisma.NullableEnumPlanSourceFieldUpdateOperationsInput | $Enums.PlanSource | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -338,6 +392,9 @@ export type GroupUncheckedUpdateManyInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  plan?: Prisma.EnumGroupPlanFieldUpdateOperationsInput | $Enums.GroupPlan
+  planSource?: Prisma.NullableEnumPlanSourceFieldUpdateOperationsInput | $Enums.PlanSource | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -352,6 +409,9 @@ export type GroupCountOrderByAggregateInput = {
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   inviteCode?: Prisma.SortOrder
+  plan?: Prisma.SortOrder
+  planSource?: Prisma.SortOrder
+  premiumUntil?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -361,6 +421,9 @@ export type GroupMaxOrderByAggregateInput = {
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   inviteCode?: Prisma.SortOrder
+  plan?: Prisma.SortOrder
+  planSource?: Prisma.SortOrder
+  premiumUntil?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -370,6 +433,9 @@ export type GroupMinOrderByAggregateInput = {
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   inviteCode?: Prisma.SortOrder
+  plan?: Prisma.SortOrder
+  planSource?: Prisma.SortOrder
+  premiumUntil?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -393,6 +459,14 @@ export type GroupUpdateOneWithoutUsersNestedInput = {
   delete?: Prisma.GroupWhereInput | boolean
   connect?: Prisma.GroupWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.GroupUpdateToOneWithWhereWithoutUsersInput, Prisma.GroupUpdateWithoutUsersInput>, Prisma.GroupUncheckedUpdateWithoutUsersInput>
+}
+
+export type EnumGroupPlanFieldUpdateOperationsInput = {
+  set?: $Enums.GroupPlan
+}
+
+export type NullableEnumPlanSourceFieldUpdateOperationsInput = {
+  set?: $Enums.PlanSource | null
 }
 
 export type GroupCreateNestedOneWithoutCategoriesInput = {
@@ -470,6 +544,9 @@ export type GroupCreateWithoutUsersInput = {
   title: string
   description?: string | null
   inviteCode: string
+  plan?: $Enums.GroupPlan
+  planSource?: $Enums.PlanSource | null
+  premiumUntil?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   categories?: Prisma.CategoryCreateNestedManyWithoutGroupInput
@@ -484,6 +561,9 @@ export type GroupUncheckedCreateWithoutUsersInput = {
   title: string
   description?: string | null
   inviteCode: string
+  plan?: $Enums.GroupPlan
+  planSource?: $Enums.PlanSource | null
+  premiumUntil?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutGroupInput
@@ -514,6 +594,9 @@ export type GroupUpdateWithoutUsersInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  plan?: Prisma.EnumGroupPlanFieldUpdateOperationsInput | $Enums.GroupPlan
+  planSource?: Prisma.NullableEnumPlanSourceFieldUpdateOperationsInput | $Enums.PlanSource | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categories?: Prisma.CategoryUpdateManyWithoutGroupNestedInput
@@ -528,6 +611,9 @@ export type GroupUncheckedUpdateWithoutUsersInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  plan?: Prisma.EnumGroupPlanFieldUpdateOperationsInput | $Enums.GroupPlan
+  planSource?: Prisma.NullableEnumPlanSourceFieldUpdateOperationsInput | $Enums.PlanSource | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutGroupNestedInput
@@ -542,6 +628,9 @@ export type GroupCreateWithoutCategoriesInput = {
   title: string
   description?: string | null
   inviteCode: string
+  plan?: $Enums.GroupPlan
+  planSource?: $Enums.PlanSource | null
+  premiumUntil?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserCreateNestedManyWithoutGroupInput
@@ -556,6 +645,9 @@ export type GroupUncheckedCreateWithoutCategoriesInput = {
   title: string
   description?: string | null
   inviteCode: string
+  plan?: $Enums.GroupPlan
+  planSource?: $Enums.PlanSource | null
+  premiumUntil?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserUncheckedCreateNestedManyWithoutGroupInput
@@ -586,6 +678,9 @@ export type GroupUpdateWithoutCategoriesInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  plan?: Prisma.EnumGroupPlanFieldUpdateOperationsInput | $Enums.GroupPlan
+  planSource?: Prisma.NullableEnumPlanSourceFieldUpdateOperationsInput | $Enums.PlanSource | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUpdateManyWithoutGroupNestedInput
@@ -600,6 +695,9 @@ export type GroupUncheckedUpdateWithoutCategoriesInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  plan?: Prisma.EnumGroupPlanFieldUpdateOperationsInput | $Enums.GroupPlan
+  planSource?: Prisma.NullableEnumPlanSourceFieldUpdateOperationsInput | $Enums.PlanSource | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUncheckedUpdateManyWithoutGroupNestedInput
@@ -614,6 +712,9 @@ export type GroupCreateWithoutCardsInput = {
   title: string
   description?: string | null
   inviteCode: string
+  plan?: $Enums.GroupPlan
+  planSource?: $Enums.PlanSource | null
+  premiumUntil?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserCreateNestedManyWithoutGroupInput
@@ -628,6 +729,9 @@ export type GroupUncheckedCreateWithoutCardsInput = {
   title: string
   description?: string | null
   inviteCode: string
+  plan?: $Enums.GroupPlan
+  planSource?: $Enums.PlanSource | null
+  premiumUntil?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserUncheckedCreateNestedManyWithoutGroupInput
@@ -658,6 +762,9 @@ export type GroupUpdateWithoutCardsInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  plan?: Prisma.EnumGroupPlanFieldUpdateOperationsInput | $Enums.GroupPlan
+  planSource?: Prisma.NullableEnumPlanSourceFieldUpdateOperationsInput | $Enums.PlanSource | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUpdateManyWithoutGroupNestedInput
@@ -672,6 +779,9 @@ export type GroupUncheckedUpdateWithoutCardsInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  plan?: Prisma.EnumGroupPlanFieldUpdateOperationsInput | $Enums.GroupPlan
+  planSource?: Prisma.NullableEnumPlanSourceFieldUpdateOperationsInput | $Enums.PlanSource | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUncheckedUpdateManyWithoutGroupNestedInput
@@ -686,6 +796,9 @@ export type GroupCreateWithoutExpensesInput = {
   title: string
   description?: string | null
   inviteCode: string
+  plan?: $Enums.GroupPlan
+  planSource?: $Enums.PlanSource | null
+  premiumUntil?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserCreateNestedManyWithoutGroupInput
@@ -700,6 +813,9 @@ export type GroupUncheckedCreateWithoutExpensesInput = {
   title: string
   description?: string | null
   inviteCode: string
+  plan?: $Enums.GroupPlan
+  planSource?: $Enums.PlanSource | null
+  premiumUntil?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserUncheckedCreateNestedManyWithoutGroupInput
@@ -730,6 +846,9 @@ export type GroupUpdateWithoutExpensesInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  plan?: Prisma.EnumGroupPlanFieldUpdateOperationsInput | $Enums.GroupPlan
+  planSource?: Prisma.NullableEnumPlanSourceFieldUpdateOperationsInput | $Enums.PlanSource | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUpdateManyWithoutGroupNestedInput
@@ -744,6 +863,9 @@ export type GroupUncheckedUpdateWithoutExpensesInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  plan?: Prisma.EnumGroupPlanFieldUpdateOperationsInput | $Enums.GroupPlan
+  planSource?: Prisma.NullableEnumPlanSourceFieldUpdateOperationsInput | $Enums.PlanSource | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUncheckedUpdateManyWithoutGroupNestedInput
@@ -758,6 +880,9 @@ export type GroupCreateWithoutRecurrencesInput = {
   title: string
   description?: string | null
   inviteCode: string
+  plan?: $Enums.GroupPlan
+  planSource?: $Enums.PlanSource | null
+  premiumUntil?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserCreateNestedManyWithoutGroupInput
@@ -772,6 +897,9 @@ export type GroupUncheckedCreateWithoutRecurrencesInput = {
   title: string
   description?: string | null
   inviteCode: string
+  plan?: $Enums.GroupPlan
+  planSource?: $Enums.PlanSource | null
+  premiumUntil?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserUncheckedCreateNestedManyWithoutGroupInput
@@ -802,6 +930,9 @@ export type GroupUpdateWithoutRecurrencesInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  plan?: Prisma.EnumGroupPlanFieldUpdateOperationsInput | $Enums.GroupPlan
+  planSource?: Prisma.NullableEnumPlanSourceFieldUpdateOperationsInput | $Enums.PlanSource | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUpdateManyWithoutGroupNestedInput
@@ -816,6 +947,9 @@ export type GroupUncheckedUpdateWithoutRecurrencesInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  plan?: Prisma.EnumGroupPlanFieldUpdateOperationsInput | $Enums.GroupPlan
+  planSource?: Prisma.NullableEnumPlanSourceFieldUpdateOperationsInput | $Enums.PlanSource | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUncheckedUpdateManyWithoutGroupNestedInput
@@ -830,6 +964,9 @@ export type GroupCreateWithoutIncomesInput = {
   title: string
   description?: string | null
   inviteCode: string
+  plan?: $Enums.GroupPlan
+  planSource?: $Enums.PlanSource | null
+  premiumUntil?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserCreateNestedManyWithoutGroupInput
@@ -844,6 +981,9 @@ export type GroupUncheckedCreateWithoutIncomesInput = {
   title: string
   description?: string | null
   inviteCode: string
+  plan?: $Enums.GroupPlan
+  planSource?: $Enums.PlanSource | null
+  premiumUntil?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserUncheckedCreateNestedManyWithoutGroupInput
@@ -874,6 +1014,9 @@ export type GroupUpdateWithoutIncomesInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  plan?: Prisma.EnumGroupPlanFieldUpdateOperationsInput | $Enums.GroupPlan
+  planSource?: Prisma.NullableEnumPlanSourceFieldUpdateOperationsInput | $Enums.PlanSource | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUpdateManyWithoutGroupNestedInput
@@ -888,6 +1031,9 @@ export type GroupUncheckedUpdateWithoutIncomesInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  plan?: Prisma.EnumGroupPlanFieldUpdateOperationsInput | $Enums.GroupPlan
+  planSource?: Prisma.NullableEnumPlanSourceFieldUpdateOperationsInput | $Enums.PlanSource | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUncheckedUpdateManyWithoutGroupNestedInput
@@ -978,6 +1124,9 @@ export type GroupSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   title?: boolean
   description?: boolean
   inviteCode?: boolean
+  plan?: boolean
+  planSource?: boolean
+  premiumUntil?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   users?: boolean | Prisma.Group$usersArgs<ExtArgs>
@@ -994,6 +1143,9 @@ export type GroupSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   title?: boolean
   description?: boolean
   inviteCode?: boolean
+  plan?: boolean
+  planSource?: boolean
+  premiumUntil?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["group"]>
@@ -1003,6 +1155,9 @@ export type GroupSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   title?: boolean
   description?: boolean
   inviteCode?: boolean
+  plan?: boolean
+  planSource?: boolean
+  premiumUntil?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["group"]>
@@ -1012,11 +1167,14 @@ export type GroupSelectScalar = {
   title?: boolean
   description?: boolean
   inviteCode?: boolean
+  plan?: boolean
+  planSource?: boolean
+  premiumUntil?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type GroupOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "description" | "inviteCode" | "createdAt" | "updatedAt", ExtArgs["result"]["group"]>
+export type GroupOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "description" | "inviteCode" | "plan" | "planSource" | "premiumUntil" | "createdAt" | "updatedAt", ExtArgs["result"]["group"]>
 export type GroupInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   users?: boolean | Prisma.Group$usersArgs<ExtArgs>
   categories?: boolean | Prisma.Group$categoriesArgs<ExtArgs>
@@ -1044,6 +1202,9 @@ export type $GroupPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     title: string
     description: string | null
     inviteCode: string
+    plan: $Enums.GroupPlan
+    planSource: $Enums.PlanSource | null
+    premiumUntil: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["group"]>
@@ -1479,6 +1640,9 @@ export interface GroupFieldRefs {
   readonly title: Prisma.FieldRef<"Group", 'String'>
   readonly description: Prisma.FieldRef<"Group", 'String'>
   readonly inviteCode: Prisma.FieldRef<"Group", 'String'>
+  readonly plan: Prisma.FieldRef<"Group", 'GroupPlan'>
+  readonly planSource: Prisma.FieldRef<"Group", 'PlanSource'>
+  readonly premiumUntil: Prisma.FieldRef<"Group", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Group", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Group", 'DateTime'>
 }

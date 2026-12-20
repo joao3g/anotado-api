@@ -17,6 +17,22 @@ export const GroupRole = {
 export type GroupRole = (typeof GroupRole)[keyof typeof GroupRole]
 
 
+export const GroupPlan = {
+  FREE: 'FREE',
+  PREMIUM: 'PREMIUM'
+} as const
+
+export type GroupPlan = (typeof GroupPlan)[keyof typeof GroupPlan]
+
+
+export const PlanSource = {
+  FOUNDER: 'FOUNDER',
+  PAID: 'PAID'
+} as const
+
+export type PlanSource = (typeof PlanSource)[keyof typeof PlanSource]
+
+
 export const PaymentMethod = {
   DEBIT: 'DEBIT',
   CREDIT: 'CREDIT',

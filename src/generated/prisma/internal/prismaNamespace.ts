@@ -1446,6 +1446,9 @@ export const GroupScalarFieldEnum = {
   title: 'title',
   description: 'description',
   inviteCode: 'inviteCode',
+  plan: 'plan',
+  planSource: 'planSource',
+  premiumUntil: 'premiumUntil',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1672,6 +1675,34 @@ export type EnumGroupRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$Prisma
  * Reference to a field of type 'GroupRole[]'
  */
 export type ListEnumGroupRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'GroupRole[]'>
+    
+
+
+/**
+ * Reference to a field of type 'GroupPlan'
+ */
+export type EnumGroupPlanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'GroupPlan'>
+    
+
+
+/**
+ * Reference to a field of type 'GroupPlan[]'
+ */
+export type ListEnumGroupPlanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'GroupPlan[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PlanSource'
+ */
+export type EnumPlanSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PlanSource'>
+    
+
+
+/**
+ * Reference to a field of type 'PlanSource[]'
+ */
+export type ListEnumPlanSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PlanSource[]'>
     
 
 

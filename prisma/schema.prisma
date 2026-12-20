@@ -56,11 +56,24 @@ enum GroupRole {
 	MEMBER
 }
 
+enum GroupPlan {
+	FREE
+	PREMIUM
+}
+
+enum PlanSource {
+	FOUNDER // Family that existed before paid plans: Premium forever
+	PAID
+}
+
 model Group {
 	id String @id @default(uuid())
 	title String
 	description String?
 	inviteCode String @unique // 8 chars from ABCDEFGHJKLMNPQRSTUVWXYZ23456789. New users join the family with it.
+	plan GroupPlan @default(FREE) // New families start FREE. Families from before plans existed were set to PREMIUM/FOUNDER.
+	planSource PlanSource? // Why the family is PREMIUM. Null when FREE (CHECK constraint in migration SQL).
+	premiumUntil DateTime? @db.Date // Last Premium day (Brazil date). Required with PAID; null with FOUNDER (Premium forever) and FREE.
 	
 	users User[]
 	categories Category[]

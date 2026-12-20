@@ -111,6 +111,9 @@ export const GroupScalarFieldEnum = {
   title: 'title',
   description: 'description',
   inviteCode: 'inviteCode',
+  plan: 'plan',
+  planSource: 'planSource',
+  premiumUntil: 'premiumUntil',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
