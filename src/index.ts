@@ -11,6 +11,7 @@ import WhatsappRouter from './routers/whatsapp.router.js';
 import TelegramRouter from './routers/telegram.router.js';
 import BotsRouter from './routers/bots.router.js';
 import FeedbackRouter from './routers/feedback.router.js';
+import BillingRouter from './routers/billing.router.js';
 import HealthRouter from './routers/health.router.js';
 import { registerTelegramWebhook } from './services/chatbot/telegram.channel.js';
 import authMiddleware from './middlewares/auth.middleware.js';
@@ -46,6 +47,7 @@ app.use("/whatsapp", WhatsappRouter);
 app.use("/telegram", TelegramRouter);
 app.use("/bots", BotsRouter);
 app.use("/feedback", FeedbackRouter); // "Reportar problema": login only, no family needed
+app.use("/billing", BillingRouter); // Premium payment (Asaas). The webhook is public and checks its own token
 
 app.listen(port, () => {
     console.log(`Server running on port ${port}`);

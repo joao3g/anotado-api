@@ -45,7 +45,7 @@ export const lockGroup = async (tx: Prisma.TransactionClient, groupId: string) =
 const getPlan = async (id: string) => {
     return await prisma.group.findUnique({
         where: { id },
-        select: { plan: true, planSource: true, premiumUntil: true }
+        select: { plan: true, planSource: true, premiumUntil: true, asaasSubscriptionId: true, billingCycle: true }
     });
 }
 

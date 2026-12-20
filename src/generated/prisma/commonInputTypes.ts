@@ -166,6 +166,13 @@ export type EnumPlanSourceNullableFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumPlanSourceNullableFilter<$PrismaModel> | $Enums.PlanSource | null
 }
 
+export type EnumBillingCycleNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.BillingCycle | Prisma.EnumBillingCycleFieldRefInput<$PrismaModel> | null
+  in?: $Enums.BillingCycle[] | Prisma.ListEnumBillingCycleFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.BillingCycle[] | Prisma.ListEnumBillingCycleFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumBillingCycleNullableFilter<$PrismaModel> | $Enums.BillingCycle | null
+}
+
 export type EnumGroupPlanWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.GroupPlan | Prisma.EnumGroupPlanFieldRefInput<$PrismaModel>
   in?: $Enums.GroupPlan[] | Prisma.ListEnumGroupPlanFieldRefInput<$PrismaModel>
@@ -184,6 +191,16 @@ export type EnumPlanSourceNullableWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedEnumPlanSourceNullableFilter<$PrismaModel>
   _max?: Prisma.NestedEnumPlanSourceNullableFilter<$PrismaModel>
+}
+
+export type EnumBillingCycleNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.BillingCycle | Prisma.EnumBillingCycleFieldRefInput<$PrismaModel> | null
+  in?: $Enums.BillingCycle[] | Prisma.ListEnumBillingCycleFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.BillingCycle[] | Prisma.ListEnumBillingCycleFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumBillingCycleNullableWithAggregatesFilter<$PrismaModel> | $Enums.BillingCycle | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumBillingCycleNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumBillingCycleNullableFilter<$PrismaModel>
 }
 
 export type IntFilter<$PrismaModel = never> = {
@@ -316,6 +333,23 @@ export type EnumFeedbackTypeWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumFeedbackTypeFilter<$PrismaModel>
   _max?: Prisma.NestedEnumFeedbackTypeFilter<$PrismaModel>
+}
+
+export type EnumBillingCycleFilter<$PrismaModel = never> = {
+  equals?: $Enums.BillingCycle | Prisma.EnumBillingCycleFieldRefInput<$PrismaModel>
+  in?: $Enums.BillingCycle[] | Prisma.ListEnumBillingCycleFieldRefInput<$PrismaModel>
+  notIn?: $Enums.BillingCycle[] | Prisma.ListEnumBillingCycleFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumBillingCycleFilter<$PrismaModel> | $Enums.BillingCycle
+}
+
+export type EnumBillingCycleWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.BillingCycle | Prisma.EnumBillingCycleFieldRefInput<$PrismaModel>
+  in?: $Enums.BillingCycle[] | Prisma.ListEnumBillingCycleFieldRefInput<$PrismaModel>
+  notIn?: $Enums.BillingCycle[] | Prisma.ListEnumBillingCycleFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumBillingCycleWithAggregatesFilter<$PrismaModel> | $Enums.BillingCycle
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumBillingCycleFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumBillingCycleFilter<$PrismaModel>
 }
 
 export type NestedStringFilter<$PrismaModel = never> = {
@@ -483,6 +517,13 @@ export type NestedEnumPlanSourceNullableFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumPlanSourceNullableFilter<$PrismaModel> | $Enums.PlanSource | null
 }
 
+export type NestedEnumBillingCycleNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.BillingCycle | Prisma.EnumBillingCycleFieldRefInput<$PrismaModel> | null
+  in?: $Enums.BillingCycle[] | Prisma.ListEnumBillingCycleFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.BillingCycle[] | Prisma.ListEnumBillingCycleFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumBillingCycleNullableFilter<$PrismaModel> | $Enums.BillingCycle | null
+}
+
 export type NestedEnumGroupPlanWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.GroupPlan | Prisma.EnumGroupPlanFieldRefInput<$PrismaModel>
   in?: $Enums.GroupPlan[] | Prisma.ListEnumGroupPlanFieldRefInput<$PrismaModel>
@@ -501,6 +542,16 @@ export type NestedEnumPlanSourceNullableWithAggregatesFilter<$PrismaModel = neve
   _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedEnumPlanSourceNullableFilter<$PrismaModel>
   _max?: Prisma.NestedEnumPlanSourceNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumBillingCycleNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.BillingCycle | Prisma.EnumBillingCycleFieldRefInput<$PrismaModel> | null
+  in?: $Enums.BillingCycle[] | Prisma.ListEnumBillingCycleFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.BillingCycle[] | Prisma.ListEnumBillingCycleFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumBillingCycleNullableWithAggregatesFilter<$PrismaModel> | $Enums.BillingCycle | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumBillingCycleNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumBillingCycleNullableFilter<$PrismaModel>
 }
 
 export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
@@ -633,6 +684,23 @@ export type NestedEnumFeedbackTypeWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumFeedbackTypeFilter<$PrismaModel>
   _max?: Prisma.NestedEnumFeedbackTypeFilter<$PrismaModel>
+}
+
+export type NestedEnumBillingCycleFilter<$PrismaModel = never> = {
+  equals?: $Enums.BillingCycle | Prisma.EnumBillingCycleFieldRefInput<$PrismaModel>
+  in?: $Enums.BillingCycle[] | Prisma.ListEnumBillingCycleFieldRefInput<$PrismaModel>
+  notIn?: $Enums.BillingCycle[] | Prisma.ListEnumBillingCycleFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumBillingCycleFilter<$PrismaModel> | $Enums.BillingCycle
+}
+
+export type NestedEnumBillingCycleWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.BillingCycle | Prisma.EnumBillingCycleFieldRefInput<$PrismaModel>
+  in?: $Enums.BillingCycle[] | Prisma.ListEnumBillingCycleFieldRefInput<$PrismaModel>
+  notIn?: $Enums.BillingCycle[] | Prisma.ListEnumBillingCycleFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumBillingCycleWithAggregatesFilter<$PrismaModel> | $Enums.BillingCycle
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumBillingCycleFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumBillingCycleFilter<$PrismaModel>
 }
 
 

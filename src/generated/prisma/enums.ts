@@ -33,6 +33,14 @@ export const PlanSource = {
 export type PlanSource = (typeof PlanSource)[keyof typeof PlanSource]
 
 
+export const BillingCycle = {
+  MONTHLY: 'MONTHLY',
+  YEARLY: 'YEARLY'
+} as const
+
+export type BillingCycle = (typeof BillingCycle)[keyof typeof BillingCycle]
+
+
 export const PaymentMethod = {
   DEBIT: 'DEBIT',
   CREDIT: 'CREDIT',

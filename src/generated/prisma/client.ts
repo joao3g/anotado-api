@@ -109,3 +109,13 @@ export type Feedback = Prisma.FeedbackModel
  * 
  */
 export type InvoiceCheckUsage = Prisma.InvoiceCheckUsageModel
+/**
+ * Model BillingCheckout
+ * 
+ */
+export type BillingCheckout = Prisma.BillingCheckoutModel
+/**
+ * Model BillingEvent
+ * 
+ */
+export type BillingEvent = Prisma.BillingEventModel
