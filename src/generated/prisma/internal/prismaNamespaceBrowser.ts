@@ -63,7 +63,10 @@ export const ModelName = {
   EmailVerificationToken: 'EmailVerificationToken',
   BotDraft: 'BotDraft',
   BotInboundMessage: 'BotInboundMessage',
-  Feedback: 'Feedback'
+  Feedback: 'Feedback',
+  InvoiceCheckUsage: 'InvoiceCheckUsage',
+  BillingCheckout: 'BillingCheckout',
+  BillingEvent: 'BillingEvent'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -111,6 +114,12 @@ export const GroupScalarFieldEnum = {
   title: 'title',
   description: 'description',
   inviteCode: 'inviteCode',
+  plan: 'plan',
+  planSource: 'planSource',
+  premiumUntil: 'premiumUntil',
+  asaasCustomerId: 'asaasCustomerId',
+  asaasSubscriptionId: 'asaasSubscriptionId',
+  billingCycle: 'billingCycle',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -266,6 +275,42 @@ export const FeedbackScalarFieldEnum = {
 } as const
 
 export type FeedbackScalarFieldEnum = (typeof FeedbackScalarFieldEnum)[keyof typeof FeedbackScalarFieldEnum]
+
+
+export const InvoiceCheckUsageScalarFieldEnum = {
+  id: 'id',
+  groupId: 'groupId',
+  userId: 'userId',
+  createdAt: 'createdAt'
+} as const
+
+export type InvoiceCheckUsageScalarFieldEnum = (typeof InvoiceCheckUsageScalarFieldEnum)[keyof typeof InvoiceCheckUsageScalarFieldEnum]
+
+
+export const BillingCheckoutScalarFieldEnum = {
+  id: 'id',
+  asaasCheckoutId: 'asaasCheckoutId',
+  url: 'url',
+  groupId: 'groupId',
+  cycle: 'cycle',
+  value: 'value',
+  paidAt: 'paidAt',
+  closedAt: 'closedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type BillingCheckoutScalarFieldEnum = (typeof BillingCheckoutScalarFieldEnum)[keyof typeof BillingCheckoutScalarFieldEnum]
+
+
+export const BillingEventScalarFieldEnum = {
+  id: 'id',
+  asaasEventId: 'asaasEventId',
+  type: 'type',
+  groupId: 'groupId',
+  receivedAt: 'receivedAt'
+} as const
+
+export type BillingEventScalarFieldEnum = (typeof BillingEventScalarFieldEnum)[keyof typeof BillingEventScalarFieldEnum]
 
 
 export const SortOrder = {

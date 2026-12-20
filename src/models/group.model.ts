@@ -35,6 +35,20 @@ const countUsersByGroup = async (id: string) => {
     });
 }
 
+// Locks the group row (FOR UPDATE) until the transaction ends. Plan limit checks use it so that
+// "count, then insert" runs one at a time per family: two members cannot both pass the last free slot.
+export const lockGroup = async (tx: Prisma.TransactionClient, groupId: string) => {
+    await tx.$queryRaw`SELECT "id" FROM "Group" WHERE "id" = ${groupId} FOR UPDATE`;
+}
+
+// Stored plan fields. The plan that counts today comes from getEffectivePlan (utils/plan.ts).
+const getPlan = async (id: string) => {
+    return await prisma.group.findUnique({
+        where: { id },
+        select: { plan: true, planSource: true, premiumUntil: true, asaasSubscriptionId: true, billingCycle: true }
+    });
+}
+
 const getByInviteCode = async (inviteCode: string) => {
     return await prisma.group.findUnique({
         where: { inviteCode },
@@ -91,4 +105,4 @@ const update = async (id: string, data: Prisma.GroupUpdateInput) => {
     });
 }
 
-export default { create, getById, getByLogin, getByInviteCode, getWithMembers, createForUser, countUsersByGroup, find, update };
+export default { create, getById, getByLogin, getByInviteCode, getPlan, getWithMembers, createForUser, countUsersByGroup, find, update };

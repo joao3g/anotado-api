@@ -12,6 +12,7 @@ router.post("/join", authMiddleware, GroupController.join);
 
 // Settings > Família (own family only)
 router.get("/me", authMiddleware, groupMiddleware, GroupController.getMine);
+router.get("/plan", authMiddleware, groupMiddleware, GroupController.getPlan);
 router.post("/me/leave", authMiddleware, groupMiddleware, GroupController.leave);
 
 // Admin only

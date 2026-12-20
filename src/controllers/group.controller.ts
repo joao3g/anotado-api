@@ -76,6 +76,18 @@ const getMine = async (req: Request, res: Response) => {
     }
 }
 
+// Settings: plan, usage and limits of the user's own family (counted by the server).
+const getPlan = async (req: Request, res: Response) => {
+    try {
+        if(!req.user) return res.status(401).json({ message: "Authentication failed!" });
+
+        return res.status(200).json(await groupService.getPlan(req.user.login));
+    } catch (error) {
+        console.error("[getGroupPlan]: ", error);
+        return res.status(500).json({ message: "Failed to get family plan!" })
+    }
+}
+
 const updateMine = async (req: Request, res: Response) => {
     try {
         if(!req.user) return res.status(401).json({ message: "Authentication failed!" });
@@ -185,6 +197,7 @@ const join = async (req: Request, res: Response) => {
         const result = await groupService.join(req.user.login, parsed.data.code);
 
         if (result === "INVALID_CODE") return res.status(404).json({ message: "Código inválido." });
+        if (typeof result === "object") return res.status(402).json(result); // PLAN_LIMIT: the family is full
         if (result === "ALREADY_IN_GROUP") return res.status(409).json({ message: "Você já faz parte de uma família." });
 
         return res.sendStatus(200);
@@ -194,4 +207,4 @@ const join = async (req: Request, res: Response) => {
     }
 }
 
-export default { create, getByUserLogin, getMine, updateMine, regenerateInviteCode, leave, removeMember, setMemberRole, join };
+export default { create, getByUserLogin, getMine, getPlan, updateMine, regenerateInviteCode, leave, removeMember, setMemberRole, join };

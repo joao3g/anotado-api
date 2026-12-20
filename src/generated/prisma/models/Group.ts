@@ -29,6 +29,12 @@ export type GroupMinAggregateOutputType = {
   title: string | null
   description: string | null
   inviteCode: string | null
+  plan: $Enums.GroupPlan | null
+  planSource: $Enums.PlanSource | null
+  premiumUntil: Date | null
+  asaasCustomerId: string | null
+  asaasSubscriptionId: string | null
+  billingCycle: $Enums.BillingCycle | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -38,6 +44,12 @@ export type GroupMaxAggregateOutputType = {
   title: string | null
   description: string | null
   inviteCode: string | null
+  plan: $Enums.GroupPlan | null
+  planSource: $Enums.PlanSource | null
+  premiumUntil: Date | null
+  asaasCustomerId: string | null
+  asaasSubscriptionId: string | null
+  billingCycle: $Enums.BillingCycle | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -47,6 +59,12 @@ export type GroupCountAggregateOutputType = {
   title: number
   description: number
   inviteCode: number
+  plan: number
+  planSource: number
+  premiumUntil: number
+  asaasCustomerId: number
+  asaasSubscriptionId: number
+  billingCycle: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -58,6 +76,12 @@ export type GroupMinAggregateInputType = {
   title?: true
   description?: true
   inviteCode?: true
+  plan?: true
+  planSource?: true
+  premiumUntil?: true
+  asaasCustomerId?: true
+  asaasSubscriptionId?: true
+  billingCycle?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -67,6 +91,12 @@ export type GroupMaxAggregateInputType = {
   title?: true
   description?: true
   inviteCode?: true
+  plan?: true
+  planSource?: true
+  premiumUntil?: true
+  asaasCustomerId?: true
+  asaasSubscriptionId?: true
+  billingCycle?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -76,6 +106,12 @@ export type GroupCountAggregateInputType = {
   title?: true
   description?: true
   inviteCode?: true
+  plan?: true
+  planSource?: true
+  premiumUntil?: true
+  asaasCustomerId?: true
+  asaasSubscriptionId?: true
+  billingCycle?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -158,6 +194,12 @@ export type GroupGroupByOutputType = {
   title: string
   description: string | null
   inviteCode: string
+  plan: $Enums.GroupPlan
+  planSource: $Enums.PlanSource | null
+  premiumUntil: Date | null
+  asaasCustomerId: string | null
+  asaasSubscriptionId: string | null
+  billingCycle: $Enums.BillingCycle | null
   createdAt: Date
   updatedAt: Date
   _count: GroupCountAggregateOutputType | null
@@ -188,6 +230,12 @@ export type GroupWhereInput = {
   title?: Prisma.StringFilter<"Group"> | string
   description?: Prisma.StringNullableFilter<"Group"> | string | null
   inviteCode?: Prisma.StringFilter<"Group"> | string
+  plan?: Prisma.EnumGroupPlanFilter<"Group"> | $Enums.GroupPlan
+  planSource?: Prisma.EnumPlanSourceNullableFilter<"Group"> | $Enums.PlanSource | null
+  premiumUntil?: Prisma.DateTimeNullableFilter<"Group"> | Date | string | null
+  asaasCustomerId?: Prisma.StringNullableFilter<"Group"> | string | null
+  asaasSubscriptionId?: Prisma.StringNullableFilter<"Group"> | string | null
+  billingCycle?: Prisma.EnumBillingCycleNullableFilter<"Group"> | $Enums.BillingCycle | null
   createdAt?: Prisma.DateTimeFilter<"Group"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Group"> | Date | string
   users?: Prisma.UserListRelationFilter
@@ -196,6 +244,8 @@ export type GroupWhereInput = {
   incomes?: Prisma.IncomeListRelationFilter
   recurrences?: Prisma.RecurrenceListRelationFilter
   cards?: Prisma.CardListRelationFilter
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageListRelationFilter
+  billingCheckouts?: Prisma.BillingCheckoutListRelationFilter
 }
 
 export type GroupOrderByWithRelationInput = {
@@ -203,6 +253,12 @@ export type GroupOrderByWithRelationInput = {
   title?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   inviteCode?: Prisma.SortOrder
+  plan?: Prisma.SortOrder
+  planSource?: Prisma.SortOrderInput | Prisma.SortOrder
+  premiumUntil?: Prisma.SortOrderInput | Prisma.SortOrder
+  asaasCustomerId?: Prisma.SortOrderInput | Prisma.SortOrder
+  asaasSubscriptionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  billingCycle?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   users?: Prisma.UserOrderByRelationAggregateInput
@@ -211,16 +267,24 @@ export type GroupOrderByWithRelationInput = {
   incomes?: Prisma.IncomeOrderByRelationAggregateInput
   recurrences?: Prisma.RecurrenceOrderByRelationAggregateInput
   cards?: Prisma.CardOrderByRelationAggregateInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageOrderByRelationAggregateInput
+  billingCheckouts?: Prisma.BillingCheckoutOrderByRelationAggregateInput
 }
 
 export type GroupWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   inviteCode?: string
+  asaasSubscriptionId?: string
   AND?: Prisma.GroupWhereInput | Prisma.GroupWhereInput[]
   OR?: Prisma.GroupWhereInput[]
   NOT?: Prisma.GroupWhereInput | Prisma.GroupWhereInput[]
   title?: Prisma.StringFilter<"Group"> | string
   description?: Prisma.StringNullableFilter<"Group"> | string | null
+  plan?: Prisma.EnumGroupPlanFilter<"Group"> | $Enums.GroupPlan
+  planSource?: Prisma.EnumPlanSourceNullableFilter<"Group"> | $Enums.PlanSource | null
+  premiumUntil?: Prisma.DateTimeNullableFilter<"Group"> | Date | string | null
+  asaasCustomerId?: Prisma.StringNullableFilter<"Group"> | string | null
+  billingCycle?: Prisma.EnumBillingCycleNullableFilter<"Group"> | $Enums.BillingCycle | null
   createdAt?: Prisma.DateTimeFilter<"Group"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Group"> | Date | string
   users?: Prisma.UserListRelationFilter
@@ -229,13 +293,21 @@ export type GroupWhereUniqueInput = Prisma.AtLeast<{
   incomes?: Prisma.IncomeListRelationFilter
   recurrences?: Prisma.RecurrenceListRelationFilter
   cards?: Prisma.CardListRelationFilter
-}, "id" | "inviteCode">
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageListRelationFilter
+  billingCheckouts?: Prisma.BillingCheckoutListRelationFilter
+}, "id" | "inviteCode" | "asaasSubscriptionId">
 
 export type GroupOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   inviteCode?: Prisma.SortOrder
+  plan?: Prisma.SortOrder
+  planSource?: Prisma.SortOrderInput | Prisma.SortOrder
+  premiumUntil?: Prisma.SortOrderInput | Prisma.SortOrder
+  asaasCustomerId?: Prisma.SortOrderInput | Prisma.SortOrder
+  asaasSubscriptionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  billingCycle?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.GroupCountOrderByAggregateInput
@@ -251,6 +323,12 @@ export type GroupScalarWhereWithAggregatesInput = {
   title?: Prisma.StringWithAggregatesFilter<"Group"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"Group"> | string | null
   inviteCode?: Prisma.StringWithAggregatesFilter<"Group"> | string
+  plan?: Prisma.EnumGroupPlanWithAggregatesFilter<"Group"> | $Enums.GroupPlan
+  planSource?: Prisma.EnumPlanSourceNullableWithAggregatesFilter<"Group"> | $Enums.PlanSource | null
+  premiumUntil?: Prisma.DateTimeNullableWithAggregatesFilter<"Group"> | Date | string | null
+  asaasCustomerId?: Prisma.StringNullableWithAggregatesFilter<"Group"> | string | null
+  asaasSubscriptionId?: Prisma.StringNullableWithAggregatesFilter<"Group"> | string | null
+  billingCycle?: Prisma.EnumBillingCycleNullableWithAggregatesFilter<"Group"> | $Enums.BillingCycle | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Group"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Group"> | Date | string
 }
@@ -260,6 +338,12 @@ export type GroupCreateInput = {
   title: string
   description?: string | null
   inviteCode: string
+  plan?: $Enums.GroupPlan
+  planSource?: $Enums.PlanSource | null
+  premiumUntil?: Date | string | null
+  asaasCustomerId?: string | null
+  asaasSubscriptionId?: string | null
+  billingCycle?: $Enums.BillingCycle | null
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserCreateNestedManyWithoutGroupInput
@@ -268,6 +352,8 @@ export type GroupCreateInput = {
   incomes?: Prisma.IncomeCreateNestedManyWithoutGroupInput
   recurrences?: Prisma.RecurrenceCreateNestedManyWithoutGroupInput
   cards?: Prisma.CardCreateNestedManyWithoutGroupInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageCreateNestedManyWithoutGroupInput
+  billingCheckouts?: Prisma.BillingCheckoutCreateNestedManyWithoutGroupInput
 }
 
 export type GroupUncheckedCreateInput = {
@@ -275,6 +361,12 @@ export type GroupUncheckedCreateInput = {
   title: string
   description?: string | null
   inviteCode: string
+  plan?: $Enums.GroupPlan
+  planSource?: $Enums.PlanSource | null
+  premiumUntil?: Date | string | null
+  asaasCustomerId?: string | null
+  asaasSubscriptionId?: string | null
+  billingCycle?: $Enums.BillingCycle | null
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserUncheckedCreateNestedManyWithoutGroupInput
@@ -283,6 +375,8 @@ export type GroupUncheckedCreateInput = {
   incomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutGroupInput
   recurrences?: Prisma.RecurrenceUncheckedCreateNestedManyWithoutGroupInput
   cards?: Prisma.CardUncheckedCreateNestedManyWithoutGroupInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedCreateNestedManyWithoutGroupInput
+  billingCheckouts?: Prisma.BillingCheckoutUncheckedCreateNestedManyWithoutGroupInput
 }
 
 export type GroupUpdateInput = {
@@ -290,6 +384,12 @@ export type GroupUpdateInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  plan?: Prisma.EnumGroupPlanFieldUpdateOperationsInput | $Enums.GroupPlan
+  planSource?: Prisma.NullableEnumPlanSourceFieldUpdateOperationsInput | $Enums.PlanSource | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  asaasCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  asaasSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingCycle?: Prisma.NullableEnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUpdateManyWithoutGroupNestedInput
@@ -298,6 +398,8 @@ export type GroupUpdateInput = {
   incomes?: Prisma.IncomeUpdateManyWithoutGroupNestedInput
   recurrences?: Prisma.RecurrenceUpdateManyWithoutGroupNestedInput
   cards?: Prisma.CardUpdateManyWithoutGroupNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUpdateManyWithoutGroupNestedInput
+  billingCheckouts?: Prisma.BillingCheckoutUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupUncheckedUpdateInput = {
@@ -305,6 +407,12 @@ export type GroupUncheckedUpdateInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  plan?: Prisma.EnumGroupPlanFieldUpdateOperationsInput | $Enums.GroupPlan
+  planSource?: Prisma.NullableEnumPlanSourceFieldUpdateOperationsInput | $Enums.PlanSource | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  asaasCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  asaasSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingCycle?: Prisma.NullableEnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUncheckedUpdateManyWithoutGroupNestedInput
@@ -313,6 +421,8 @@ export type GroupUncheckedUpdateInput = {
   incomes?: Prisma.IncomeUncheckedUpdateManyWithoutGroupNestedInput
   recurrences?: Prisma.RecurrenceUncheckedUpdateManyWithoutGroupNestedInput
   cards?: Prisma.CardUncheckedUpdateManyWithoutGroupNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedUpdateManyWithoutGroupNestedInput
+  billingCheckouts?: Prisma.BillingCheckoutUncheckedUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupCreateManyInput = {
@@ -320,6 +430,12 @@ export type GroupCreateManyInput = {
   title: string
   description?: string | null
   inviteCode: string
+  plan?: $Enums.GroupPlan
+  planSource?: $Enums.PlanSource | null
+  premiumUntil?: Date | string | null
+  asaasCustomerId?: string | null
+  asaasSubscriptionId?: string | null
+  billingCycle?: $Enums.BillingCycle | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -329,6 +445,12 @@ export type GroupUpdateManyMutationInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  plan?: Prisma.EnumGroupPlanFieldUpdateOperationsInput | $Enums.GroupPlan
+  planSource?: Prisma.NullableEnumPlanSourceFieldUpdateOperationsInput | $Enums.PlanSource | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  asaasCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  asaasSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingCycle?: Prisma.NullableEnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -338,6 +460,12 @@ export type GroupUncheckedUpdateManyInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  plan?: Prisma.EnumGroupPlanFieldUpdateOperationsInput | $Enums.GroupPlan
+  planSource?: Prisma.NullableEnumPlanSourceFieldUpdateOperationsInput | $Enums.PlanSource | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  asaasCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  asaasSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingCycle?: Prisma.NullableEnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -352,6 +480,12 @@ export type GroupCountOrderByAggregateInput = {
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   inviteCode?: Prisma.SortOrder
+  plan?: Prisma.SortOrder
+  planSource?: Prisma.SortOrder
+  premiumUntil?: Prisma.SortOrder
+  asaasCustomerId?: Prisma.SortOrder
+  asaasSubscriptionId?: Prisma.SortOrder
+  billingCycle?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -361,6 +495,12 @@ export type GroupMaxOrderByAggregateInput = {
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   inviteCode?: Prisma.SortOrder
+  plan?: Prisma.SortOrder
+  planSource?: Prisma.SortOrder
+  premiumUntil?: Prisma.SortOrder
+  asaasCustomerId?: Prisma.SortOrder
+  asaasSubscriptionId?: Prisma.SortOrder
+  billingCycle?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -370,6 +510,12 @@ export type GroupMinOrderByAggregateInput = {
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   inviteCode?: Prisma.SortOrder
+  plan?: Prisma.SortOrder
+  planSource?: Prisma.SortOrder
+  premiumUntil?: Prisma.SortOrder
+  asaasCustomerId?: Prisma.SortOrder
+  asaasSubscriptionId?: Prisma.SortOrder
+  billingCycle?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -393,6 +539,18 @@ export type GroupUpdateOneWithoutUsersNestedInput = {
   delete?: Prisma.GroupWhereInput | boolean
   connect?: Prisma.GroupWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.GroupUpdateToOneWithWhereWithoutUsersInput, Prisma.GroupUpdateWithoutUsersInput>, Prisma.GroupUncheckedUpdateWithoutUsersInput>
+}
+
+export type EnumGroupPlanFieldUpdateOperationsInput = {
+  set?: $Enums.GroupPlan
+}
+
+export type NullableEnumPlanSourceFieldUpdateOperationsInput = {
+  set?: $Enums.PlanSource | null
+}
+
+export type NullableEnumBillingCycleFieldUpdateOperationsInput = {
+  set?: $Enums.BillingCycle | null
 }
 
 export type GroupCreateNestedOneWithoutCategoriesInput = {
@@ -465,11 +623,45 @@ export type GroupUpdateOneRequiredWithoutIncomesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.GroupUpdateToOneWithWhereWithoutIncomesInput, Prisma.GroupUpdateWithoutIncomesInput>, Prisma.GroupUncheckedUpdateWithoutIncomesInput>
 }
 
+export type GroupCreateNestedOneWithoutInvoiceCheckUsagesInput = {
+  create?: Prisma.XOR<Prisma.GroupCreateWithoutInvoiceCheckUsagesInput, Prisma.GroupUncheckedCreateWithoutInvoiceCheckUsagesInput>
+  connectOrCreate?: Prisma.GroupCreateOrConnectWithoutInvoiceCheckUsagesInput
+  connect?: Prisma.GroupWhereUniqueInput
+}
+
+export type GroupUpdateOneRequiredWithoutInvoiceCheckUsagesNestedInput = {
+  create?: Prisma.XOR<Prisma.GroupCreateWithoutInvoiceCheckUsagesInput, Prisma.GroupUncheckedCreateWithoutInvoiceCheckUsagesInput>
+  connectOrCreate?: Prisma.GroupCreateOrConnectWithoutInvoiceCheckUsagesInput
+  upsert?: Prisma.GroupUpsertWithoutInvoiceCheckUsagesInput
+  connect?: Prisma.GroupWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.GroupUpdateToOneWithWhereWithoutInvoiceCheckUsagesInput, Prisma.GroupUpdateWithoutInvoiceCheckUsagesInput>, Prisma.GroupUncheckedUpdateWithoutInvoiceCheckUsagesInput>
+}
+
+export type GroupCreateNestedOneWithoutBillingCheckoutsInput = {
+  create?: Prisma.XOR<Prisma.GroupCreateWithoutBillingCheckoutsInput, Prisma.GroupUncheckedCreateWithoutBillingCheckoutsInput>
+  connectOrCreate?: Prisma.GroupCreateOrConnectWithoutBillingCheckoutsInput
+  connect?: Prisma.GroupWhereUniqueInput
+}
+
+export type GroupUpdateOneRequiredWithoutBillingCheckoutsNestedInput = {
+  create?: Prisma.XOR<Prisma.GroupCreateWithoutBillingCheckoutsInput, Prisma.GroupUncheckedCreateWithoutBillingCheckoutsInput>
+  connectOrCreate?: Prisma.GroupCreateOrConnectWithoutBillingCheckoutsInput
+  upsert?: Prisma.GroupUpsertWithoutBillingCheckoutsInput
+  connect?: Prisma.GroupWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.GroupUpdateToOneWithWhereWithoutBillingCheckoutsInput, Prisma.GroupUpdateWithoutBillingCheckoutsInput>, Prisma.GroupUncheckedUpdateWithoutBillingCheckoutsInput>
+}
+
 export type GroupCreateWithoutUsersInput = {
   id?: string
   title: string
   description?: string | null
   inviteCode: string
+  plan?: $Enums.GroupPlan
+  planSource?: $Enums.PlanSource | null
+  premiumUntil?: Date | string | null
+  asaasCustomerId?: string | null
+  asaasSubscriptionId?: string | null
+  billingCycle?: $Enums.BillingCycle | null
   createdAt?: Date | string
   updatedAt?: Date | string
   categories?: Prisma.CategoryCreateNestedManyWithoutGroupInput
@@ -477,6 +669,8 @@ export type GroupCreateWithoutUsersInput = {
   incomes?: Prisma.IncomeCreateNestedManyWithoutGroupInput
   recurrences?: Prisma.RecurrenceCreateNestedManyWithoutGroupInput
   cards?: Prisma.CardCreateNestedManyWithoutGroupInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageCreateNestedManyWithoutGroupInput
+  billingCheckouts?: Prisma.BillingCheckoutCreateNestedManyWithoutGroupInput
 }
 
 export type GroupUncheckedCreateWithoutUsersInput = {
@@ -484,6 +678,12 @@ export type GroupUncheckedCreateWithoutUsersInput = {
   title: string
   description?: string | null
   inviteCode: string
+  plan?: $Enums.GroupPlan
+  planSource?: $Enums.PlanSource | null
+  premiumUntil?: Date | string | null
+  asaasCustomerId?: string | null
+  asaasSubscriptionId?: string | null
+  billingCycle?: $Enums.BillingCycle | null
   createdAt?: Date | string
   updatedAt?: Date | string
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutGroupInput
@@ -491,6 +691,8 @@ export type GroupUncheckedCreateWithoutUsersInput = {
   incomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutGroupInput
   recurrences?: Prisma.RecurrenceUncheckedCreateNestedManyWithoutGroupInput
   cards?: Prisma.CardUncheckedCreateNestedManyWithoutGroupInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedCreateNestedManyWithoutGroupInput
+  billingCheckouts?: Prisma.BillingCheckoutUncheckedCreateNestedManyWithoutGroupInput
 }
 
 export type GroupCreateOrConnectWithoutUsersInput = {
@@ -514,6 +716,12 @@ export type GroupUpdateWithoutUsersInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  plan?: Prisma.EnumGroupPlanFieldUpdateOperationsInput | $Enums.GroupPlan
+  planSource?: Prisma.NullableEnumPlanSourceFieldUpdateOperationsInput | $Enums.PlanSource | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  asaasCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  asaasSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingCycle?: Prisma.NullableEnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categories?: Prisma.CategoryUpdateManyWithoutGroupNestedInput
@@ -521,6 +729,8 @@ export type GroupUpdateWithoutUsersInput = {
   incomes?: Prisma.IncomeUpdateManyWithoutGroupNestedInput
   recurrences?: Prisma.RecurrenceUpdateManyWithoutGroupNestedInput
   cards?: Prisma.CardUpdateManyWithoutGroupNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUpdateManyWithoutGroupNestedInput
+  billingCheckouts?: Prisma.BillingCheckoutUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupUncheckedUpdateWithoutUsersInput = {
@@ -528,6 +738,12 @@ export type GroupUncheckedUpdateWithoutUsersInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  plan?: Prisma.EnumGroupPlanFieldUpdateOperationsInput | $Enums.GroupPlan
+  planSource?: Prisma.NullableEnumPlanSourceFieldUpdateOperationsInput | $Enums.PlanSource | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  asaasCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  asaasSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingCycle?: Prisma.NullableEnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutGroupNestedInput
@@ -535,6 +751,8 @@ export type GroupUncheckedUpdateWithoutUsersInput = {
   incomes?: Prisma.IncomeUncheckedUpdateManyWithoutGroupNestedInput
   recurrences?: Prisma.RecurrenceUncheckedUpdateManyWithoutGroupNestedInput
   cards?: Prisma.CardUncheckedUpdateManyWithoutGroupNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedUpdateManyWithoutGroupNestedInput
+  billingCheckouts?: Prisma.BillingCheckoutUncheckedUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupCreateWithoutCategoriesInput = {
@@ -542,6 +760,12 @@ export type GroupCreateWithoutCategoriesInput = {
   title: string
   description?: string | null
   inviteCode: string
+  plan?: $Enums.GroupPlan
+  planSource?: $Enums.PlanSource | null
+  premiumUntil?: Date | string | null
+  asaasCustomerId?: string | null
+  asaasSubscriptionId?: string | null
+  billingCycle?: $Enums.BillingCycle | null
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserCreateNestedManyWithoutGroupInput
@@ -549,6 +773,8 @@ export type GroupCreateWithoutCategoriesInput = {
   incomes?: Prisma.IncomeCreateNestedManyWithoutGroupInput
   recurrences?: Prisma.RecurrenceCreateNestedManyWithoutGroupInput
   cards?: Prisma.CardCreateNestedManyWithoutGroupInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageCreateNestedManyWithoutGroupInput
+  billingCheckouts?: Prisma.BillingCheckoutCreateNestedManyWithoutGroupInput
 }
 
 export type GroupUncheckedCreateWithoutCategoriesInput = {
@@ -556,6 +782,12 @@ export type GroupUncheckedCreateWithoutCategoriesInput = {
   title: string
   description?: string | null
   inviteCode: string
+  plan?: $Enums.GroupPlan
+  planSource?: $Enums.PlanSource | null
+  premiumUntil?: Date | string | null
+  asaasCustomerId?: string | null
+  asaasSubscriptionId?: string | null
+  billingCycle?: $Enums.BillingCycle | null
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserUncheckedCreateNestedManyWithoutGroupInput
@@ -563,6 +795,8 @@ export type GroupUncheckedCreateWithoutCategoriesInput = {
   incomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutGroupInput
   recurrences?: Prisma.RecurrenceUncheckedCreateNestedManyWithoutGroupInput
   cards?: Prisma.CardUncheckedCreateNestedManyWithoutGroupInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedCreateNestedManyWithoutGroupInput
+  billingCheckouts?: Prisma.BillingCheckoutUncheckedCreateNestedManyWithoutGroupInput
 }
 
 export type GroupCreateOrConnectWithoutCategoriesInput = {
@@ -586,6 +820,12 @@ export type GroupUpdateWithoutCategoriesInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  plan?: Prisma.EnumGroupPlanFieldUpdateOperationsInput | $Enums.GroupPlan
+  planSource?: Prisma.NullableEnumPlanSourceFieldUpdateOperationsInput | $Enums.PlanSource | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  asaasCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  asaasSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingCycle?: Prisma.NullableEnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUpdateManyWithoutGroupNestedInput
@@ -593,6 +833,8 @@ export type GroupUpdateWithoutCategoriesInput = {
   incomes?: Prisma.IncomeUpdateManyWithoutGroupNestedInput
   recurrences?: Prisma.RecurrenceUpdateManyWithoutGroupNestedInput
   cards?: Prisma.CardUpdateManyWithoutGroupNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUpdateManyWithoutGroupNestedInput
+  billingCheckouts?: Prisma.BillingCheckoutUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupUncheckedUpdateWithoutCategoriesInput = {
@@ -600,6 +842,12 @@ export type GroupUncheckedUpdateWithoutCategoriesInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  plan?: Prisma.EnumGroupPlanFieldUpdateOperationsInput | $Enums.GroupPlan
+  planSource?: Prisma.NullableEnumPlanSourceFieldUpdateOperationsInput | $Enums.PlanSource | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  asaasCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  asaasSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingCycle?: Prisma.NullableEnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUncheckedUpdateManyWithoutGroupNestedInput
@@ -607,6 +855,8 @@ export type GroupUncheckedUpdateWithoutCategoriesInput = {
   incomes?: Prisma.IncomeUncheckedUpdateManyWithoutGroupNestedInput
   recurrences?: Prisma.RecurrenceUncheckedUpdateManyWithoutGroupNestedInput
   cards?: Prisma.CardUncheckedUpdateManyWithoutGroupNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedUpdateManyWithoutGroupNestedInput
+  billingCheckouts?: Prisma.BillingCheckoutUncheckedUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupCreateWithoutCardsInput = {
@@ -614,6 +864,12 @@ export type GroupCreateWithoutCardsInput = {
   title: string
   description?: string | null
   inviteCode: string
+  plan?: $Enums.GroupPlan
+  planSource?: $Enums.PlanSource | null
+  premiumUntil?: Date | string | null
+  asaasCustomerId?: string | null
+  asaasSubscriptionId?: string | null
+  billingCycle?: $Enums.BillingCycle | null
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserCreateNestedManyWithoutGroupInput
@@ -621,6 +877,8 @@ export type GroupCreateWithoutCardsInput = {
   expenses?: Prisma.ExpenseCreateNestedManyWithoutGroupInput
   incomes?: Prisma.IncomeCreateNestedManyWithoutGroupInput
   recurrences?: Prisma.RecurrenceCreateNestedManyWithoutGroupInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageCreateNestedManyWithoutGroupInput
+  billingCheckouts?: Prisma.BillingCheckoutCreateNestedManyWithoutGroupInput
 }
 
 export type GroupUncheckedCreateWithoutCardsInput = {
@@ -628,6 +886,12 @@ export type GroupUncheckedCreateWithoutCardsInput = {
   title: string
   description?: string | null
   inviteCode: string
+  plan?: $Enums.GroupPlan
+  planSource?: $Enums.PlanSource | null
+  premiumUntil?: Date | string | null
+  asaasCustomerId?: string | null
+  asaasSubscriptionId?: string | null
+  billingCycle?: $Enums.BillingCycle | null
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserUncheckedCreateNestedManyWithoutGroupInput
@@ -635,6 +899,8 @@ export type GroupUncheckedCreateWithoutCardsInput = {
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutGroupInput
   incomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutGroupInput
   recurrences?: Prisma.RecurrenceUncheckedCreateNestedManyWithoutGroupInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedCreateNestedManyWithoutGroupInput
+  billingCheckouts?: Prisma.BillingCheckoutUncheckedCreateNestedManyWithoutGroupInput
 }
 
 export type GroupCreateOrConnectWithoutCardsInput = {
@@ -658,6 +924,12 @@ export type GroupUpdateWithoutCardsInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  plan?: Prisma.EnumGroupPlanFieldUpdateOperationsInput | $Enums.GroupPlan
+  planSource?: Prisma.NullableEnumPlanSourceFieldUpdateOperationsInput | $Enums.PlanSource | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  asaasCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  asaasSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingCycle?: Prisma.NullableEnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUpdateManyWithoutGroupNestedInput
@@ -665,6 +937,8 @@ export type GroupUpdateWithoutCardsInput = {
   expenses?: Prisma.ExpenseUpdateManyWithoutGroupNestedInput
   incomes?: Prisma.IncomeUpdateManyWithoutGroupNestedInput
   recurrences?: Prisma.RecurrenceUpdateManyWithoutGroupNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUpdateManyWithoutGroupNestedInput
+  billingCheckouts?: Prisma.BillingCheckoutUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupUncheckedUpdateWithoutCardsInput = {
@@ -672,6 +946,12 @@ export type GroupUncheckedUpdateWithoutCardsInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  plan?: Prisma.EnumGroupPlanFieldUpdateOperationsInput | $Enums.GroupPlan
+  planSource?: Prisma.NullableEnumPlanSourceFieldUpdateOperationsInput | $Enums.PlanSource | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  asaasCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  asaasSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingCycle?: Prisma.NullableEnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUncheckedUpdateManyWithoutGroupNestedInput
@@ -679,6 +959,8 @@ export type GroupUncheckedUpdateWithoutCardsInput = {
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutGroupNestedInput
   incomes?: Prisma.IncomeUncheckedUpdateManyWithoutGroupNestedInput
   recurrences?: Prisma.RecurrenceUncheckedUpdateManyWithoutGroupNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedUpdateManyWithoutGroupNestedInput
+  billingCheckouts?: Prisma.BillingCheckoutUncheckedUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupCreateWithoutExpensesInput = {
@@ -686,6 +968,12 @@ export type GroupCreateWithoutExpensesInput = {
   title: string
   description?: string | null
   inviteCode: string
+  plan?: $Enums.GroupPlan
+  planSource?: $Enums.PlanSource | null
+  premiumUntil?: Date | string | null
+  asaasCustomerId?: string | null
+  asaasSubscriptionId?: string | null
+  billingCycle?: $Enums.BillingCycle | null
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserCreateNestedManyWithoutGroupInput
@@ -693,6 +981,8 @@ export type GroupCreateWithoutExpensesInput = {
   incomes?: Prisma.IncomeCreateNestedManyWithoutGroupInput
   recurrences?: Prisma.RecurrenceCreateNestedManyWithoutGroupInput
   cards?: Prisma.CardCreateNestedManyWithoutGroupInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageCreateNestedManyWithoutGroupInput
+  billingCheckouts?: Prisma.BillingCheckoutCreateNestedManyWithoutGroupInput
 }
 
 export type GroupUncheckedCreateWithoutExpensesInput = {
@@ -700,6 +990,12 @@ export type GroupUncheckedCreateWithoutExpensesInput = {
   title: string
   description?: string | null
   inviteCode: string
+  plan?: $Enums.GroupPlan
+  planSource?: $Enums.PlanSource | null
+  premiumUntil?: Date | string | null
+  asaasCustomerId?: string | null
+  asaasSubscriptionId?: string | null
+  billingCycle?: $Enums.BillingCycle | null
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserUncheckedCreateNestedManyWithoutGroupInput
@@ -707,6 +1003,8 @@ export type GroupUncheckedCreateWithoutExpensesInput = {
   incomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutGroupInput
   recurrences?: Prisma.RecurrenceUncheckedCreateNestedManyWithoutGroupInput
   cards?: Prisma.CardUncheckedCreateNestedManyWithoutGroupInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedCreateNestedManyWithoutGroupInput
+  billingCheckouts?: Prisma.BillingCheckoutUncheckedCreateNestedManyWithoutGroupInput
 }
 
 export type GroupCreateOrConnectWithoutExpensesInput = {
@@ -730,6 +1028,12 @@ export type GroupUpdateWithoutExpensesInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  plan?: Prisma.EnumGroupPlanFieldUpdateOperationsInput | $Enums.GroupPlan
+  planSource?: Prisma.NullableEnumPlanSourceFieldUpdateOperationsInput | $Enums.PlanSource | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  asaasCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  asaasSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingCycle?: Prisma.NullableEnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUpdateManyWithoutGroupNestedInput
@@ -737,6 +1041,8 @@ export type GroupUpdateWithoutExpensesInput = {
   incomes?: Prisma.IncomeUpdateManyWithoutGroupNestedInput
   recurrences?: Prisma.RecurrenceUpdateManyWithoutGroupNestedInput
   cards?: Prisma.CardUpdateManyWithoutGroupNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUpdateManyWithoutGroupNestedInput
+  billingCheckouts?: Prisma.BillingCheckoutUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupUncheckedUpdateWithoutExpensesInput = {
@@ -744,6 +1050,12 @@ export type GroupUncheckedUpdateWithoutExpensesInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  plan?: Prisma.EnumGroupPlanFieldUpdateOperationsInput | $Enums.GroupPlan
+  planSource?: Prisma.NullableEnumPlanSourceFieldUpdateOperationsInput | $Enums.PlanSource | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  asaasCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  asaasSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingCycle?: Prisma.NullableEnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUncheckedUpdateManyWithoutGroupNestedInput
@@ -751,6 +1063,8 @@ export type GroupUncheckedUpdateWithoutExpensesInput = {
   incomes?: Prisma.IncomeUncheckedUpdateManyWithoutGroupNestedInput
   recurrences?: Prisma.RecurrenceUncheckedUpdateManyWithoutGroupNestedInput
   cards?: Prisma.CardUncheckedUpdateManyWithoutGroupNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedUpdateManyWithoutGroupNestedInput
+  billingCheckouts?: Prisma.BillingCheckoutUncheckedUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupCreateWithoutRecurrencesInput = {
@@ -758,6 +1072,12 @@ export type GroupCreateWithoutRecurrencesInput = {
   title: string
   description?: string | null
   inviteCode: string
+  plan?: $Enums.GroupPlan
+  planSource?: $Enums.PlanSource | null
+  premiumUntil?: Date | string | null
+  asaasCustomerId?: string | null
+  asaasSubscriptionId?: string | null
+  billingCycle?: $Enums.BillingCycle | null
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserCreateNestedManyWithoutGroupInput
@@ -765,6 +1085,8 @@ export type GroupCreateWithoutRecurrencesInput = {
   expenses?: Prisma.ExpenseCreateNestedManyWithoutGroupInput
   incomes?: Prisma.IncomeCreateNestedManyWithoutGroupInput
   cards?: Prisma.CardCreateNestedManyWithoutGroupInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageCreateNestedManyWithoutGroupInput
+  billingCheckouts?: Prisma.BillingCheckoutCreateNestedManyWithoutGroupInput
 }
 
 export type GroupUncheckedCreateWithoutRecurrencesInput = {
@@ -772,6 +1094,12 @@ export type GroupUncheckedCreateWithoutRecurrencesInput = {
   title: string
   description?: string | null
   inviteCode: string
+  plan?: $Enums.GroupPlan
+  planSource?: $Enums.PlanSource | null
+  premiumUntil?: Date | string | null
+  asaasCustomerId?: string | null
+  asaasSubscriptionId?: string | null
+  billingCycle?: $Enums.BillingCycle | null
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserUncheckedCreateNestedManyWithoutGroupInput
@@ -779,6 +1107,8 @@ export type GroupUncheckedCreateWithoutRecurrencesInput = {
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutGroupInput
   incomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutGroupInput
   cards?: Prisma.CardUncheckedCreateNestedManyWithoutGroupInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedCreateNestedManyWithoutGroupInput
+  billingCheckouts?: Prisma.BillingCheckoutUncheckedCreateNestedManyWithoutGroupInput
 }
 
 export type GroupCreateOrConnectWithoutRecurrencesInput = {
@@ -802,6 +1132,12 @@ export type GroupUpdateWithoutRecurrencesInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  plan?: Prisma.EnumGroupPlanFieldUpdateOperationsInput | $Enums.GroupPlan
+  planSource?: Prisma.NullableEnumPlanSourceFieldUpdateOperationsInput | $Enums.PlanSource | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  asaasCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  asaasSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingCycle?: Prisma.NullableEnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUpdateManyWithoutGroupNestedInput
@@ -809,6 +1145,8 @@ export type GroupUpdateWithoutRecurrencesInput = {
   expenses?: Prisma.ExpenseUpdateManyWithoutGroupNestedInput
   incomes?: Prisma.IncomeUpdateManyWithoutGroupNestedInput
   cards?: Prisma.CardUpdateManyWithoutGroupNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUpdateManyWithoutGroupNestedInput
+  billingCheckouts?: Prisma.BillingCheckoutUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupUncheckedUpdateWithoutRecurrencesInput = {
@@ -816,6 +1154,12 @@ export type GroupUncheckedUpdateWithoutRecurrencesInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  plan?: Prisma.EnumGroupPlanFieldUpdateOperationsInput | $Enums.GroupPlan
+  planSource?: Prisma.NullableEnumPlanSourceFieldUpdateOperationsInput | $Enums.PlanSource | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  asaasCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  asaasSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingCycle?: Prisma.NullableEnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUncheckedUpdateManyWithoutGroupNestedInput
@@ -823,6 +1167,8 @@ export type GroupUncheckedUpdateWithoutRecurrencesInput = {
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutGroupNestedInput
   incomes?: Prisma.IncomeUncheckedUpdateManyWithoutGroupNestedInput
   cards?: Prisma.CardUncheckedUpdateManyWithoutGroupNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedUpdateManyWithoutGroupNestedInput
+  billingCheckouts?: Prisma.BillingCheckoutUncheckedUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupCreateWithoutIncomesInput = {
@@ -830,6 +1176,12 @@ export type GroupCreateWithoutIncomesInput = {
   title: string
   description?: string | null
   inviteCode: string
+  plan?: $Enums.GroupPlan
+  planSource?: $Enums.PlanSource | null
+  premiumUntil?: Date | string | null
+  asaasCustomerId?: string | null
+  asaasSubscriptionId?: string | null
+  billingCycle?: $Enums.BillingCycle | null
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserCreateNestedManyWithoutGroupInput
@@ -837,6 +1189,8 @@ export type GroupCreateWithoutIncomesInput = {
   expenses?: Prisma.ExpenseCreateNestedManyWithoutGroupInput
   recurrences?: Prisma.RecurrenceCreateNestedManyWithoutGroupInput
   cards?: Prisma.CardCreateNestedManyWithoutGroupInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageCreateNestedManyWithoutGroupInput
+  billingCheckouts?: Prisma.BillingCheckoutCreateNestedManyWithoutGroupInput
 }
 
 export type GroupUncheckedCreateWithoutIncomesInput = {
@@ -844,6 +1198,12 @@ export type GroupUncheckedCreateWithoutIncomesInput = {
   title: string
   description?: string | null
   inviteCode: string
+  plan?: $Enums.GroupPlan
+  planSource?: $Enums.PlanSource | null
+  premiumUntil?: Date | string | null
+  asaasCustomerId?: string | null
+  asaasSubscriptionId?: string | null
+  billingCycle?: $Enums.BillingCycle | null
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserUncheckedCreateNestedManyWithoutGroupInput
@@ -851,6 +1211,8 @@ export type GroupUncheckedCreateWithoutIncomesInput = {
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutGroupInput
   recurrences?: Prisma.RecurrenceUncheckedCreateNestedManyWithoutGroupInput
   cards?: Prisma.CardUncheckedCreateNestedManyWithoutGroupInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedCreateNestedManyWithoutGroupInput
+  billingCheckouts?: Prisma.BillingCheckoutUncheckedCreateNestedManyWithoutGroupInput
 }
 
 export type GroupCreateOrConnectWithoutIncomesInput = {
@@ -874,6 +1236,12 @@ export type GroupUpdateWithoutIncomesInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  plan?: Prisma.EnumGroupPlanFieldUpdateOperationsInput | $Enums.GroupPlan
+  planSource?: Prisma.NullableEnumPlanSourceFieldUpdateOperationsInput | $Enums.PlanSource | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  asaasCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  asaasSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingCycle?: Prisma.NullableEnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUpdateManyWithoutGroupNestedInput
@@ -881,6 +1249,8 @@ export type GroupUpdateWithoutIncomesInput = {
   expenses?: Prisma.ExpenseUpdateManyWithoutGroupNestedInput
   recurrences?: Prisma.RecurrenceUpdateManyWithoutGroupNestedInput
   cards?: Prisma.CardUpdateManyWithoutGroupNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUpdateManyWithoutGroupNestedInput
+  billingCheckouts?: Prisma.BillingCheckoutUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupUncheckedUpdateWithoutIncomesInput = {
@@ -888,6 +1258,12 @@ export type GroupUncheckedUpdateWithoutIncomesInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  plan?: Prisma.EnumGroupPlanFieldUpdateOperationsInput | $Enums.GroupPlan
+  planSource?: Prisma.NullableEnumPlanSourceFieldUpdateOperationsInput | $Enums.PlanSource | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  asaasCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  asaasSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingCycle?: Prisma.NullableEnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUncheckedUpdateManyWithoutGroupNestedInput
@@ -895,6 +1271,216 @@ export type GroupUncheckedUpdateWithoutIncomesInput = {
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutGroupNestedInput
   recurrences?: Prisma.RecurrenceUncheckedUpdateManyWithoutGroupNestedInput
   cards?: Prisma.CardUncheckedUpdateManyWithoutGroupNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedUpdateManyWithoutGroupNestedInput
+  billingCheckouts?: Prisma.BillingCheckoutUncheckedUpdateManyWithoutGroupNestedInput
+}
+
+export type GroupCreateWithoutInvoiceCheckUsagesInput = {
+  id?: string
+  title: string
+  description?: string | null
+  inviteCode: string
+  plan?: $Enums.GroupPlan
+  planSource?: $Enums.PlanSource | null
+  premiumUntil?: Date | string | null
+  asaasCustomerId?: string | null
+  asaasSubscriptionId?: string | null
+  billingCycle?: $Enums.BillingCycle | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  users?: Prisma.UserCreateNestedManyWithoutGroupInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutGroupInput
+  expenses?: Prisma.ExpenseCreateNestedManyWithoutGroupInput
+  incomes?: Prisma.IncomeCreateNestedManyWithoutGroupInput
+  recurrences?: Prisma.RecurrenceCreateNestedManyWithoutGroupInput
+  cards?: Prisma.CardCreateNestedManyWithoutGroupInput
+  billingCheckouts?: Prisma.BillingCheckoutCreateNestedManyWithoutGroupInput
+}
+
+export type GroupUncheckedCreateWithoutInvoiceCheckUsagesInput = {
+  id?: string
+  title: string
+  description?: string | null
+  inviteCode: string
+  plan?: $Enums.GroupPlan
+  planSource?: $Enums.PlanSource | null
+  premiumUntil?: Date | string | null
+  asaasCustomerId?: string | null
+  asaasSubscriptionId?: string | null
+  billingCycle?: $Enums.BillingCycle | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutGroupInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutGroupInput
+  expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutGroupInput
+  incomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutGroupInput
+  recurrences?: Prisma.RecurrenceUncheckedCreateNestedManyWithoutGroupInput
+  cards?: Prisma.CardUncheckedCreateNestedManyWithoutGroupInput
+  billingCheckouts?: Prisma.BillingCheckoutUncheckedCreateNestedManyWithoutGroupInput
+}
+
+export type GroupCreateOrConnectWithoutInvoiceCheckUsagesInput = {
+  where: Prisma.GroupWhereUniqueInput
+  create: Prisma.XOR<Prisma.GroupCreateWithoutInvoiceCheckUsagesInput, Prisma.GroupUncheckedCreateWithoutInvoiceCheckUsagesInput>
+}
+
+export type GroupUpsertWithoutInvoiceCheckUsagesInput = {
+  update: Prisma.XOR<Prisma.GroupUpdateWithoutInvoiceCheckUsagesInput, Prisma.GroupUncheckedUpdateWithoutInvoiceCheckUsagesInput>
+  create: Prisma.XOR<Prisma.GroupCreateWithoutInvoiceCheckUsagesInput, Prisma.GroupUncheckedCreateWithoutInvoiceCheckUsagesInput>
+  where?: Prisma.GroupWhereInput
+}
+
+export type GroupUpdateToOneWithWhereWithoutInvoiceCheckUsagesInput = {
+  where?: Prisma.GroupWhereInput
+  data: Prisma.XOR<Prisma.GroupUpdateWithoutInvoiceCheckUsagesInput, Prisma.GroupUncheckedUpdateWithoutInvoiceCheckUsagesInput>
+}
+
+export type GroupUpdateWithoutInvoiceCheckUsagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  plan?: Prisma.EnumGroupPlanFieldUpdateOperationsInput | $Enums.GroupPlan
+  planSource?: Prisma.NullableEnumPlanSourceFieldUpdateOperationsInput | $Enums.PlanSource | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  asaasCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  asaasSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingCycle?: Prisma.NullableEnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  users?: Prisma.UserUpdateManyWithoutGroupNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutGroupNestedInput
+  expenses?: Prisma.ExpenseUpdateManyWithoutGroupNestedInput
+  incomes?: Prisma.IncomeUpdateManyWithoutGroupNestedInput
+  recurrences?: Prisma.RecurrenceUpdateManyWithoutGroupNestedInput
+  cards?: Prisma.CardUpdateManyWithoutGroupNestedInput
+  billingCheckouts?: Prisma.BillingCheckoutUpdateManyWithoutGroupNestedInput
+}
+
+export type GroupUncheckedUpdateWithoutInvoiceCheckUsagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  plan?: Prisma.EnumGroupPlanFieldUpdateOperationsInput | $Enums.GroupPlan
+  planSource?: Prisma.NullableEnumPlanSourceFieldUpdateOperationsInput | $Enums.PlanSource | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  asaasCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  asaasSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingCycle?: Prisma.NullableEnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  users?: Prisma.UserUncheckedUpdateManyWithoutGroupNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutGroupNestedInput
+  expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutGroupNestedInput
+  incomes?: Prisma.IncomeUncheckedUpdateManyWithoutGroupNestedInput
+  recurrences?: Prisma.RecurrenceUncheckedUpdateManyWithoutGroupNestedInput
+  cards?: Prisma.CardUncheckedUpdateManyWithoutGroupNestedInput
+  billingCheckouts?: Prisma.BillingCheckoutUncheckedUpdateManyWithoutGroupNestedInput
+}
+
+export type GroupCreateWithoutBillingCheckoutsInput = {
+  id?: string
+  title: string
+  description?: string | null
+  inviteCode: string
+  plan?: $Enums.GroupPlan
+  planSource?: $Enums.PlanSource | null
+  premiumUntil?: Date | string | null
+  asaasCustomerId?: string | null
+  asaasSubscriptionId?: string | null
+  billingCycle?: $Enums.BillingCycle | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  users?: Prisma.UserCreateNestedManyWithoutGroupInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutGroupInput
+  expenses?: Prisma.ExpenseCreateNestedManyWithoutGroupInput
+  incomes?: Prisma.IncomeCreateNestedManyWithoutGroupInput
+  recurrences?: Prisma.RecurrenceCreateNestedManyWithoutGroupInput
+  cards?: Prisma.CardCreateNestedManyWithoutGroupInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageCreateNestedManyWithoutGroupInput
+}
+
+export type GroupUncheckedCreateWithoutBillingCheckoutsInput = {
+  id?: string
+  title: string
+  description?: string | null
+  inviteCode: string
+  plan?: $Enums.GroupPlan
+  planSource?: $Enums.PlanSource | null
+  premiumUntil?: Date | string | null
+  asaasCustomerId?: string | null
+  asaasSubscriptionId?: string | null
+  billingCycle?: $Enums.BillingCycle | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutGroupInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutGroupInput
+  expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutGroupInput
+  incomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutGroupInput
+  recurrences?: Prisma.RecurrenceUncheckedCreateNestedManyWithoutGroupInput
+  cards?: Prisma.CardUncheckedCreateNestedManyWithoutGroupInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedCreateNestedManyWithoutGroupInput
+}
+
+export type GroupCreateOrConnectWithoutBillingCheckoutsInput = {
+  where: Prisma.GroupWhereUniqueInput
+  create: Prisma.XOR<Prisma.GroupCreateWithoutBillingCheckoutsInput, Prisma.GroupUncheckedCreateWithoutBillingCheckoutsInput>
+}
+
+export type GroupUpsertWithoutBillingCheckoutsInput = {
+  update: Prisma.XOR<Prisma.GroupUpdateWithoutBillingCheckoutsInput, Prisma.GroupUncheckedUpdateWithoutBillingCheckoutsInput>
+  create: Prisma.XOR<Prisma.GroupCreateWithoutBillingCheckoutsInput, Prisma.GroupUncheckedCreateWithoutBillingCheckoutsInput>
+  where?: Prisma.GroupWhereInput
+}
+
+export type GroupUpdateToOneWithWhereWithoutBillingCheckoutsInput = {
+  where?: Prisma.GroupWhereInput
+  data: Prisma.XOR<Prisma.GroupUpdateWithoutBillingCheckoutsInput, Prisma.GroupUncheckedUpdateWithoutBillingCheckoutsInput>
+}
+
+export type GroupUpdateWithoutBillingCheckoutsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  plan?: Prisma.EnumGroupPlanFieldUpdateOperationsInput | $Enums.GroupPlan
+  planSource?: Prisma.NullableEnumPlanSourceFieldUpdateOperationsInput | $Enums.PlanSource | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  asaasCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  asaasSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingCycle?: Prisma.NullableEnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  users?: Prisma.UserUpdateManyWithoutGroupNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutGroupNestedInput
+  expenses?: Prisma.ExpenseUpdateManyWithoutGroupNestedInput
+  incomes?: Prisma.IncomeUpdateManyWithoutGroupNestedInput
+  recurrences?: Prisma.RecurrenceUpdateManyWithoutGroupNestedInput
+  cards?: Prisma.CardUpdateManyWithoutGroupNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUpdateManyWithoutGroupNestedInput
+}
+
+export type GroupUncheckedUpdateWithoutBillingCheckoutsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  plan?: Prisma.EnumGroupPlanFieldUpdateOperationsInput | $Enums.GroupPlan
+  planSource?: Prisma.NullableEnumPlanSourceFieldUpdateOperationsInput | $Enums.PlanSource | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  asaasCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  asaasSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingCycle?: Prisma.NullableEnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  users?: Prisma.UserUncheckedUpdateManyWithoutGroupNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutGroupNestedInput
+  expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutGroupNestedInput
+  incomes?: Prisma.IncomeUncheckedUpdateManyWithoutGroupNestedInput
+  recurrences?: Prisma.RecurrenceUncheckedUpdateManyWithoutGroupNestedInput
+  cards?: Prisma.CardUncheckedUpdateManyWithoutGroupNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedUpdateManyWithoutGroupNestedInput
 }
 
 
@@ -909,6 +1495,8 @@ export type GroupCountOutputType = {
   incomes: number
   recurrences: number
   cards: number
+  invoiceCheckUsages: number
+  billingCheckouts: number
 }
 
 export type GroupCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -918,6 +1506,8 @@ export type GroupCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.
   incomes?: boolean | GroupCountOutputTypeCountIncomesArgs
   recurrences?: boolean | GroupCountOutputTypeCountRecurrencesArgs
   cards?: boolean | GroupCountOutputTypeCountCardsArgs
+  invoiceCheckUsages?: boolean | GroupCountOutputTypeCountInvoiceCheckUsagesArgs
+  billingCheckouts?: boolean | GroupCountOutputTypeCountBillingCheckoutsArgs
 }
 
 /**
@@ -972,12 +1562,32 @@ export type GroupCountOutputTypeCountCardsArgs<ExtArgs extends runtime.Types.Ext
   where?: Prisma.CardWhereInput
 }
 
+/**
+ * GroupCountOutputType without action
+ */
+export type GroupCountOutputTypeCountInvoiceCheckUsagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InvoiceCheckUsageWhereInput
+}
+
+/**
+ * GroupCountOutputType without action
+ */
+export type GroupCountOutputTypeCountBillingCheckoutsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BillingCheckoutWhereInput
+}
+
 
 export type GroupSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   title?: boolean
   description?: boolean
   inviteCode?: boolean
+  plan?: boolean
+  planSource?: boolean
+  premiumUntil?: boolean
+  asaasCustomerId?: boolean
+  asaasSubscriptionId?: boolean
+  billingCycle?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   users?: boolean | Prisma.Group$usersArgs<ExtArgs>
@@ -986,6 +1596,8 @@ export type GroupSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   incomes?: boolean | Prisma.Group$incomesArgs<ExtArgs>
   recurrences?: boolean | Prisma.Group$recurrencesArgs<ExtArgs>
   cards?: boolean | Prisma.Group$cardsArgs<ExtArgs>
+  invoiceCheckUsages?: boolean | Prisma.Group$invoiceCheckUsagesArgs<ExtArgs>
+  billingCheckouts?: boolean | Prisma.Group$billingCheckoutsArgs<ExtArgs>
   _count?: boolean | Prisma.GroupCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["group"]>
 
@@ -994,6 +1606,12 @@ export type GroupSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   title?: boolean
   description?: boolean
   inviteCode?: boolean
+  plan?: boolean
+  planSource?: boolean
+  premiumUntil?: boolean
+  asaasCustomerId?: boolean
+  asaasSubscriptionId?: boolean
+  billingCycle?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["group"]>
@@ -1003,6 +1621,12 @@ export type GroupSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   title?: boolean
   description?: boolean
   inviteCode?: boolean
+  plan?: boolean
+  planSource?: boolean
+  premiumUntil?: boolean
+  asaasCustomerId?: boolean
+  asaasSubscriptionId?: boolean
+  billingCycle?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["group"]>
@@ -1012,11 +1636,17 @@ export type GroupSelectScalar = {
   title?: boolean
   description?: boolean
   inviteCode?: boolean
+  plan?: boolean
+  planSource?: boolean
+  premiumUntil?: boolean
+  asaasCustomerId?: boolean
+  asaasSubscriptionId?: boolean
+  billingCycle?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type GroupOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "description" | "inviteCode" | "createdAt" | "updatedAt", ExtArgs["result"]["group"]>
+export type GroupOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "description" | "inviteCode" | "plan" | "planSource" | "premiumUntil" | "asaasCustomerId" | "asaasSubscriptionId" | "billingCycle" | "createdAt" | "updatedAt", ExtArgs["result"]["group"]>
 export type GroupInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   users?: boolean | Prisma.Group$usersArgs<ExtArgs>
   categories?: boolean | Prisma.Group$categoriesArgs<ExtArgs>
@@ -1024,6 +1654,8 @@ export type GroupInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   incomes?: boolean | Prisma.Group$incomesArgs<ExtArgs>
   recurrences?: boolean | Prisma.Group$recurrencesArgs<ExtArgs>
   cards?: boolean | Prisma.Group$cardsArgs<ExtArgs>
+  invoiceCheckUsages?: boolean | Prisma.Group$invoiceCheckUsagesArgs<ExtArgs>
+  billingCheckouts?: boolean | Prisma.Group$billingCheckoutsArgs<ExtArgs>
   _count?: boolean | Prisma.GroupCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type GroupIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1038,12 +1670,20 @@ export type $GroupPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     incomes: Prisma.$IncomePayload<ExtArgs>[]
     recurrences: Prisma.$RecurrencePayload<ExtArgs>[]
     cards: Prisma.$CardPayload<ExtArgs>[]
+    invoiceCheckUsages: Prisma.$InvoiceCheckUsagePayload<ExtArgs>[]
+    billingCheckouts: Prisma.$BillingCheckoutPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     title: string
     description: string | null
     inviteCode: string
+    plan: $Enums.GroupPlan
+    planSource: $Enums.PlanSource | null
+    premiumUntil: Date | null
+    asaasCustomerId: string | null
+    asaasSubscriptionId: string | null
+    billingCycle: $Enums.BillingCycle | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["group"]>
@@ -1446,6 +2086,8 @@ export interface Prisma__GroupClient<T, Null = never, ExtArgs extends runtime.Ty
   incomes<T extends Prisma.Group$incomesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Group$incomesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IncomePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   recurrences<T extends Prisma.Group$recurrencesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Group$recurrencesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RecurrencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   cards<T extends Prisma.Group$cardsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Group$cardsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CardPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  invoiceCheckUsages<T extends Prisma.Group$invoiceCheckUsagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Group$invoiceCheckUsagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoiceCheckUsagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  billingCheckouts<T extends Prisma.Group$billingCheckoutsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Group$billingCheckoutsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BillingCheckoutPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1479,6 +2121,12 @@ export interface GroupFieldRefs {
   readonly title: Prisma.FieldRef<"Group", 'String'>
   readonly description: Prisma.FieldRef<"Group", 'String'>
   readonly inviteCode: Prisma.FieldRef<"Group", 'String'>
+  readonly plan: Prisma.FieldRef<"Group", 'GroupPlan'>
+  readonly planSource: Prisma.FieldRef<"Group", 'PlanSource'>
+  readonly premiumUntil: Prisma.FieldRef<"Group", 'DateTime'>
+  readonly asaasCustomerId: Prisma.FieldRef<"Group", 'String'>
+  readonly asaasSubscriptionId: Prisma.FieldRef<"Group", 'String'>
+  readonly billingCycle: Prisma.FieldRef<"Group", 'BillingCycle'>
   readonly createdAt: Prisma.FieldRef<"Group", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Group", 'DateTime'>
 }
@@ -2010,6 +2658,54 @@ export type Group$cardsArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
   take?: number
   skip?: number
   distinct?: Prisma.CardScalarFieldEnum | Prisma.CardScalarFieldEnum[]
+}
+
+/**
+ * Group.invoiceCheckUsages
+ */
+export type Group$invoiceCheckUsagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InvoiceCheckUsage
+   */
+  select?: Prisma.InvoiceCheckUsageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InvoiceCheckUsage
+   */
+  omit?: Prisma.InvoiceCheckUsageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InvoiceCheckUsageInclude<ExtArgs> | null
+  where?: Prisma.InvoiceCheckUsageWhereInput
+  orderBy?: Prisma.InvoiceCheckUsageOrderByWithRelationInput | Prisma.InvoiceCheckUsageOrderByWithRelationInput[]
+  cursor?: Prisma.InvoiceCheckUsageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InvoiceCheckUsageScalarFieldEnum | Prisma.InvoiceCheckUsageScalarFieldEnum[]
+}
+
+/**
+ * Group.billingCheckouts
+ */
+export type Group$billingCheckoutsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BillingCheckout
+   */
+  select?: Prisma.BillingCheckoutSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BillingCheckout
+   */
+  omit?: Prisma.BillingCheckoutOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BillingCheckoutInclude<ExtArgs> | null
+  where?: Prisma.BillingCheckoutWhereInput
+  orderBy?: Prisma.BillingCheckoutOrderByWithRelationInput | Prisma.BillingCheckoutOrderByWithRelationInput[]
+  cursor?: Prisma.BillingCheckoutWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BillingCheckoutScalarFieldEnum | Prisma.BillingCheckoutScalarFieldEnum[]
 }
 
 /**

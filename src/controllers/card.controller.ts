@@ -20,8 +20,9 @@ const create = async (req: Request, res: Response) => {
         if (!parsed.success) return res.status(400).json(z.treeifyError(parsed.error).properties);
 
         const created = await cardService.create(req.user.login, parsed.data);
+        if (!created.ok) return res.status(402).json(created.planLimit);
 
-        return res.status(201).json(created);
+        return res.status(201).json(created.data);
     } catch (error) {
         console.error("[createCard(controller)]: ", error);
         return res.status(500).json({ message: "Failed to create card!" });
@@ -103,6 +104,7 @@ const invoiceCheck = async (req: Request, res: Response) => {
         if (!parsed.success) return res.status(400).json(z.treeifyError(parsed.error).properties);
 
         const result = await invoiceCheckService.check(req.user.login, params.data.id, parsed.data);
+        if (!result.ok && result.reason === "PLAN_LIMIT") return res.status(402).json(result.planLimit);
         if (!result.ok) {
             const failure = INVOICE_FAILURE[result.reason];
             return res.status(failure.status).json({ message: failure.message });

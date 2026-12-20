@@ -6,6 +6,7 @@ import Group from '../models/group.model.js';
 import { JwtUserPayload } from '../types/jwt.js';
 import emailVerificationService from './email-verification.service.js';
 import { isEmailEnabled } from '../utils/email-config.js';
+import { getEffectivePlan } from '../utils/plan.js';
 
 const SECRET_KEY = process.env["SECRET_KEY"];
 if (!SECRET_KEY) throw new Error("Invalid SECRET_KEY!");
@@ -24,7 +25,12 @@ const getMe = async (login: string) => {
         avatar: profile.avatar,
         pendingEmail: profile.pendingEmail, // New email waiting for its link (Settings > Perfil), or null
         group: profile.group ?
-            { title: profile.group.title, totalMembers: await Group.countUsersByGroup(profile.group.id), role: profile.role }
+            {
+                title: profile.group.title,
+                totalMembers: await Group.countUsersByGroup(profile.group.id),
+                role: profile.role,
+                plan: getEffectivePlan(profile.group) // Not in the JWT: it changes (e.g. a paid plan ends)
+            }
             : null
     };
 }

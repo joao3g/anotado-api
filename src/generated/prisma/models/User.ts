@@ -293,6 +293,7 @@ export type UserWhereInput = {
   emailVerificationToken?: Prisma.XOR<Prisma.EmailVerificationTokenNullableScalarRelationFilter, Prisma.EmailVerificationTokenWhereInput> | null
   incomes?: Prisma.IncomeListRelationFilter
   feedbacks?: Prisma.FeedbackListRelationFilter
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -321,6 +322,7 @@ export type UserOrderByWithRelationInput = {
   emailVerificationToken?: Prisma.EmailVerificationTokenOrderByWithRelationInput
   incomes?: Prisma.IncomeOrderByRelationAggregateInput
   feedbacks?: Prisma.FeedbackOrderByRelationAggregateInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -352,6 +354,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   emailVerificationToken?: Prisma.XOR<Prisma.EmailVerificationTokenNullableScalarRelationFilter, Prisma.EmailVerificationTokenWhereInput> | null
   incomes?: Prisma.IncomeListRelationFilter
   feedbacks?: Prisma.FeedbackListRelationFilter
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageListRelationFilter
 }, "id" | "email" | "login" | "whatsappId" | "telegramId">
 
 export type UserOrderByWithAggregationInput = {
@@ -427,6 +430,7 @@ export type UserCreateInput = {
   emailVerificationToken?: Prisma.EmailVerificationTokenCreateNestedOneWithoutUserInput
   incomes?: Prisma.IncomeCreateNestedManyWithoutUserInput
   feedbacks?: Prisma.FeedbackCreateNestedManyWithoutUserInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -454,6 +458,7 @@ export type UserUncheckedCreateInput = {
   emailVerificationToken?: Prisma.EmailVerificationTokenUncheckedCreateNestedOneWithoutUserInput
   incomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutUserInput
   feedbacks?: Prisma.FeedbackUncheckedCreateNestedManyWithoutUserInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -481,6 +486,7 @@ export type UserUpdateInput = {
   emailVerificationToken?: Prisma.EmailVerificationTokenUpdateOneWithoutUserNestedInput
   incomes?: Prisma.IncomeUpdateManyWithoutUserNestedInput
   feedbacks?: Prisma.FeedbackUpdateManyWithoutUserNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -508,6 +514,7 @@ export type UserUncheckedUpdateInput = {
   emailVerificationToken?: Prisma.EmailVerificationTokenUncheckedUpdateOneWithoutUserNestedInput
   incomes?: Prisma.IncomeUncheckedUpdateManyWithoutUserNestedInput
   feedbacks?: Prisma.FeedbackUncheckedUpdateManyWithoutUserNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -803,6 +810,22 @@ export type UserUpdateOneWithoutFeedbacksNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutFeedbacksInput, Prisma.UserUpdateWithoutFeedbacksInput>, Prisma.UserUncheckedUpdateWithoutFeedbacksInput>
 }
 
+export type UserCreateNestedOneWithoutInvoiceCheckUsagesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutInvoiceCheckUsagesInput, Prisma.UserUncheckedCreateWithoutInvoiceCheckUsagesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutInvoiceCheckUsagesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutInvoiceCheckUsagesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutInvoiceCheckUsagesInput, Prisma.UserUncheckedCreateWithoutInvoiceCheckUsagesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutInvoiceCheckUsagesInput
+  upsert?: Prisma.UserUpsertWithoutInvoiceCheckUsagesInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutInvoiceCheckUsagesInput, Prisma.UserUpdateWithoutInvoiceCheckUsagesInput>, Prisma.UserUncheckedUpdateWithoutInvoiceCheckUsagesInput>
+}
+
 export type UserCreateWithoutGroupInput = {
   id?: string
   name?: string | null
@@ -827,6 +850,7 @@ export type UserCreateWithoutGroupInput = {
   emailVerificationToken?: Prisma.EmailVerificationTokenCreateNestedOneWithoutUserInput
   incomes?: Prisma.IncomeCreateNestedManyWithoutUserInput
   feedbacks?: Prisma.FeedbackCreateNestedManyWithoutUserInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutGroupInput = {
@@ -853,6 +877,7 @@ export type UserUncheckedCreateWithoutGroupInput = {
   emailVerificationToken?: Prisma.EmailVerificationTokenUncheckedCreateNestedOneWithoutUserInput
   incomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutUserInput
   feedbacks?: Prisma.FeedbackUncheckedCreateNestedManyWithoutUserInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutGroupInput = {
@@ -929,6 +954,7 @@ export type UserCreateWithoutIncomesInput = {
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   emailVerificationToken?: Prisma.EmailVerificationTokenCreateNestedOneWithoutUserInput
   feedbacks?: Prisma.FeedbackCreateNestedManyWithoutUserInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutIncomesInput = {
@@ -955,6 +981,7 @@ export type UserUncheckedCreateWithoutIncomesInput = {
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   emailVerificationToken?: Prisma.EmailVerificationTokenUncheckedCreateNestedOneWithoutUserInput
   feedbacks?: Prisma.FeedbackUncheckedCreateNestedManyWithoutUserInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutIncomesInput = {
@@ -997,6 +1024,7 @@ export type UserUpdateWithoutIncomesInput = {
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   emailVerificationToken?: Prisma.EmailVerificationTokenUpdateOneWithoutUserNestedInput
   feedbacks?: Prisma.FeedbackUpdateManyWithoutUserNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutIncomesInput = {
@@ -1023,6 +1051,7 @@ export type UserUncheckedUpdateWithoutIncomesInput = {
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   emailVerificationToken?: Prisma.EmailVerificationTokenUncheckedUpdateOneWithoutUserNestedInput
   feedbacks?: Prisma.FeedbackUncheckedUpdateManyWithoutUserNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutBotLinkCodeInput = {
@@ -1049,6 +1078,7 @@ export type UserCreateWithoutBotLinkCodeInput = {
   emailVerificationToken?: Prisma.EmailVerificationTokenCreateNestedOneWithoutUserInput
   incomes?: Prisma.IncomeCreateNestedManyWithoutUserInput
   feedbacks?: Prisma.FeedbackCreateNestedManyWithoutUserInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutBotLinkCodeInput = {
@@ -1075,6 +1105,7 @@ export type UserUncheckedCreateWithoutBotLinkCodeInput = {
   emailVerificationToken?: Prisma.EmailVerificationTokenUncheckedCreateNestedOneWithoutUserInput
   incomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutUserInput
   feedbacks?: Prisma.FeedbackUncheckedCreateNestedManyWithoutUserInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutBotLinkCodeInput = {
@@ -1117,6 +1148,7 @@ export type UserUpdateWithoutBotLinkCodeInput = {
   emailVerificationToken?: Prisma.EmailVerificationTokenUpdateOneWithoutUserNestedInput
   incomes?: Prisma.IncomeUpdateManyWithoutUserNestedInput
   feedbacks?: Prisma.FeedbackUpdateManyWithoutUserNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBotLinkCodeInput = {
@@ -1143,6 +1175,7 @@ export type UserUncheckedUpdateWithoutBotLinkCodeInput = {
   emailVerificationToken?: Prisma.EmailVerificationTokenUncheckedUpdateOneWithoutUserNestedInput
   incomes?: Prisma.IncomeUncheckedUpdateManyWithoutUserNestedInput
   feedbacks?: Prisma.FeedbackUncheckedUpdateManyWithoutUserNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutPasswordResetTokenInput = {
@@ -1169,6 +1202,7 @@ export type UserCreateWithoutPasswordResetTokenInput = {
   emailVerificationToken?: Prisma.EmailVerificationTokenCreateNestedOneWithoutUserInput
   incomes?: Prisma.IncomeCreateNestedManyWithoutUserInput
   feedbacks?: Prisma.FeedbackCreateNestedManyWithoutUserInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPasswordResetTokenInput = {
@@ -1195,6 +1229,7 @@ export type UserUncheckedCreateWithoutPasswordResetTokenInput = {
   emailVerificationToken?: Prisma.EmailVerificationTokenUncheckedCreateNestedOneWithoutUserInput
   incomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutUserInput
   feedbacks?: Prisma.FeedbackUncheckedCreateNestedManyWithoutUserInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPasswordResetTokenInput = {
@@ -1237,6 +1272,7 @@ export type UserUpdateWithoutPasswordResetTokenInput = {
   emailVerificationToken?: Prisma.EmailVerificationTokenUpdateOneWithoutUserNestedInput
   incomes?: Prisma.IncomeUpdateManyWithoutUserNestedInput
   feedbacks?: Prisma.FeedbackUpdateManyWithoutUserNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPasswordResetTokenInput = {
@@ -1263,6 +1299,7 @@ export type UserUncheckedUpdateWithoutPasswordResetTokenInput = {
   emailVerificationToken?: Prisma.EmailVerificationTokenUncheckedUpdateOneWithoutUserNestedInput
   incomes?: Prisma.IncomeUncheckedUpdateManyWithoutUserNestedInput
   feedbacks?: Prisma.FeedbackUncheckedUpdateManyWithoutUserNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutEmailVerificationTokenInput = {
@@ -1289,6 +1326,7 @@ export type UserCreateWithoutEmailVerificationTokenInput = {
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   incomes?: Prisma.IncomeCreateNestedManyWithoutUserInput
   feedbacks?: Prisma.FeedbackCreateNestedManyWithoutUserInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutEmailVerificationTokenInput = {
@@ -1315,6 +1353,7 @@ export type UserUncheckedCreateWithoutEmailVerificationTokenInput = {
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   incomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutUserInput
   feedbacks?: Prisma.FeedbackUncheckedCreateNestedManyWithoutUserInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutEmailVerificationTokenInput = {
@@ -1357,6 +1396,7 @@ export type UserUpdateWithoutEmailVerificationTokenInput = {
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   incomes?: Prisma.IncomeUpdateManyWithoutUserNestedInput
   feedbacks?: Prisma.FeedbackUpdateManyWithoutUserNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEmailVerificationTokenInput = {
@@ -1383,6 +1423,7 @@ export type UserUncheckedUpdateWithoutEmailVerificationTokenInput = {
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   incomes?: Prisma.IncomeUncheckedUpdateManyWithoutUserNestedInput
   feedbacks?: Prisma.FeedbackUncheckedUpdateManyWithoutUserNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutBotDraftInput = {
@@ -1409,6 +1450,7 @@ export type UserCreateWithoutBotDraftInput = {
   emailVerificationToken?: Prisma.EmailVerificationTokenCreateNestedOneWithoutUserInput
   incomes?: Prisma.IncomeCreateNestedManyWithoutUserInput
   feedbacks?: Prisma.FeedbackCreateNestedManyWithoutUserInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutBotDraftInput = {
@@ -1435,6 +1477,7 @@ export type UserUncheckedCreateWithoutBotDraftInput = {
   emailVerificationToken?: Prisma.EmailVerificationTokenUncheckedCreateNestedOneWithoutUserInput
   incomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutUserInput
   feedbacks?: Prisma.FeedbackUncheckedCreateNestedManyWithoutUserInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutBotDraftInput = {
@@ -1477,6 +1520,7 @@ export type UserUpdateWithoutBotDraftInput = {
   emailVerificationToken?: Prisma.EmailVerificationTokenUpdateOneWithoutUserNestedInput
   incomes?: Prisma.IncomeUpdateManyWithoutUserNestedInput
   feedbacks?: Prisma.FeedbackUpdateManyWithoutUserNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBotDraftInput = {
@@ -1503,6 +1547,7 @@ export type UserUncheckedUpdateWithoutBotDraftInput = {
   emailVerificationToken?: Prisma.EmailVerificationTokenUncheckedUpdateOneWithoutUserNestedInput
   incomes?: Prisma.IncomeUncheckedUpdateManyWithoutUserNestedInput
   feedbacks?: Prisma.FeedbackUncheckedUpdateManyWithoutUserNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutFeedbacksInput = {
@@ -1529,6 +1574,7 @@ export type UserCreateWithoutFeedbacksInput = {
   passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
   emailVerificationToken?: Prisma.EmailVerificationTokenCreateNestedOneWithoutUserInput
   incomes?: Prisma.IncomeCreateNestedManyWithoutUserInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutFeedbacksInput = {
@@ -1555,6 +1601,7 @@ export type UserUncheckedCreateWithoutFeedbacksInput = {
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
   emailVerificationToken?: Prisma.EmailVerificationTokenUncheckedCreateNestedOneWithoutUserInput
   incomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutUserInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutFeedbacksInput = {
@@ -1597,6 +1644,7 @@ export type UserUpdateWithoutFeedbacksInput = {
   passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
   emailVerificationToken?: Prisma.EmailVerificationTokenUpdateOneWithoutUserNestedInput
   incomes?: Prisma.IncomeUpdateManyWithoutUserNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFeedbacksInput = {
@@ -1623,6 +1671,131 @@ export type UserUncheckedUpdateWithoutFeedbacksInput = {
   passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
   emailVerificationToken?: Prisma.EmailVerificationTokenUncheckedUpdateOneWithoutUserNestedInput
   incomes?: Prisma.IncomeUncheckedUpdateManyWithoutUserNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutInvoiceCheckUsagesInput = {
+  id?: string
+  name?: string | null
+  email?: string | null
+  emailVerifiedAt?: Date | string | null
+  pendingEmail?: string | null
+  login: string
+  password: string
+  phone?: string | null
+  avatar?: string | null
+  utmSource?: string | null
+  utmMedium?: string | null
+  utmCampaign?: string | null
+  role?: $Enums.GroupRole
+  whatsappId?: string | null
+  telegramId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  group?: Prisma.GroupCreateNestedOneWithoutUsersInput
+  botLinkCode?: Prisma.BotLinkCodeCreateNestedOneWithoutUserInput
+  botDraft?: Prisma.BotDraftCreateNestedOneWithoutUserInput
+  passwordResetToken?: Prisma.PasswordResetTokenCreateNestedOneWithoutUserInput
+  emailVerificationToken?: Prisma.EmailVerificationTokenCreateNestedOneWithoutUserInput
+  incomes?: Prisma.IncomeCreateNestedManyWithoutUserInput
+  feedbacks?: Prisma.FeedbackCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutInvoiceCheckUsagesInput = {
+  id?: string
+  name?: string | null
+  email?: string | null
+  emailVerifiedAt?: Date | string | null
+  pendingEmail?: string | null
+  login: string
+  password: string
+  phone?: string | null
+  avatar?: string | null
+  utmSource?: string | null
+  utmMedium?: string | null
+  utmCampaign?: string | null
+  groupId?: string | null
+  role?: $Enums.GroupRole
+  whatsappId?: string | null
+  telegramId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  botLinkCode?: Prisma.BotLinkCodeUncheckedCreateNestedOneWithoutUserInput
+  botDraft?: Prisma.BotDraftUncheckedCreateNestedOneWithoutUserInput
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedCreateNestedOneWithoutUserInput
+  emailVerificationToken?: Prisma.EmailVerificationTokenUncheckedCreateNestedOneWithoutUserInput
+  incomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutUserInput
+  feedbacks?: Prisma.FeedbackUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutInvoiceCheckUsagesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutInvoiceCheckUsagesInput, Prisma.UserUncheckedCreateWithoutInvoiceCheckUsagesInput>
+}
+
+export type UserUpsertWithoutInvoiceCheckUsagesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutInvoiceCheckUsagesInput, Prisma.UserUncheckedUpdateWithoutInvoiceCheckUsagesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutInvoiceCheckUsagesInput, Prisma.UserUncheckedCreateWithoutInvoiceCheckUsagesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutInvoiceCheckUsagesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutInvoiceCheckUsagesInput, Prisma.UserUncheckedUpdateWithoutInvoiceCheckUsagesInput>
+}
+
+export type UserUpdateWithoutInvoiceCheckUsagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pendingEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  login?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmMedium?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmCampaign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumGroupRoleFieldUpdateOperationsInput | $Enums.GroupRole
+  whatsappId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  group?: Prisma.GroupUpdateOneWithoutUsersNestedInput
+  botLinkCode?: Prisma.BotLinkCodeUpdateOneWithoutUserNestedInput
+  botDraft?: Prisma.BotDraftUpdateOneWithoutUserNestedInput
+  passwordResetToken?: Prisma.PasswordResetTokenUpdateOneWithoutUserNestedInput
+  emailVerificationToken?: Prisma.EmailVerificationTokenUpdateOneWithoutUserNestedInput
+  incomes?: Prisma.IncomeUpdateManyWithoutUserNestedInput
+  feedbacks?: Prisma.FeedbackUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutInvoiceCheckUsagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pendingEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  login?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmMedium?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmCampaign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  groupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumGroupRoleFieldUpdateOperationsInput | $Enums.GroupRole
+  whatsappId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  telegramId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  botLinkCode?: Prisma.BotLinkCodeUncheckedUpdateOneWithoutUserNestedInput
+  botDraft?: Prisma.BotDraftUncheckedUpdateOneWithoutUserNestedInput
+  passwordResetToken?: Prisma.PasswordResetTokenUncheckedUpdateOneWithoutUserNestedInput
+  emailVerificationToken?: Prisma.EmailVerificationTokenUncheckedUpdateOneWithoutUserNestedInput
+  incomes?: Prisma.IncomeUncheckedUpdateManyWithoutUserNestedInput
+  feedbacks?: Prisma.FeedbackUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyGroupInput = {
@@ -1669,6 +1842,7 @@ export type UserUpdateWithoutGroupInput = {
   emailVerificationToken?: Prisma.EmailVerificationTokenUpdateOneWithoutUserNestedInput
   incomes?: Prisma.IncomeUpdateManyWithoutUserNestedInput
   feedbacks?: Prisma.FeedbackUpdateManyWithoutUserNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutGroupInput = {
@@ -1695,6 +1869,7 @@ export type UserUncheckedUpdateWithoutGroupInput = {
   emailVerificationToken?: Prisma.EmailVerificationTokenUncheckedUpdateOneWithoutUserNestedInput
   incomes?: Prisma.IncomeUncheckedUpdateManyWithoutUserNestedInput
   feedbacks?: Prisma.FeedbackUncheckedUpdateManyWithoutUserNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutGroupInput = {
@@ -1725,11 +1900,13 @@ export type UserUncheckedUpdateManyWithoutGroupInput = {
 export type UserCountOutputType = {
   incomes: number
   feedbacks: number
+  invoiceCheckUsages: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   incomes?: boolean | UserCountOutputTypeCountIncomesArgs
   feedbacks?: boolean | UserCountOutputTypeCountFeedbacksArgs
+  invoiceCheckUsages?: boolean | UserCountOutputTypeCountInvoiceCheckUsagesArgs
 }
 
 /**
@@ -1754,6 +1931,13 @@ export type UserCountOutputTypeCountIncomesArgs<ExtArgs extends runtime.Types.Ex
  */
 export type UserCountOutputTypeCountFeedbacksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.FeedbackWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountInvoiceCheckUsagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InvoiceCheckUsageWhereInput
 }
 
 
@@ -1783,6 +1967,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   emailVerificationToken?: boolean | Prisma.User$emailVerificationTokenArgs<ExtArgs>
   incomes?: boolean | Prisma.User$incomesArgs<ExtArgs>
   feedbacks?: boolean | Prisma.User$feedbacksArgs<ExtArgs>
+  invoiceCheckUsages?: boolean | Prisma.User$invoiceCheckUsagesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1860,6 +2045,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   emailVerificationToken?: boolean | Prisma.User$emailVerificationTokenArgs<ExtArgs>
   incomes?: boolean | Prisma.User$incomesArgs<ExtArgs>
   feedbacks?: boolean | Prisma.User$feedbacksArgs<ExtArgs>
+  invoiceCheckUsages?: boolean | Prisma.User$invoiceCheckUsagesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1879,6 +2065,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     emailVerificationToken: Prisma.$EmailVerificationTokenPayload<ExtArgs> | null
     incomes: Prisma.$IncomePayload<ExtArgs>[]
     feedbacks: Prisma.$FeedbackPayload<ExtArgs>[]
+    invoiceCheckUsages: Prisma.$InvoiceCheckUsagePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2300,6 +2487,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   emailVerificationToken<T extends Prisma.User$emailVerificationTokenArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$emailVerificationTokenArgs<ExtArgs>>): Prisma.Prisma__EmailVerificationTokenClient<runtime.Types.Result.GetResult<Prisma.$EmailVerificationTokenPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   incomes<T extends Prisma.User$incomesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$incomesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IncomePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   feedbacks<T extends Prisma.User$feedbacksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$feedbacksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FeedbackPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  invoiceCheckUsages<T extends Prisma.User$invoiceCheckUsagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$invoiceCheckUsagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoiceCheckUsagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2883,6 +3071,30 @@ export type User$feedbacksArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.FeedbackScalarFieldEnum | Prisma.FeedbackScalarFieldEnum[]
+}
+
+/**
+ * User.invoiceCheckUsages
+ */
+export type User$invoiceCheckUsagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InvoiceCheckUsage
+   */
+  select?: Prisma.InvoiceCheckUsageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InvoiceCheckUsage
+   */
+  omit?: Prisma.InvoiceCheckUsageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InvoiceCheckUsageInclude<ExtArgs> | null
+  where?: Prisma.InvoiceCheckUsageWhereInput
+  orderBy?: Prisma.InvoiceCheckUsageOrderByWithRelationInput | Prisma.InvoiceCheckUsageOrderByWithRelationInput[]
+  cursor?: Prisma.InvoiceCheckUsageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InvoiceCheckUsageScalarFieldEnum | Prisma.InvoiceCheckUsageScalarFieldEnum[]
 }
 
 /**

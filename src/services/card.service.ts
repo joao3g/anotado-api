@@ -4,6 +4,8 @@ import userModel from '../models/user.model.js';
 import cardModel from '../models/card.model.js';
 import cardSchema from '../schemas/card.schema.js';
 import { todayInBrazil } from '../utils/date.js';
+import { PlanLimitHit, planLimitHit } from '../utils/plan.js';
+import planService from './plan.service.js';
 
 export type CardResult<T> = { ok: true, data: T } | { ok: false, reason: "NOT_FOUND" | "IN_USE" };
 
@@ -15,18 +17,24 @@ async function getGroupId(userLogin: string) {
     return userData.group.id;
 }
 
-const create = async (userLogin: string, data: z.infer<typeof cardSchema.create>) => {
+// Plan limit: only creating above it is blocked. Existing cards (e.g. 3 after a downgrade) keep working.
+const create = async (userLogin: string, data: z.infer<typeof cardSchema.create>): Promise<{ ok: true, data: Awaited<ReturnType<typeof cardModel.create>> } | { ok: false, planLimit: PlanLimitHit }> => {
     try {
         const groupId = await getGroupId(userLogin);
+        const { plan, limits } = await planService.getForGroup(groupId);
 
-        return await cardModel.create({
+        const card = await cardModel.create({
             title: data.title,
             lastFourDigits: data.lastFourDigits ?? null,
             color: data.color.toUpperCase(),
             closingDay: data.closingDay,
             dueDay: data.dueDay,
             groupId
-        });
+        }, limits.cards);
+
+        if (!card) return { ok: false, planLimit: planLimitHit("CARDS", plan.tier, limits.cards ?? 0) };
+
+        return { ok: true, data: card };
     } catch (error) {
         console.error("[createCard(service)]: ", error);
         throw error;

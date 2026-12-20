@@ -46,6 +46,7 @@ model User {
 
 	incomes Income[]
 	feedbacks Feedback[]
+	invoiceCheckUsages InvoiceCheckUsage[]
 
     createdAt DateTime @default(now())
     updatedAt DateTime @updatedAt
@@ -56,11 +57,33 @@ enum GroupRole {
 	MEMBER
 }
 
+enum GroupPlan {
+	FREE
+	PREMIUM
+}
+
+enum PlanSource {
+	FOUNDER // Family that existed before paid plans: Premium forever
+	PAID
+}
+
+enum BillingCycle {
+	MONTHLY
+	YEARLY
+}
+
 model Group {
 	id String @id @default(uuid())
 	title String
 	description String?
 	inviteCode String @unique // 8 chars from ABCDEFGHJKLMNPQRSTUVWXYZ23456789. New users join the family with it.
+	plan GroupPlan @default(FREE) // New families start FREE. Families from before plans existed were set to PREMIUM/FOUNDER.
+	planSource PlanSource? // Why the family is PREMIUM. Null when FREE (CHECK constraint in migration SQL).
+	premiumUntil DateTime? @db.Date // Last Premium day (Brazil date). Required with PAID; null with FOUNDER (Premium forever) and FREE.
+	// Asaas (payments). Only ids: card and personal data stay on Asaas.
+	asaasCustomerId String?
+	asaasSubscriptionId String? @unique // Set while the family has a subscription; cleared when it is canceled or deleted
+	billingCycle BillingCycle?
 	
 	users User[]
 	categories Category[]
@@ -68,6 +91,8 @@ model Group {
 	incomes Income[]
 	recurrences Recurrence[]
 	cards Card[]
+	invoiceCheckUsages InvoiceCheckUsage[]
+	billingCheckouts BillingCheckout[]
 
 	createdAt DateTime @default(now())
     updatedAt DateTime @updatedAt
@@ -289,4 +314,56 @@ model Feedback {
 
 	@@index([userId, createdAt])
 	@@index([createdAt])
+}
+
+// One successful "Conferir fatura", for the monthly plan limit (counted per family, Brazil calendar month).
+// Only the usage: never the file, its lines or the result. A failed read leaves no row.
+model InvoiceCheckUsage {
+	id String @id @default(uuid())
+
+	group Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
+	groupId String
+
+	// Who checked. Kept when the user is deleted (null), so the family's monthly count does not change.
+	user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+	userId String?
+
+	createdAt DateTime @default(now())
+
+	@@index([groupId, createdAt])
+}
+
+// Asaas payment page opened by a family admin (POST /billing/checkout). Links the Asaas checkout to the family,
+// so the webhook knows which family paid. Only the id, page url, cycle and price: no card or personal data.
+model BillingCheckout {
+	id String @id @default(uuid())
+	asaasCheckoutId String @unique
+	url String // The page we returned: a second click (same cycle) gets it again instead of a second page
+
+	group Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
+	groupId String
+
+	cycle BillingCycle
+	value Decimal @db.Decimal(10, 2) // Price asked (PLAN_PRICES), for support and reconciliation
+
+	paidAt DateTime? // CHECKOUT_PAID received (or Asaas said PAID when we tried to cancel it)
+	// No longer usable: canceled or expired at Asaas, or the family's subscription was linked. A paid checkout
+	// that is not closed means "payment waiting for its subscription": no new checkout until then.
+	closedAt DateTime?
+
+	createdAt DateTime @default(now())
+
+	@@index([groupId, createdAt])
+}
+
+// Asaas webhook events already handled (Asaas delivers at least once), so each one counts once. Only id and type:
+// never the payload (it has personal data). "payment:<id>" rows (type PAYMENT_APPLIED) mark a payment that extended
+// Premium, so PAYMENT_CONFIRMED and PAYMENT_RECEIVED of the same payment extend it only once, and a refund knows the family.
+model BillingEvent {
+	id String @id @default(uuid())
+	asaasEventId String @unique
+	type String
+	groupId String? // Only on PAYMENT_APPLIED rows. No foreign key: the row is only a marker
+
+	receivedAt DateTime @default(now())
 }

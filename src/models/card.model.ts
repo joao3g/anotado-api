@@ -2,6 +2,7 @@ import "dotenv/config";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient, Prisma } from '../generated/prisma/client.js';
 import { calculateNextInvoiceDate } from '../utils/date.js';
+import { lockGroup } from './group.model.js';
 
 const adapter = new PrismaPg({ connectionString: process.env["DATABASE_URL"] });
 const prisma = new PrismaClient({ adapter });
@@ -16,8 +17,21 @@ const cardSelect = {
     createdAt: true
 }
 
-const create = async (data: Prisma.CardUncheckedCreateInput) => {
-    return await prisma.card.create({ data, select: cardSelect });
+// Creates the card unless the family already has `limit` cards (null = no limit). Returns null when full.
+// Count and insert run inside the group lock, so two requests at once cannot both take the last slot.
+const create = async (data: Prisma.CardUncheckedCreateInput & { groupId: string }, limit: number | null) => {
+    return await prisma.$transaction(async tx => {
+        if (limit !== null) {
+            await lockGroup(tx, data.groupId);
+            if (await tx.card.count({ where: { groupId: data.groupId } }) >= limit) return null;
+        }
+
+        return await tx.card.create({ data, select: cardSelect });
+    });
+}
+
+const countByGroup = async (groupId: string) => {
+    return await prisma.card.count({ where: { groupId } });
 }
 
 const listByGroup = async (groupId: string) => {
@@ -101,4 +115,4 @@ const remove = async (id: string, groupId: string) => {
     return result.count;
 }
 
-export default { create, listByGroup, getByIdInGroup, listByIdsInGroup, countUsage, updateAndRecalculate, remove };
+export default { create, countByGroup, listByGroup, getByIdInGroup, listByIdsInGroup, countUsage, updateAndRecalculate, remove };
