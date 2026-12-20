@@ -35,3 +35,10 @@ export function todayInBrazil() {
 export function endOfMonth(date: Date) {
     return new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + 1, 0));
 }
+
+// The moment the current Brazil calendar month started (day 1, 00:00 in São Paulo), for counting timestamps
+// such as createdAt. Brazil is UTC-3 all year (no daylight saving time since 2019), so it is 03:00 UTC.
+export function startOfMonthInBrazil() {
+    const today = todayInBrazil();
+    return new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), 1, 3));
+}

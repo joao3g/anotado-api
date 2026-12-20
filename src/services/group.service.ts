@@ -2,6 +2,8 @@ import { randomInt } from 'node:crypto';
 import { Prisma, GroupRole } from '../generated/prisma/client.js';
 import groupModel from '../models/group.model.js';
 import userModel from '../models/user.model.js';
+import planService from './plan.service.js';
+import { planLimitHit } from '../utils/plan.js';
 
 // No 0/O/1/I, so codes are easy to read and type. 32^8 (about 10^12) possible codes.
 const INVITE_CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -95,6 +97,7 @@ const setMemberRole = async (login: string, memberId: string, role: GroupRole) =
 }
 
 // "INVALID_CODE" or "ALREADY_IN_GROUP" instead of throwing, so the controller can answer 404/409.
+// A full family (plan member limit) refuses the person joining with a PLAN_LIMIT body (402). Members already in stay.
 const join = async (login: string, code: string) => {
     const userData = await getUser(login);
     if (userData.group?.id) return "ALREADY_IN_GROUP";
@@ -102,7 +105,18 @@ const join = async (login: string, code: string) => {
     const group = await groupModel.getByInviteCode(code);
     if (!group) return "INVALID_CODE";
 
-    return await userModel.joinGroup(userData.id, group.id) ? "OK" : "ALREADY_IN_GROUP";
+    const { plan, limits } = await planService.getForGroup(group.id);
+    const result = await userModel.joinGroup(userData.id, group.id, limits.members);
+    if (result === "FULL") return planLimitHit("MEMBERS", plan.tier, limits.members ?? 0);
+
+    return result;
+}
+
+// Settings: the family's plan, what it uses, and its limits.
+const getPlan = async (login: string) => {
+    const { groupId } = await getOwnGroupId(login);
+
+    return await planService.getSummary(groupId);
 }
 
 // "ALREADY_IN_GROUP" when the user already has a family (they must leave it first).
@@ -115,4 +129,4 @@ const create = async (login: string, title: string) => {
     return group ? "OK" : "ALREADY_IN_GROUP";
 }
 
-export default { getMine, updateMine, regenerateInviteCode, leave, removeMember, setMemberRole, join, create };
+export default { getMine, getPlan, updateMine, regenerateInviteCode, leave, removeMember, setMemberRole, join, create };

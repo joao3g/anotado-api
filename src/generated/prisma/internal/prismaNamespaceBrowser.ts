@@ -63,7 +63,8 @@ export const ModelName = {
   EmailVerificationToken: 'EmailVerificationToken',
   BotDraft: 'BotDraft',
   BotInboundMessage: 'BotInboundMessage',
-  Feedback: 'Feedback'
+  Feedback: 'Feedback',
+  InvoiceCheckUsage: 'InvoiceCheckUsage'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -269,6 +270,16 @@ export const FeedbackScalarFieldEnum = {
 } as const
 
 export type FeedbackScalarFieldEnum = (typeof FeedbackScalarFieldEnum)[keyof typeof FeedbackScalarFieldEnum]
+
+
+export const InvoiceCheckUsageScalarFieldEnum = {
+  id: 'id',
+  groupId: 'groupId',
+  userId: 'userId',
+  createdAt: 'createdAt'
+} as const
+
+export type InvoiceCheckUsageScalarFieldEnum = (typeof InvoiceCheckUsageScalarFieldEnum)[keyof typeof InvoiceCheckUsageScalarFieldEnum]
 
 
 export const SortOrder = {

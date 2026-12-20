@@ -220,6 +220,7 @@ export type GroupWhereInput = {
   incomes?: Prisma.IncomeListRelationFilter
   recurrences?: Prisma.RecurrenceListRelationFilter
   cards?: Prisma.CardListRelationFilter
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageListRelationFilter
 }
 
 export type GroupOrderByWithRelationInput = {
@@ -238,6 +239,7 @@ export type GroupOrderByWithRelationInput = {
   incomes?: Prisma.IncomeOrderByRelationAggregateInput
   recurrences?: Prisma.RecurrenceOrderByRelationAggregateInput
   cards?: Prisma.CardOrderByRelationAggregateInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageOrderByRelationAggregateInput
 }
 
 export type GroupWhereUniqueInput = Prisma.AtLeast<{
@@ -259,6 +261,7 @@ export type GroupWhereUniqueInput = Prisma.AtLeast<{
   incomes?: Prisma.IncomeListRelationFilter
   recurrences?: Prisma.RecurrenceListRelationFilter
   cards?: Prisma.CardListRelationFilter
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageListRelationFilter
 }, "id" | "inviteCode">
 
 export type GroupOrderByWithAggregationInput = {
@@ -307,6 +310,7 @@ export type GroupCreateInput = {
   incomes?: Prisma.IncomeCreateNestedManyWithoutGroupInput
   recurrences?: Prisma.RecurrenceCreateNestedManyWithoutGroupInput
   cards?: Prisma.CardCreateNestedManyWithoutGroupInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageCreateNestedManyWithoutGroupInput
 }
 
 export type GroupUncheckedCreateInput = {
@@ -325,6 +329,7 @@ export type GroupUncheckedCreateInput = {
   incomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutGroupInput
   recurrences?: Prisma.RecurrenceUncheckedCreateNestedManyWithoutGroupInput
   cards?: Prisma.CardUncheckedCreateNestedManyWithoutGroupInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedCreateNestedManyWithoutGroupInput
 }
 
 export type GroupUpdateInput = {
@@ -343,6 +348,7 @@ export type GroupUpdateInput = {
   incomes?: Prisma.IncomeUpdateManyWithoutGroupNestedInput
   recurrences?: Prisma.RecurrenceUpdateManyWithoutGroupNestedInput
   cards?: Prisma.CardUpdateManyWithoutGroupNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupUncheckedUpdateInput = {
@@ -361,6 +367,7 @@ export type GroupUncheckedUpdateInput = {
   incomes?: Prisma.IncomeUncheckedUpdateManyWithoutGroupNestedInput
   recurrences?: Prisma.RecurrenceUncheckedUpdateManyWithoutGroupNestedInput
   cards?: Prisma.CardUncheckedUpdateManyWithoutGroupNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupCreateManyInput = {
@@ -539,6 +546,20 @@ export type GroupUpdateOneRequiredWithoutIncomesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.GroupUpdateToOneWithWhereWithoutIncomesInput, Prisma.GroupUpdateWithoutIncomesInput>, Prisma.GroupUncheckedUpdateWithoutIncomesInput>
 }
 
+export type GroupCreateNestedOneWithoutInvoiceCheckUsagesInput = {
+  create?: Prisma.XOR<Prisma.GroupCreateWithoutInvoiceCheckUsagesInput, Prisma.GroupUncheckedCreateWithoutInvoiceCheckUsagesInput>
+  connectOrCreate?: Prisma.GroupCreateOrConnectWithoutInvoiceCheckUsagesInput
+  connect?: Prisma.GroupWhereUniqueInput
+}
+
+export type GroupUpdateOneRequiredWithoutInvoiceCheckUsagesNestedInput = {
+  create?: Prisma.XOR<Prisma.GroupCreateWithoutInvoiceCheckUsagesInput, Prisma.GroupUncheckedCreateWithoutInvoiceCheckUsagesInput>
+  connectOrCreate?: Prisma.GroupCreateOrConnectWithoutInvoiceCheckUsagesInput
+  upsert?: Prisma.GroupUpsertWithoutInvoiceCheckUsagesInput
+  connect?: Prisma.GroupWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.GroupUpdateToOneWithWhereWithoutInvoiceCheckUsagesInput, Prisma.GroupUpdateWithoutInvoiceCheckUsagesInput>, Prisma.GroupUncheckedUpdateWithoutInvoiceCheckUsagesInput>
+}
+
 export type GroupCreateWithoutUsersInput = {
   id?: string
   title: string
@@ -554,6 +575,7 @@ export type GroupCreateWithoutUsersInput = {
   incomes?: Prisma.IncomeCreateNestedManyWithoutGroupInput
   recurrences?: Prisma.RecurrenceCreateNestedManyWithoutGroupInput
   cards?: Prisma.CardCreateNestedManyWithoutGroupInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageCreateNestedManyWithoutGroupInput
 }
 
 export type GroupUncheckedCreateWithoutUsersInput = {
@@ -571,6 +593,7 @@ export type GroupUncheckedCreateWithoutUsersInput = {
   incomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutGroupInput
   recurrences?: Prisma.RecurrenceUncheckedCreateNestedManyWithoutGroupInput
   cards?: Prisma.CardUncheckedCreateNestedManyWithoutGroupInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedCreateNestedManyWithoutGroupInput
 }
 
 export type GroupCreateOrConnectWithoutUsersInput = {
@@ -604,6 +627,7 @@ export type GroupUpdateWithoutUsersInput = {
   incomes?: Prisma.IncomeUpdateManyWithoutGroupNestedInput
   recurrences?: Prisma.RecurrenceUpdateManyWithoutGroupNestedInput
   cards?: Prisma.CardUpdateManyWithoutGroupNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupUncheckedUpdateWithoutUsersInput = {
@@ -621,6 +645,7 @@ export type GroupUncheckedUpdateWithoutUsersInput = {
   incomes?: Prisma.IncomeUncheckedUpdateManyWithoutGroupNestedInput
   recurrences?: Prisma.RecurrenceUncheckedUpdateManyWithoutGroupNestedInput
   cards?: Prisma.CardUncheckedUpdateManyWithoutGroupNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupCreateWithoutCategoriesInput = {
@@ -638,6 +663,7 @@ export type GroupCreateWithoutCategoriesInput = {
   incomes?: Prisma.IncomeCreateNestedManyWithoutGroupInput
   recurrences?: Prisma.RecurrenceCreateNestedManyWithoutGroupInput
   cards?: Prisma.CardCreateNestedManyWithoutGroupInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageCreateNestedManyWithoutGroupInput
 }
 
 export type GroupUncheckedCreateWithoutCategoriesInput = {
@@ -655,6 +681,7 @@ export type GroupUncheckedCreateWithoutCategoriesInput = {
   incomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutGroupInput
   recurrences?: Prisma.RecurrenceUncheckedCreateNestedManyWithoutGroupInput
   cards?: Prisma.CardUncheckedCreateNestedManyWithoutGroupInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedCreateNestedManyWithoutGroupInput
 }
 
 export type GroupCreateOrConnectWithoutCategoriesInput = {
@@ -688,6 +715,7 @@ export type GroupUpdateWithoutCategoriesInput = {
   incomes?: Prisma.IncomeUpdateManyWithoutGroupNestedInput
   recurrences?: Prisma.RecurrenceUpdateManyWithoutGroupNestedInput
   cards?: Prisma.CardUpdateManyWithoutGroupNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupUncheckedUpdateWithoutCategoriesInput = {
@@ -705,6 +733,7 @@ export type GroupUncheckedUpdateWithoutCategoriesInput = {
   incomes?: Prisma.IncomeUncheckedUpdateManyWithoutGroupNestedInput
   recurrences?: Prisma.RecurrenceUncheckedUpdateManyWithoutGroupNestedInput
   cards?: Prisma.CardUncheckedUpdateManyWithoutGroupNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupCreateWithoutCardsInput = {
@@ -722,6 +751,7 @@ export type GroupCreateWithoutCardsInput = {
   expenses?: Prisma.ExpenseCreateNestedManyWithoutGroupInput
   incomes?: Prisma.IncomeCreateNestedManyWithoutGroupInput
   recurrences?: Prisma.RecurrenceCreateNestedManyWithoutGroupInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageCreateNestedManyWithoutGroupInput
 }
 
 export type GroupUncheckedCreateWithoutCardsInput = {
@@ -739,6 +769,7 @@ export type GroupUncheckedCreateWithoutCardsInput = {
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutGroupInput
   incomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutGroupInput
   recurrences?: Prisma.RecurrenceUncheckedCreateNestedManyWithoutGroupInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedCreateNestedManyWithoutGroupInput
 }
 
 export type GroupCreateOrConnectWithoutCardsInput = {
@@ -772,6 +803,7 @@ export type GroupUpdateWithoutCardsInput = {
   expenses?: Prisma.ExpenseUpdateManyWithoutGroupNestedInput
   incomes?: Prisma.IncomeUpdateManyWithoutGroupNestedInput
   recurrences?: Prisma.RecurrenceUpdateManyWithoutGroupNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupUncheckedUpdateWithoutCardsInput = {
@@ -789,6 +821,7 @@ export type GroupUncheckedUpdateWithoutCardsInput = {
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutGroupNestedInput
   incomes?: Prisma.IncomeUncheckedUpdateManyWithoutGroupNestedInput
   recurrences?: Prisma.RecurrenceUncheckedUpdateManyWithoutGroupNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupCreateWithoutExpensesInput = {
@@ -806,6 +839,7 @@ export type GroupCreateWithoutExpensesInput = {
   incomes?: Prisma.IncomeCreateNestedManyWithoutGroupInput
   recurrences?: Prisma.RecurrenceCreateNestedManyWithoutGroupInput
   cards?: Prisma.CardCreateNestedManyWithoutGroupInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageCreateNestedManyWithoutGroupInput
 }
 
 export type GroupUncheckedCreateWithoutExpensesInput = {
@@ -823,6 +857,7 @@ export type GroupUncheckedCreateWithoutExpensesInput = {
   incomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutGroupInput
   recurrences?: Prisma.RecurrenceUncheckedCreateNestedManyWithoutGroupInput
   cards?: Prisma.CardUncheckedCreateNestedManyWithoutGroupInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedCreateNestedManyWithoutGroupInput
 }
 
 export type GroupCreateOrConnectWithoutExpensesInput = {
@@ -856,6 +891,7 @@ export type GroupUpdateWithoutExpensesInput = {
   incomes?: Prisma.IncomeUpdateManyWithoutGroupNestedInput
   recurrences?: Prisma.RecurrenceUpdateManyWithoutGroupNestedInput
   cards?: Prisma.CardUpdateManyWithoutGroupNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupUncheckedUpdateWithoutExpensesInput = {
@@ -873,6 +909,7 @@ export type GroupUncheckedUpdateWithoutExpensesInput = {
   incomes?: Prisma.IncomeUncheckedUpdateManyWithoutGroupNestedInput
   recurrences?: Prisma.RecurrenceUncheckedUpdateManyWithoutGroupNestedInput
   cards?: Prisma.CardUncheckedUpdateManyWithoutGroupNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupCreateWithoutRecurrencesInput = {
@@ -890,6 +927,7 @@ export type GroupCreateWithoutRecurrencesInput = {
   expenses?: Prisma.ExpenseCreateNestedManyWithoutGroupInput
   incomes?: Prisma.IncomeCreateNestedManyWithoutGroupInput
   cards?: Prisma.CardCreateNestedManyWithoutGroupInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageCreateNestedManyWithoutGroupInput
 }
 
 export type GroupUncheckedCreateWithoutRecurrencesInput = {
@@ -907,6 +945,7 @@ export type GroupUncheckedCreateWithoutRecurrencesInput = {
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutGroupInput
   incomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutGroupInput
   cards?: Prisma.CardUncheckedCreateNestedManyWithoutGroupInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedCreateNestedManyWithoutGroupInput
 }
 
 export type GroupCreateOrConnectWithoutRecurrencesInput = {
@@ -940,6 +979,7 @@ export type GroupUpdateWithoutRecurrencesInput = {
   expenses?: Prisma.ExpenseUpdateManyWithoutGroupNestedInput
   incomes?: Prisma.IncomeUpdateManyWithoutGroupNestedInput
   cards?: Prisma.CardUpdateManyWithoutGroupNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupUncheckedUpdateWithoutRecurrencesInput = {
@@ -957,6 +997,7 @@ export type GroupUncheckedUpdateWithoutRecurrencesInput = {
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutGroupNestedInput
   incomes?: Prisma.IncomeUncheckedUpdateManyWithoutGroupNestedInput
   cards?: Prisma.CardUncheckedUpdateManyWithoutGroupNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupCreateWithoutIncomesInput = {
@@ -974,6 +1015,7 @@ export type GroupCreateWithoutIncomesInput = {
   expenses?: Prisma.ExpenseCreateNestedManyWithoutGroupInput
   recurrences?: Prisma.RecurrenceCreateNestedManyWithoutGroupInput
   cards?: Prisma.CardCreateNestedManyWithoutGroupInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageCreateNestedManyWithoutGroupInput
 }
 
 export type GroupUncheckedCreateWithoutIncomesInput = {
@@ -991,6 +1033,7 @@ export type GroupUncheckedCreateWithoutIncomesInput = {
   expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutGroupInput
   recurrences?: Prisma.RecurrenceUncheckedCreateNestedManyWithoutGroupInput
   cards?: Prisma.CardUncheckedCreateNestedManyWithoutGroupInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedCreateNestedManyWithoutGroupInput
 }
 
 export type GroupCreateOrConnectWithoutIncomesInput = {
@@ -1024,6 +1067,7 @@ export type GroupUpdateWithoutIncomesInput = {
   expenses?: Prisma.ExpenseUpdateManyWithoutGroupNestedInput
   recurrences?: Prisma.RecurrenceUpdateManyWithoutGroupNestedInput
   cards?: Prisma.CardUpdateManyWithoutGroupNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUpdateManyWithoutGroupNestedInput
 }
 
 export type GroupUncheckedUpdateWithoutIncomesInput = {
@@ -1041,6 +1085,95 @@ export type GroupUncheckedUpdateWithoutIncomesInput = {
   expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutGroupNestedInput
   recurrences?: Prisma.RecurrenceUncheckedUpdateManyWithoutGroupNestedInput
   cards?: Prisma.CardUncheckedUpdateManyWithoutGroupNestedInput
+  invoiceCheckUsages?: Prisma.InvoiceCheckUsageUncheckedUpdateManyWithoutGroupNestedInput
+}
+
+export type GroupCreateWithoutInvoiceCheckUsagesInput = {
+  id?: string
+  title: string
+  description?: string | null
+  inviteCode: string
+  plan?: $Enums.GroupPlan
+  planSource?: $Enums.PlanSource | null
+  premiumUntil?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  users?: Prisma.UserCreateNestedManyWithoutGroupInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutGroupInput
+  expenses?: Prisma.ExpenseCreateNestedManyWithoutGroupInput
+  incomes?: Prisma.IncomeCreateNestedManyWithoutGroupInput
+  recurrences?: Prisma.RecurrenceCreateNestedManyWithoutGroupInput
+  cards?: Prisma.CardCreateNestedManyWithoutGroupInput
+}
+
+export type GroupUncheckedCreateWithoutInvoiceCheckUsagesInput = {
+  id?: string
+  title: string
+  description?: string | null
+  inviteCode: string
+  plan?: $Enums.GroupPlan
+  planSource?: $Enums.PlanSource | null
+  premiumUntil?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutGroupInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutGroupInput
+  expenses?: Prisma.ExpenseUncheckedCreateNestedManyWithoutGroupInput
+  incomes?: Prisma.IncomeUncheckedCreateNestedManyWithoutGroupInput
+  recurrences?: Prisma.RecurrenceUncheckedCreateNestedManyWithoutGroupInput
+  cards?: Prisma.CardUncheckedCreateNestedManyWithoutGroupInput
+}
+
+export type GroupCreateOrConnectWithoutInvoiceCheckUsagesInput = {
+  where: Prisma.GroupWhereUniqueInput
+  create: Prisma.XOR<Prisma.GroupCreateWithoutInvoiceCheckUsagesInput, Prisma.GroupUncheckedCreateWithoutInvoiceCheckUsagesInput>
+}
+
+export type GroupUpsertWithoutInvoiceCheckUsagesInput = {
+  update: Prisma.XOR<Prisma.GroupUpdateWithoutInvoiceCheckUsagesInput, Prisma.GroupUncheckedUpdateWithoutInvoiceCheckUsagesInput>
+  create: Prisma.XOR<Prisma.GroupCreateWithoutInvoiceCheckUsagesInput, Prisma.GroupUncheckedCreateWithoutInvoiceCheckUsagesInput>
+  where?: Prisma.GroupWhereInput
+}
+
+export type GroupUpdateToOneWithWhereWithoutInvoiceCheckUsagesInput = {
+  where?: Prisma.GroupWhereInput
+  data: Prisma.XOR<Prisma.GroupUpdateWithoutInvoiceCheckUsagesInput, Prisma.GroupUncheckedUpdateWithoutInvoiceCheckUsagesInput>
+}
+
+export type GroupUpdateWithoutInvoiceCheckUsagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  plan?: Prisma.EnumGroupPlanFieldUpdateOperationsInput | $Enums.GroupPlan
+  planSource?: Prisma.NullableEnumPlanSourceFieldUpdateOperationsInput | $Enums.PlanSource | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  users?: Prisma.UserUpdateManyWithoutGroupNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutGroupNestedInput
+  expenses?: Prisma.ExpenseUpdateManyWithoutGroupNestedInput
+  incomes?: Prisma.IncomeUpdateManyWithoutGroupNestedInput
+  recurrences?: Prisma.RecurrenceUpdateManyWithoutGroupNestedInput
+  cards?: Prisma.CardUpdateManyWithoutGroupNestedInput
+}
+
+export type GroupUncheckedUpdateWithoutInvoiceCheckUsagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  plan?: Prisma.EnumGroupPlanFieldUpdateOperationsInput | $Enums.GroupPlan
+  planSource?: Prisma.NullableEnumPlanSourceFieldUpdateOperationsInput | $Enums.PlanSource | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  users?: Prisma.UserUncheckedUpdateManyWithoutGroupNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutGroupNestedInput
+  expenses?: Prisma.ExpenseUncheckedUpdateManyWithoutGroupNestedInput
+  incomes?: Prisma.IncomeUncheckedUpdateManyWithoutGroupNestedInput
+  recurrences?: Prisma.RecurrenceUncheckedUpdateManyWithoutGroupNestedInput
+  cards?: Prisma.CardUncheckedUpdateManyWithoutGroupNestedInput
 }
 
 
@@ -1055,6 +1188,7 @@ export type GroupCountOutputType = {
   incomes: number
   recurrences: number
   cards: number
+  invoiceCheckUsages: number
 }
 
 export type GroupCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1064,6 +1198,7 @@ export type GroupCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.
   incomes?: boolean | GroupCountOutputTypeCountIncomesArgs
   recurrences?: boolean | GroupCountOutputTypeCountRecurrencesArgs
   cards?: boolean | GroupCountOutputTypeCountCardsArgs
+  invoiceCheckUsages?: boolean | GroupCountOutputTypeCountInvoiceCheckUsagesArgs
 }
 
 /**
@@ -1118,6 +1253,13 @@ export type GroupCountOutputTypeCountCardsArgs<ExtArgs extends runtime.Types.Ext
   where?: Prisma.CardWhereInput
 }
 
+/**
+ * GroupCountOutputType without action
+ */
+export type GroupCountOutputTypeCountInvoiceCheckUsagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InvoiceCheckUsageWhereInput
+}
+
 
 export type GroupSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1135,6 +1277,7 @@ export type GroupSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   incomes?: boolean | Prisma.Group$incomesArgs<ExtArgs>
   recurrences?: boolean | Prisma.Group$recurrencesArgs<ExtArgs>
   cards?: boolean | Prisma.Group$cardsArgs<ExtArgs>
+  invoiceCheckUsages?: boolean | Prisma.Group$invoiceCheckUsagesArgs<ExtArgs>
   _count?: boolean | Prisma.GroupCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["group"]>
 
@@ -1182,6 +1325,7 @@ export type GroupInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   incomes?: boolean | Prisma.Group$incomesArgs<ExtArgs>
   recurrences?: boolean | Prisma.Group$recurrencesArgs<ExtArgs>
   cards?: boolean | Prisma.Group$cardsArgs<ExtArgs>
+  invoiceCheckUsages?: boolean | Prisma.Group$invoiceCheckUsagesArgs<ExtArgs>
   _count?: boolean | Prisma.GroupCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type GroupIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1196,6 +1340,7 @@ export type $GroupPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     incomes: Prisma.$IncomePayload<ExtArgs>[]
     recurrences: Prisma.$RecurrencePayload<ExtArgs>[]
     cards: Prisma.$CardPayload<ExtArgs>[]
+    invoiceCheckUsages: Prisma.$InvoiceCheckUsagePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1607,6 +1752,7 @@ export interface Prisma__GroupClient<T, Null = never, ExtArgs extends runtime.Ty
   incomes<T extends Prisma.Group$incomesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Group$incomesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IncomePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   recurrences<T extends Prisma.Group$recurrencesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Group$recurrencesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RecurrencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   cards<T extends Prisma.Group$cardsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Group$cardsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CardPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  invoiceCheckUsages<T extends Prisma.Group$invoiceCheckUsagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Group$invoiceCheckUsagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoiceCheckUsagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2174,6 +2320,30 @@ export type Group$cardsArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
   take?: number
   skip?: number
   distinct?: Prisma.CardScalarFieldEnum | Prisma.CardScalarFieldEnum[]
+}
+
+/**
+ * Group.invoiceCheckUsages
+ */
+export type Group$invoiceCheckUsagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InvoiceCheckUsage
+   */
+  select?: Prisma.InvoiceCheckUsageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InvoiceCheckUsage
+   */
+  omit?: Prisma.InvoiceCheckUsageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InvoiceCheckUsageInclude<ExtArgs> | null
+  where?: Prisma.InvoiceCheckUsageWhereInput
+  orderBy?: Prisma.InvoiceCheckUsageOrderByWithRelationInput | Prisma.InvoiceCheckUsageOrderByWithRelationInput[]
+  cursor?: Prisma.InvoiceCheckUsageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InvoiceCheckUsageScalarFieldEnum | Prisma.InvoiceCheckUsageScalarFieldEnum[]
 }
 
 /**

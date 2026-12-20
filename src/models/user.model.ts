@@ -86,7 +86,7 @@ const getProfileByLogin = async (login: string) => {
             avatar: true,
             pendingEmail: true,
             role: true,
-            group: { select: { id: true, title: true } }
+            group: { select: { id: true, title: true, plan: true, planSource: true, premiumUntil: true } }
         }
     });
 }
@@ -102,14 +102,21 @@ const updateProfile = async (id: string, data: { name?: string, email?: string, 
 
 // Joins a family only if the user has none (conditional update: safe against two requests at once).
 // Joining with an invite code always makes the user a MEMBER.
-// Returns false when the user already has a family.
-const joinGroup = async (id: string, groupId: string) => {
-    const result = await prisma.user.updateMany({
-        where: { id, groupId: null },
-        data: { groupId, role: "MEMBER" }
-    });
+// "FULL" when the family already has `memberLimit` people (null = no limit): counted inside the group lock,
+// so two people joining at once cannot both take the last place. "ALREADY_IN_GROUP" when the user has a family.
+const joinGroup = async (id: string, groupId: string, memberLimit: number | null) => {
+    return await prisma.$transaction(async (tx) => {
+        await lockGroup(tx, groupId);
 
-    return result.count === 1;
+        if (memberLimit !== null && await tx.user.count({ where: { groupId } }) >= memberLimit) return "FULL" as const;
+
+        const result = await tx.user.updateMany({
+            where: { id, groupId: null },
+            data: { groupId, role: "MEMBER" }
+        });
+
+        return result.count === 1 ? "OK" as const : "ALREADY_IN_GROUP" as const;
+    });
 }
 
 // Locks the group row (FOR UPDATE), so membership and role changes of one family run one at a time.

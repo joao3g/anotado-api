@@ -46,6 +46,7 @@ model User {
 
 	incomes Income[]
 	feedbacks Feedback[]
+	invoiceCheckUsages InvoiceCheckUsage[]
 
     createdAt DateTime @default(now())
     updatedAt DateTime @updatedAt
@@ -81,6 +82,7 @@ model Group {
 	incomes Income[]
 	recurrences Recurrence[]
 	cards Card[]
+	invoiceCheckUsages InvoiceCheckUsage[]
 
 	createdAt DateTime @default(now())
     updatedAt DateTime @updatedAt
@@ -302,4 +304,21 @@ model Feedback {
 
 	@@index([userId, createdAt])
 	@@index([createdAt])
+}
+
+// One successful "Conferir fatura", for the monthly plan limit (counted per family, Brazil calendar month).
+// Only the usage: never the file, its lines or the result. A failed read leaves no row.
+model InvoiceCheckUsage {
+	id String @id @default(uuid())
+
+	group Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
+	groupId String
+
+	// Who checked. Kept when the user is deleted (null), so the family's monthly count does not change.
+	user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+	userId String?
+
+	createdAt DateTime @default(now())
+
+	@@index([groupId, createdAt])
 }

@@ -396,7 +396,8 @@ export const ModelName = {
   EmailVerificationToken: 'EmailVerificationToken',
   BotDraft: 'BotDraft',
   BotInboundMessage: 'BotInboundMessage',
-  Feedback: 'Feedback'
+  Feedback: 'Feedback',
+  InvoiceCheckUsage: 'InvoiceCheckUsage'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -412,7 +413,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "group" | "category" | "card" | "expense" | "recurrence" | "income" | "botLinkCode" | "passwordResetToken" | "emailVerificationToken" | "botDraft" | "botInboundMessage" | "feedback"
+    modelProps: "user" | "group" | "category" | "card" | "expense" | "recurrence" | "income" | "botLinkCode" | "passwordResetToken" | "emailVerificationToken" | "botDraft" | "botInboundMessage" | "feedback" | "invoiceCheckUsage"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1378,6 +1379,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    InvoiceCheckUsage: {
+      payload: Prisma.$InvoiceCheckUsagePayload<ExtArgs>
+      fields: Prisma.InvoiceCheckUsageFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.InvoiceCheckUsageFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceCheckUsagePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.InvoiceCheckUsageFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceCheckUsagePayload>
+        }
+        findFirst: {
+          args: Prisma.InvoiceCheckUsageFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceCheckUsagePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.InvoiceCheckUsageFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceCheckUsagePayload>
+        }
+        findMany: {
+          args: Prisma.InvoiceCheckUsageFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceCheckUsagePayload>[]
+        }
+        create: {
+          args: Prisma.InvoiceCheckUsageCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceCheckUsagePayload>
+        }
+        createMany: {
+          args: Prisma.InvoiceCheckUsageCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.InvoiceCheckUsageCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceCheckUsagePayload>[]
+        }
+        delete: {
+          args: Prisma.InvoiceCheckUsageDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceCheckUsagePayload>
+        }
+        update: {
+          args: Prisma.InvoiceCheckUsageUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceCheckUsagePayload>
+        }
+        deleteMany: {
+          args: Prisma.InvoiceCheckUsageDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.InvoiceCheckUsageUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.InvoiceCheckUsageUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceCheckUsagePayload>[]
+        }
+        upsert: {
+          args: Prisma.InvoiceCheckUsageUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceCheckUsagePayload>
+        }
+        aggregate: {
+          args: Prisma.InvoiceCheckUsageAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateInvoiceCheckUsage>
+        }
+        groupBy: {
+          args: Prisma.InvoiceCheckUsageGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InvoiceCheckUsageGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.InvoiceCheckUsageCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InvoiceCheckUsageCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1604,6 +1679,16 @@ export const FeedbackScalarFieldEnum = {
 } as const
 
 export type FeedbackScalarFieldEnum = (typeof FeedbackScalarFieldEnum)[keyof typeof FeedbackScalarFieldEnum]
+
+
+export const InvoiceCheckUsageScalarFieldEnum = {
+  id: 'id',
+  groupId: 'groupId',
+  userId: 'userId',
+  createdAt: 'createdAt'
+} as const
+
+export type InvoiceCheckUsageScalarFieldEnum = (typeof InvoiceCheckUsageScalarFieldEnum)[keyof typeof InvoiceCheckUsageScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1883,6 +1968,7 @@ export type GlobalOmitConfig = {
   botDraft?: Prisma.BotDraftOmit
   botInboundMessage?: Prisma.BotInboundMessageOmit
   feedback?: Prisma.FeedbackOmit
+  invoiceCheckUsage?: Prisma.InvoiceCheckUsageOmit
 }
 
 /* Types for Logging */

@@ -1,6 +1,7 @@
 import "dotenv/config";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient, Prisma } from '../generated/prisma/client.js';
+import { lockGroup } from './group.model.js';
 
 const adapter = new PrismaPg({ connectionString: process.env["DATABASE_URL"] });
 const prisma = new PrismaClient({ adapter });
@@ -51,9 +52,28 @@ const getById = async (id: string, groupId: string) => {
     });
 }
 
+// "Active" series, the same rule as the ACTIVE status of the list: not canceled, and either never-ending
+// or with at least one installment still to come (dueDate > today). Finished and canceled series do not count.
+const activeWhere = (groupId: string, today: Date): Prisma.RecurrenceWhereInput => ({
+    groupId,
+    canceledAt: null,
+    OR: [{ totalInstallments: null }, { expenses: { some: { dueDate: { gt: today } } } }]
+});
+
+const countActive = async (groupId: string, today: Date) => {
+    return await prisma.recurrence.count({ where: activeWhere(groupId, today) });
+}
+
 // Series + its installments in one transaction: either all rows exist or none.
-const create = async (data: Omit<Prisma.RecurrenceUncheckedCreateInput, "generatedCount">, installments: InstallmentInput[]) => {
+// Not created (returns null) when the family already has `limit` active series (null = no limit).
+// The count runs inside the group lock, so two requests at once cannot both take the last slot.
+const create = async (data: Omit<Prisma.RecurrenceUncheckedCreateInput, "generatedCount">, installments: InstallmentInput[], limit: number | null, today: Date) => {
     return await prisma.$transaction(async tx => {
+        if (limit !== null) {
+            await lockGroup(tx, data.groupId);
+            if (await tx.recurrence.count({ where: activeWhere(data.groupId, today) }) >= limit) return null;
+        }
+
         const recurrence = await tx.recurrence.create({
             data: { ...data, generatedCount: installments.length }
         });
@@ -160,4 +180,4 @@ const cancel = async (id: string, groupId: string, today: Date) => {
     });
 }
 
-export default { findCategoryInGroup, findCardInGroup, getById, create, appendInstallments, listOpenEndedActive, listByGroup, updateFuture, cancel };
+export default { findCategoryInGroup, findCardInGroup, getById, countActive, create, appendInstallments, listOpenEndedActive, listByGroup, updateFuture, cancel };

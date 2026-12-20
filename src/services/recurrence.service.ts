@@ -6,11 +6,15 @@ import recurrenceSchema from '../schemas/recurrence.schema.js';
 import { Prisma } from '../generated/prisma/client.js';
 import { PaymentMethod } from '../generated/prisma/enums.js';
 import { addMonthsClamped, calculateNextInvoiceDate, endOfMonth, todayInBrazil } from '../utils/date.js';
+import { PlanLimitHit, planLimitHit } from '../utils/plan.js';
+import planService from './plan.service.js';
 
 const OPEN_ENDED_MONTHS_AHEAD = 12; // Never-ending series: keep 12 months of installments created
 const MAX_INSTALLMENTS_PER_RUN = 120; // Safety cap for one top-up of one series
 
-export type ServiceResult<T> = { ok: true, data: T } | { ok: false, reason: "NOT_FOUND" | "ALREADY_CANCELED" };
+export type ServiceResult<T> = { ok: true, data: T }
+    | { ok: false, reason: "NOT_FOUND" | "ALREADY_CANCELED" }
+    | { ok: false, reason: "PLAN_LIMIT", planLimit: PlanLimitHit };
 
 type RecurrenceBase = {
     title: string
@@ -119,8 +123,13 @@ const create = async (userLogin: string, data: z.infer<typeof recurrenceSchema.c
             groupId
         };
 
+        // Plan limit on ACTIVE series: only creating is blocked. Existing series keep generating after a downgrade
+        // (ensureGeneratedUntil has no plan check on purpose).
+        const { plan, limits } = await planService.getForGroup(groupId);
+
         const installments = buildInstallments({ ...recurrence, invoiceDays: card ?? null }, 1, openEndedHorizon());
-        const created = await recurrenceModel.create(recurrence, installments);
+        const created = await recurrenceModel.create(recurrence, installments, limits.recurrences, todayInBrazil());
+        if (!created) return { ok: false, reason: "PLAN_LIMIT", planLimit: planLimitHit("RECURRENCES", plan.tier, limits.recurrences ?? 0) };
 
         return { ok: true, data: { id: created.id, generatedInstallments: installments.length } };
     } catch (error) {

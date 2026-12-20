@@ -10,7 +10,10 @@ import expenseModel from '../models/expense.model.js';
 import recurrenceService from './recurrence.service.js';
 import cardSchema from '../schemas/card.schema.js';
 import { claudeConfig } from '../utils/claude-config.js';
-import { endOfMonth } from '../utils/date.js';
+import invoiceCheckUsageModel from '../models/invoice-check-usage.model.js';
+import planService from './plan.service.js';
+import { endOfMonth, startOfMonthInBrazil } from '../utils/date.js';
+import { PlanLimitHit, planLimitHit } from '../utils/plan.js';
 import { matchInvoice, matchPreviousInvoice, InvoiceLine } from '../utils/invoice-match.js';
 import { xlsxToText } from '../utils/xlsx-to-text.js';
 
@@ -19,7 +22,9 @@ const MAX_BYTES = { "application/pdf": 10 * 1024 * 1024, "text/csv": 1024 * 1024
 const RATE_LIMIT = { checks: 10, minutes: 60 }; // Per user. Protects the API bill.
 
 export type InvoiceCheckFailure = "NOT_FOUND" | "TOO_LARGE" | "BAD_FILE" | "TOO_MANY" | "UNREADABLE" | "API_ERROR";
-export type InvoiceCheckResult<T> = { ok: true, data: T } | { ok: false, reason: InvoiceCheckFailure };
+export type InvoiceCheckResult<T> = { ok: true, data: T }
+    | { ok: false, reason: InvoiceCheckFailure }
+    | { ok: false, reason: "PLAN_LIMIT", planLimit: PlanLimitHit };
 
 // In memory: resets on deploy, fine for one server. Keys are user ids, values the times of recent checks.
 const recentChecks = new Map<string, number[]>();
@@ -113,8 +118,37 @@ const check = async (userLogin: string, cardId: string, data: z.infer<typeof car
     if (data.mediaType === "application/pdf" && file.subarray(0, 5).toString("latin1") !== "%PDF-") return { ok: false, reason: "BAD_FILE" };
     if (data.mediaType === "text/csv" && file.includes(0)) return { ok: false, reason: "BAD_FILE" }; // Binary, not text
 
+    // Monthly plan allowance (per family, Brazil month), checked BEFORE Claude is called so a blocked family costs nothing.
+    // One use is reserved now (count + insert under the group lock, so two members cannot both take the last one)
+    // and given back below if anything fails: only a successful check stays counted.
+    const { plan, limits } = await planService.getForGroup(groupId);
+    const invoiceLimit = limits.invoiceChecks ?? Number.MAX_SAFE_INTEGER;
+    const usageId = await invoiceCheckUsageModel.reserve(groupId, userData.id, invoiceLimit, startOfMonthInBrazil());
+    if (!usageId) return { ok: false, reason: "PLAN_LIMIT", planLimit: planLimitHit("INVOICE_CHECKS", plan.tier, invoiceLimit) };
+
+    let succeeded = false;
+    try {
+        const result = await readAndCompare(userData.id, groupId, card, file, data);
+        succeeded = result.ok;
+        return result;
+    } finally {
+        if (!succeeded) {
+            await invoiceCheckUsageModel.release(usageId, groupId)
+                .catch(error => console.error("[invoiceCheck]: failed to release the monthly use: ", error));
+        }
+    }
+}
+
+// Everything after the plan allowance: hourly limit, reading the file with Claude, and the comparison.
+async function readAndCompare(
+    userId: string,
+    groupId: string,
+    card: NonNullable<Awaited<ReturnType<typeof cardModel.getByIdInGroup>>>,
+    file: Buffer,
+    data: z.infer<typeof cardSchema.invoiceCheck>
+): Promise<InvoiceCheckResult<unknown>> {
     // Taken before the XLSX conversion: reading a zip costs CPU, so a broken XLSX also uses a slot.
-    if (!takeRateLimitSlot(userData.id)) return { ok: false, reason: "TOO_MANY" };
+    if (!takeRateLimitSlot(userId)) return { ok: false, reason: "TOO_MANY" };
 
     // XLSX is a zip: turn it into text here (Claude cannot read XLSX).
     let xlsxText: string | null = null;

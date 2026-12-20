@@ -82,3 +82,8 @@ export type BotInboundMessage = Prisma.BotInboundMessageModel
  * 
  */
 export type Feedback = Prisma.FeedbackModel
+/**
+ * Model InvoiceCheckUsage
+ * 
+ */
+export type InvoiceCheckUsage = Prisma.InvoiceCheckUsageModel
