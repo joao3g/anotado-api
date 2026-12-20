@@ -1,4 +1,4 @@
-// "Conferir fatura": reads a card invoice (PDF or CSV) with Claude and compares it with the app's expenses
+// "Conferir fatura": reads a card invoice (PDF, CSV or XLSX) with Claude and compares it with the app's expenses
 // of that card and invoice month. Nothing is saved: the file only lives in memory during the request.
 // Never log the file or its lines (personal data): only counts and error types.
 import Anthropic from '@anthropic-ai/sdk';
@@ -12,8 +12,10 @@ import cardSchema from '../schemas/card.schema.js';
 import { claudeConfig } from '../utils/claude-config.js';
 import { endOfMonth } from '../utils/date.js';
 import { matchInvoice, matchPreviousInvoice, InvoiceLine } from '../utils/invoice-match.js';
+import { xlsxToText } from '../utils/xlsx-to-text.js';
 
-const MAX_BYTES = { "application/pdf": 10 * 1024 * 1024, "text/csv": 1024 * 1024 } as const;
+const XLSX_MEDIA_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+const MAX_BYTES = { "application/pdf": 10 * 1024 * 1024, "text/csv": 1024 * 1024, [XLSX_MEDIA_TYPE]: 2 * 1024 * 1024 } as const;
 const RATE_LIMIT = { checks: 10, minutes: 60 }; // Per user. Protects the API bill.
 
 export type InvoiceCheckFailure = "NOT_FOUND" | "TOO_LARGE" | "BAD_FILE" | "TOO_MANY" | "UNREADABLE" | "API_ERROR";
@@ -68,12 +70,13 @@ function decodeCsv(bytes: Buffer) {
 
 const isoDate = (date: Date) => date.toISOString().slice(0, 10);
 
-async function readInvoice(file: Buffer, mediaType: z.infer<typeof cardSchema.invoiceCheck>["mediaType"], dueMonth: string): Promise<InvoiceLine[] | "UNREADABLE"> {
+// The invoice is a PDF file, or text: a CSV, or an XLSX already turned into ";"-separated text (Claude cannot read XLSX).
+async function readInvoice(invoice: { pdf: Buffer } | { text: string }, dueMonth: string): Promise<InvoiceLine[] | "UNREADABLE"> {
     const client = new Anthropic({ apiKey: claudeConfig.apiKey });
 
-    const fileBlock: Anthropic.ContentBlockParam = mediaType === "application/pdf"
-        ? { type: "document", source: { type: "base64", media_type: "application/pdf", data: file.toString("base64") } }
-        : { type: "text", text: `<invoice_csv>\n${decodeCsv(file)}\n</invoice_csv>` };
+    const fileBlock: Anthropic.ContentBlockParam = "pdf" in invoice
+        ? { type: "document", source: { type: "base64", media_type: "application/pdf", data: invoice.pdf.toString("base64") } }
+        : { type: "text", text: `<invoice_csv>\n${invoice.text}\n</invoice_csv>` };
 
     const response = await client.messages.parse({
         model: claudeConfig.invoiceModel,
@@ -110,7 +113,16 @@ const check = async (userLogin: string, cardId: string, data: z.infer<typeof car
     if (data.mediaType === "application/pdf" && file.subarray(0, 5).toString("latin1") !== "%PDF-") return { ok: false, reason: "BAD_FILE" };
     if (data.mediaType === "text/csv" && file.includes(0)) return { ok: false, reason: "BAD_FILE" }; // Binary, not text
 
+    // Taken before the XLSX conversion: reading a zip costs CPU, so a broken XLSX also uses a slot.
     if (!takeRateLimitSlot(userData.id)) return { ok: false, reason: "TOO_MANY" };
+
+    // XLSX is a zip: turn it into text here (Claude cannot read XLSX).
+    let xlsxText: string | null = null;
+    if (data.mediaType === XLSX_MEDIA_TYPE) {
+        if (file.subarray(0, 4).toString("latin1") !== "PK\x03\x04") return { ok: false, reason: "BAD_FILE" };
+        xlsxText = xlsxToText(file);
+        if (!xlsxText) return { ok: false, reason: "BAD_FILE" }; // Not a readable spreadsheet, or no cells at all
+    }
 
     const date = new Date(data.month);
     const monthStart = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), 1));
@@ -119,7 +131,8 @@ const check = async (userLogin: string, cardId: string, data: z.infer<typeof car
 
     let lines: InvoiceLine[] | "UNREADABLE";
     try {
-        lines = await readInvoice(file, data.mediaType, dueMonth);
+        const invoice = data.mediaType === "application/pdf" ? { pdf: file } : { text: xlsxText ?? decodeCsv(file) };
+        lines = await readInvoice(invoice, dueMonth);
     } catch (error) {
         if (error instanceof Anthropic.APIError) {
             console.error("[readInvoice]: Claude API error, status:", error.status);

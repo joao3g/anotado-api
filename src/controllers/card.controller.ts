@@ -83,10 +83,10 @@ const remove = async (req: Request, res: Response) => {
 // Messages in pt-BR: the modal shows them as they are.
 const INVOICE_FAILURE: Record<InvoiceCheckFailure, { status: number, message: string }> = {
     NOT_FOUND: { status: 404, message: "Card not found!" },
-    TOO_LARGE: { status: 413, message: "Arquivo grande demais: PDF até 10 MB, CSV até 1 MB." },
-    BAD_FILE: { status: 422, message: "Arquivo inválido: envie o PDF ou o CSV da fatura." },
+    TOO_LARGE: { status: 413, message: "Arquivo grande demais: PDF até 10 MB, CSV até 1 MB, Excel até 2 MB." },
+    BAD_FILE: { status: 422, message: "Arquivo inválido: envie o PDF, o CSV ou o Excel (.xlsx) da fatura." },
     TOO_MANY: { status: 429, message: "Você já conferiu muitas faturas na última hora. Tente de novo mais tarde." },
-    UNREADABLE: { status: 422, message: "Não consegui ler essa fatura. Tente o PDF original do banco ou o CSV." },
+    UNREADABLE: { status: 422, message: "Não consegui ler essa fatura. Tente o PDF original do banco, o CSV ou o Excel." },
     API_ERROR: { status: 503, message: "A leitura de faturas está indisponível agora. Tente de novo em alguns minutos." }
 };
 
