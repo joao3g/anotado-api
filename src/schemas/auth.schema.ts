@@ -9,11 +9,20 @@ const login = z.object({
     password: z.string()
 });
 
+// One UTM tag from the sign-up link (e.g. "instagram"). Anyone can edit a link, so only a short, plain value
+// is kept; anything else becomes undefined (never a 400: a strange link must not block a sign-up).
+const utmTag = z.string().trim().toLowerCase().max(100).regex(/^[a-z0-9._-]+$/).optional().catch(undefined);
+
 const register = z.object({
     login: z.string().trim().min(3).max(50),
     password: newPassword,
     email: z.email(),
-    name: z.string().trim().min(1).max(100)
+    name: z.string().trim().min(1).max(100),
+    utm: z.object({
+        source: utmTag,
+        medium: utmTag,
+        campaign: utmTag
+    }).optional().catch(undefined)
 });
 
 // Phone: Brazil, digits only with area code (10 or 11 digits). Empty string = remove the phone.
