@@ -71,6 +71,19 @@ const createCheckout = async (checkout: CheckoutRequest) => {
     return { id: data.id, link: typeof data.link === "string" ? data.link : null };
 }
 
+// Closes a checkout page so it can no longer be paid. "CANCELED" also when Asaas no longer has it (404).
+// "PAID" when Asaas answers with the checkout already paid: the caller must not open a second page.
+// Any other error is "FAILED" (we cannot tell whether it was paid, so the caller opens nothing new).
+const cancelCheckout = async (checkoutId: string) => {
+    const result = await request("POST", `/checkouts/${encodeURIComponent(checkoutId)}/cancel`);
+
+    if (result.status === 404) return "CANCELED";
+    if (!result.ok) return "FAILED";
+
+    const status = (result.data as { status?: unknown } | null)?.status;
+    return status === "PAID" ? "PAID" : "CANCELED";
+}
+
 // "DELETED" also when Asaas no longer has it (404), so a subscription removed in the Asaas dashboard can still be cleared here.
 const deleteSubscription = async (subscriptionId: string) => {
     const result = await request("DELETE", `/subscriptions/${encodeURIComponent(subscriptionId)}`);
@@ -79,4 +92,4 @@ const deleteSubscription = async (subscriptionId: string) => {
     return "FAILED";
 }
 
-export default { createCheckout, deleteSubscription };
+export default { createCheckout, cancelCheckout, deleteSubscription };

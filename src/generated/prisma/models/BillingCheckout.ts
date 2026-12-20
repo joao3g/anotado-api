@@ -37,27 +37,36 @@ export type BillingCheckoutSumAggregateOutputType = {
 export type BillingCheckoutMinAggregateOutputType = {
   id: string | null
   asaasCheckoutId: string | null
+  url: string | null
   groupId: string | null
   cycle: $Enums.BillingCycle | null
   value: runtime.Decimal | null
+  paidAt: Date | null
+  closedAt: Date | null
   createdAt: Date | null
 }
 
 export type BillingCheckoutMaxAggregateOutputType = {
   id: string | null
   asaasCheckoutId: string | null
+  url: string | null
   groupId: string | null
   cycle: $Enums.BillingCycle | null
   value: runtime.Decimal | null
+  paidAt: Date | null
+  closedAt: Date | null
   createdAt: Date | null
 }
 
 export type BillingCheckoutCountAggregateOutputType = {
   id: number
   asaasCheckoutId: number
+  url: number
   groupId: number
   cycle: number
   value: number
+  paidAt: number
+  closedAt: number
   createdAt: number
   _all: number
 }
@@ -74,27 +83,36 @@ export type BillingCheckoutSumAggregateInputType = {
 export type BillingCheckoutMinAggregateInputType = {
   id?: true
   asaasCheckoutId?: true
+  url?: true
   groupId?: true
   cycle?: true
   value?: true
+  paidAt?: true
+  closedAt?: true
   createdAt?: true
 }
 
 export type BillingCheckoutMaxAggregateInputType = {
   id?: true
   asaasCheckoutId?: true
+  url?: true
   groupId?: true
   cycle?: true
   value?: true
+  paidAt?: true
+  closedAt?: true
   createdAt?: true
 }
 
 export type BillingCheckoutCountAggregateInputType = {
   id?: true
   asaasCheckoutId?: true
+  url?: true
   groupId?: true
   cycle?: true
   value?: true
+  paidAt?: true
+  closedAt?: true
   createdAt?: true
   _all?: true
 }
@@ -188,9 +206,12 @@ export type BillingCheckoutGroupByArgs<ExtArgs extends runtime.Types.Extensions.
 export type BillingCheckoutGroupByOutputType = {
   id: string
   asaasCheckoutId: string
+  url: string
   groupId: string
   cycle: $Enums.BillingCycle
   value: runtime.Decimal
+  paidAt: Date | null
+  closedAt: Date | null
   createdAt: Date
   _count: BillingCheckoutCountAggregateOutputType | null
   _avg: BillingCheckoutAvgAggregateOutputType | null
@@ -220,9 +241,12 @@ export type BillingCheckoutWhereInput = {
   NOT?: Prisma.BillingCheckoutWhereInput | Prisma.BillingCheckoutWhereInput[]
   id?: Prisma.StringFilter<"BillingCheckout"> | string
   asaasCheckoutId?: Prisma.StringFilter<"BillingCheckout"> | string
+  url?: Prisma.StringFilter<"BillingCheckout"> | string
   groupId?: Prisma.StringFilter<"BillingCheckout"> | string
   cycle?: Prisma.EnumBillingCycleFilter<"BillingCheckout"> | $Enums.BillingCycle
   value?: Prisma.DecimalFilter<"BillingCheckout"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paidAt?: Prisma.DateTimeNullableFilter<"BillingCheckout"> | Date | string | null
+  closedAt?: Prisma.DateTimeNullableFilter<"BillingCheckout"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"BillingCheckout"> | Date | string
   group?: Prisma.XOR<Prisma.GroupScalarRelationFilter, Prisma.GroupWhereInput>
 }
@@ -230,9 +254,12 @@ export type BillingCheckoutWhereInput = {
 export type BillingCheckoutOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   asaasCheckoutId?: Prisma.SortOrder
+  url?: Prisma.SortOrder
   groupId?: Prisma.SortOrder
   cycle?: Prisma.SortOrder
   value?: Prisma.SortOrder
+  paidAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  closedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   group?: Prisma.GroupOrderByWithRelationInput
 }
@@ -243,9 +270,12 @@ export type BillingCheckoutWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.BillingCheckoutWhereInput | Prisma.BillingCheckoutWhereInput[]
   OR?: Prisma.BillingCheckoutWhereInput[]
   NOT?: Prisma.BillingCheckoutWhereInput | Prisma.BillingCheckoutWhereInput[]
+  url?: Prisma.StringFilter<"BillingCheckout"> | string
   groupId?: Prisma.StringFilter<"BillingCheckout"> | string
   cycle?: Prisma.EnumBillingCycleFilter<"BillingCheckout"> | $Enums.BillingCycle
   value?: Prisma.DecimalFilter<"BillingCheckout"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paidAt?: Prisma.DateTimeNullableFilter<"BillingCheckout"> | Date | string | null
+  closedAt?: Prisma.DateTimeNullableFilter<"BillingCheckout"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"BillingCheckout"> | Date | string
   group?: Prisma.XOR<Prisma.GroupScalarRelationFilter, Prisma.GroupWhereInput>
 }, "id" | "asaasCheckoutId">
@@ -253,9 +283,12 @@ export type BillingCheckoutWhereUniqueInput = Prisma.AtLeast<{
 export type BillingCheckoutOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   asaasCheckoutId?: Prisma.SortOrder
+  url?: Prisma.SortOrder
   groupId?: Prisma.SortOrder
   cycle?: Prisma.SortOrder
   value?: Prisma.SortOrder
+  paidAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  closedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.BillingCheckoutCountOrderByAggregateInput
   _avg?: Prisma.BillingCheckoutAvgOrderByAggregateInput
@@ -270,17 +303,23 @@ export type BillingCheckoutScalarWhereWithAggregatesInput = {
   NOT?: Prisma.BillingCheckoutScalarWhereWithAggregatesInput | Prisma.BillingCheckoutScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"BillingCheckout"> | string
   asaasCheckoutId?: Prisma.StringWithAggregatesFilter<"BillingCheckout"> | string
+  url?: Prisma.StringWithAggregatesFilter<"BillingCheckout"> | string
   groupId?: Prisma.StringWithAggregatesFilter<"BillingCheckout"> | string
   cycle?: Prisma.EnumBillingCycleWithAggregatesFilter<"BillingCheckout"> | $Enums.BillingCycle
   value?: Prisma.DecimalWithAggregatesFilter<"BillingCheckout"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paidAt?: Prisma.DateTimeNullableWithAggregatesFilter<"BillingCheckout"> | Date | string | null
+  closedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"BillingCheckout"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"BillingCheckout"> | Date | string
 }
 
 export type BillingCheckoutCreateInput = {
   id?: string
   asaasCheckoutId: string
+  url: string
   cycle: $Enums.BillingCycle
   value: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paidAt?: Date | string | null
+  closedAt?: Date | string | null
   createdAt?: Date | string
   group: Prisma.GroupCreateNestedOneWithoutBillingCheckoutsInput
 }
@@ -288,17 +327,23 @@ export type BillingCheckoutCreateInput = {
 export type BillingCheckoutUncheckedCreateInput = {
   id?: string
   asaasCheckoutId: string
+  url: string
   groupId: string
   cycle: $Enums.BillingCycle
   value: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paidAt?: Date | string | null
+  closedAt?: Date | string | null
   createdAt?: Date | string
 }
 
 export type BillingCheckoutUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   asaasCheckoutId?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.StringFieldUpdateOperationsInput | string
   cycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   value?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   group?: Prisma.GroupUpdateOneRequiredWithoutBillingCheckoutsNestedInput
 }
@@ -306,35 +351,47 @@ export type BillingCheckoutUpdateInput = {
 export type BillingCheckoutUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   asaasCheckoutId?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.StringFieldUpdateOperationsInput | string
   groupId?: Prisma.StringFieldUpdateOperationsInput | string
   cycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   value?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type BillingCheckoutCreateManyInput = {
   id?: string
   asaasCheckoutId: string
+  url: string
   groupId: string
   cycle: $Enums.BillingCycle
   value: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paidAt?: Date | string | null
+  closedAt?: Date | string | null
   createdAt?: Date | string
 }
 
 export type BillingCheckoutUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   asaasCheckoutId?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.StringFieldUpdateOperationsInput | string
   cycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   value?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type BillingCheckoutUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   asaasCheckoutId?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.StringFieldUpdateOperationsInput | string
   groupId?: Prisma.StringFieldUpdateOperationsInput | string
   cycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   value?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -351,9 +408,12 @@ export type BillingCheckoutOrderByRelationAggregateInput = {
 export type BillingCheckoutCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   asaasCheckoutId?: Prisma.SortOrder
+  url?: Prisma.SortOrder
   groupId?: Prisma.SortOrder
   cycle?: Prisma.SortOrder
   value?: Prisma.SortOrder
+  paidAt?: Prisma.SortOrder
+  closedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -364,18 +424,24 @@ export type BillingCheckoutAvgOrderByAggregateInput = {
 export type BillingCheckoutMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   asaasCheckoutId?: Prisma.SortOrder
+  url?: Prisma.SortOrder
   groupId?: Prisma.SortOrder
   cycle?: Prisma.SortOrder
   value?: Prisma.SortOrder
+  paidAt?: Prisma.SortOrder
+  closedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
 export type BillingCheckoutMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   asaasCheckoutId?: Prisma.SortOrder
+  url?: Prisma.SortOrder
   groupId?: Prisma.SortOrder
   cycle?: Prisma.SortOrder
   value?: Prisma.SortOrder
+  paidAt?: Prisma.SortOrder
+  closedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -432,16 +498,22 @@ export type EnumBillingCycleFieldUpdateOperationsInput = {
 export type BillingCheckoutCreateWithoutGroupInput = {
   id?: string
   asaasCheckoutId: string
+  url: string
   cycle: $Enums.BillingCycle
   value: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paidAt?: Date | string | null
+  closedAt?: Date | string | null
   createdAt?: Date | string
 }
 
 export type BillingCheckoutUncheckedCreateWithoutGroupInput = {
   id?: string
   asaasCheckoutId: string
+  url: string
   cycle: $Enums.BillingCycle
   value: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paidAt?: Date | string | null
+  closedAt?: Date | string | null
   createdAt?: Date | string
 }
 
@@ -477,41 +549,56 @@ export type BillingCheckoutScalarWhereInput = {
   NOT?: Prisma.BillingCheckoutScalarWhereInput | Prisma.BillingCheckoutScalarWhereInput[]
   id?: Prisma.StringFilter<"BillingCheckout"> | string
   asaasCheckoutId?: Prisma.StringFilter<"BillingCheckout"> | string
+  url?: Prisma.StringFilter<"BillingCheckout"> | string
   groupId?: Prisma.StringFilter<"BillingCheckout"> | string
   cycle?: Prisma.EnumBillingCycleFilter<"BillingCheckout"> | $Enums.BillingCycle
   value?: Prisma.DecimalFilter<"BillingCheckout"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paidAt?: Prisma.DateTimeNullableFilter<"BillingCheckout"> | Date | string | null
+  closedAt?: Prisma.DateTimeNullableFilter<"BillingCheckout"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"BillingCheckout"> | Date | string
 }
 
 export type BillingCheckoutCreateManyGroupInput = {
   id?: string
   asaasCheckoutId: string
+  url: string
   cycle: $Enums.BillingCycle
   value: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paidAt?: Date | string | null
+  closedAt?: Date | string | null
   createdAt?: Date | string
 }
 
 export type BillingCheckoutUpdateWithoutGroupInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   asaasCheckoutId?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.StringFieldUpdateOperationsInput | string
   cycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   value?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type BillingCheckoutUncheckedUpdateWithoutGroupInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   asaasCheckoutId?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.StringFieldUpdateOperationsInput | string
   cycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   value?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type BillingCheckoutUncheckedUpdateManyWithoutGroupInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   asaasCheckoutId?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.StringFieldUpdateOperationsInput | string
   cycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   value?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -520,9 +607,12 @@ export type BillingCheckoutUncheckedUpdateManyWithoutGroupInput = {
 export type BillingCheckoutSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   asaasCheckoutId?: boolean
+  url?: boolean
   groupId?: boolean
   cycle?: boolean
   value?: boolean
+  paidAt?: boolean
+  closedAt?: boolean
   createdAt?: boolean
   group?: boolean | Prisma.GroupDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["billingCheckout"]>
@@ -530,9 +620,12 @@ export type BillingCheckoutSelect<ExtArgs extends runtime.Types.Extensions.Inter
 export type BillingCheckoutSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   asaasCheckoutId?: boolean
+  url?: boolean
   groupId?: boolean
   cycle?: boolean
   value?: boolean
+  paidAt?: boolean
+  closedAt?: boolean
   createdAt?: boolean
   group?: boolean | Prisma.GroupDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["billingCheckout"]>
@@ -540,9 +633,12 @@ export type BillingCheckoutSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
 export type BillingCheckoutSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   asaasCheckoutId?: boolean
+  url?: boolean
   groupId?: boolean
   cycle?: boolean
   value?: boolean
+  paidAt?: boolean
+  closedAt?: boolean
   createdAt?: boolean
   group?: boolean | Prisma.GroupDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["billingCheckout"]>
@@ -550,13 +646,16 @@ export type BillingCheckoutSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
 export type BillingCheckoutSelectScalar = {
   id?: boolean
   asaasCheckoutId?: boolean
+  url?: boolean
   groupId?: boolean
   cycle?: boolean
   value?: boolean
+  paidAt?: boolean
+  closedAt?: boolean
   createdAt?: boolean
 }
 
-export type BillingCheckoutOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "asaasCheckoutId" | "groupId" | "cycle" | "value" | "createdAt", ExtArgs["result"]["billingCheckout"]>
+export type BillingCheckoutOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "asaasCheckoutId" | "url" | "groupId" | "cycle" | "value" | "paidAt" | "closedAt" | "createdAt", ExtArgs["result"]["billingCheckout"]>
 export type BillingCheckoutInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   group?: boolean | Prisma.GroupDefaultArgs<ExtArgs>
 }
@@ -575,9 +674,12 @@ export type $BillingCheckoutPayload<ExtArgs extends runtime.Types.Extensions.Int
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     asaasCheckoutId: string
+    url: string
     groupId: string
     cycle: $Enums.BillingCycle
     value: runtime.Decimal
+    paidAt: Date | null
+    closedAt: Date | null
     createdAt: Date
   }, ExtArgs["result"]["billingCheckout"]>
   composites: {}
@@ -1005,9 +1107,12 @@ export interface Prisma__BillingCheckoutClient<T, Null = never, ExtArgs extends 
 export interface BillingCheckoutFieldRefs {
   readonly id: Prisma.FieldRef<"BillingCheckout", 'String'>
   readonly asaasCheckoutId: Prisma.FieldRef<"BillingCheckout", 'String'>
+  readonly url: Prisma.FieldRef<"BillingCheckout", 'String'>
   readonly groupId: Prisma.FieldRef<"BillingCheckout", 'String'>
   readonly cycle: Prisma.FieldRef<"BillingCheckout", 'BillingCycle'>
   readonly value: Prisma.FieldRef<"BillingCheckout", 'Decimal'>
+  readonly paidAt: Prisma.FieldRef<"BillingCheckout", 'DateTime'>
+  readonly closedAt: Prisma.FieldRef<"BillingCheckout", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"BillingCheckout", 'DateTime'>
 }
     

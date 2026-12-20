@@ -12,9 +12,12 @@ ADD COLUMN     "billingCycle" "BillingCycle";
 CREATE TABLE "BillingCheckout" (
     "id" TEXT NOT NULL,
     "asaasCheckoutId" TEXT NOT NULL,
+    "url" TEXT NOT NULL,
     "groupId" TEXT NOT NULL,
     "cycle" "BillingCycle" NOT NULL,
     "value" DECIMAL(10,2) NOT NULL,
+    "paidAt" TIMESTAMP(3),
+    "closedAt" TIMESTAMP(3),
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     CONSTRAINT "BillingCheckout_pkey" PRIMARY KEY ("id")

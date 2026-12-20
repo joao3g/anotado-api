@@ -334,16 +334,22 @@ model InvoiceCheckUsage {
 }
 
 // Asaas payment page opened by a family admin (POST /billing/checkout). Links the Asaas checkout to the family,
-// so the webhook knows which family paid. Only the id, cycle and price: no card or personal data.
+// so the webhook knows which family paid. Only the id, page url, cycle and price: no card or personal data.
 model BillingCheckout {
 	id String @id @default(uuid())
 	asaasCheckoutId String @unique
+	url String // The page we returned: a second click (same cycle) gets it again instead of a second page
 
 	group Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
 	groupId String
 
 	cycle BillingCycle
 	value Decimal @db.Decimal(10, 2) // Price asked (PLAN_PRICES), for support and reconciliation
+
+	paidAt DateTime? // CHECKOUT_PAID received (or Asaas said PAID when we tried to cancel it)
+	// No longer usable: canceled or expired at Asaas, or the family's subscription was linked. A paid checkout
+	// that is not closed means "payment waiting for its subscription": no new checkout until then.
+	closedAt DateTime?
 
 	createdAt DateTime @default(now())
 

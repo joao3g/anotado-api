@@ -290,9 +290,12 @@ export type InvoiceCheckUsageScalarFieldEnum = (typeof InvoiceCheckUsageScalarFi
 export const BillingCheckoutScalarFieldEnum = {
   id: 'id',
   asaasCheckoutId: 'asaasCheckoutId',
+  url: 'url',
   groupId: 'groupId',
   cycle: 'cycle',
   value: 'value',
+  paidAt: 'paidAt',
+  closedAt: 'closedAt',
   createdAt: 'createdAt'
 } as const
 

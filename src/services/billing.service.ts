@@ -44,35 +44,68 @@ const checkoutLink = (id: string, link: string | null) => {
     return `${billingConfig.checkoutUrl}${encodeURIComponent(id)}`;
 }
 
-type CheckoutResult = { status: "OK", url: string } | { status: "FOUNDER" | "ALREADY_SUBSCRIBED" | "TOO_MANY" | "ASAAS_FAILED" };
+type CheckoutResult = { status: "OK", url: string } | { status: "FOUNDER" | "ALREADY_SUBSCRIBED" | "PAYMENT_PENDING" | "TOO_MANY" | "ASAAS_FAILED" };
 
-// POST /billing/checkout (admin). Founders never pay; a family with a subscription cannot open a second one.
+// A checkout page is offered again only while it surely still works: Asaas closes it after 60 minutes.
+const REUSE_MINUTES = 55;
+// Before a new page is created, every page that may still be open is canceled at Asaas. A few minutes past the
+// 60, since our clock and Asaas' may differ.
+const CANCEL_MINUTES = 65;
+
+// POST /billing/checkout (admin). Founders never pay; a family with a subscription, or with a payment waiting for
+// its subscription, cannot open another page. Runs under the family lock, so two clicks cannot both create a page:
+// the second gets the same page (same cycle, under 55 min), or every page that may still be open is canceled at
+// Asaas before a new one is created.
 const createCheckout = async (login: string, cycle: BillingCycle): Promise<CheckoutResult> => {
     const groupId = await getGroupId(login);
-    const group = await billingModel.getGroupBilling(groupId);
-    if (!group) throw new Error("Group not found!");
 
-    if (group.plan === "PREMIUM" && group.planSource === "FOUNDER") return { status: "FOUNDER" };
-    if (group.asaasSubscriptionId) return { status: "ALREADY_SUBSCRIBED" };
-    if (await billingModel.countCheckoutsSince(groupId, new Date(Date.now() - 60 * 60 * 1000)) >= CHECKOUTS_PER_HOUR) return { status: "TOO_MANY" };
+    return await billingModel.checkoutTransaction(async (tx): Promise<CheckoutResult> => {
+        await lockGroup(tx, groupId);
+        const group = await billingModel.getGroupBilling(groupId, tx);
+        if (!group) throw new Error("Group not found!");
 
-    const value = PLAN_PRICES[cycle];
-    const back = (result: string) => `${billingConfig.appUrl}/settings/family?pagamento=${result}#plano`;
+        if (group.plan === "PREMIUM" && group.planSource === "FOUNDER") return { status: "FOUNDER" };
+        if (group.asaasSubscriptionId) return { status: "ALREADY_SUBSCRIBED" };
+        if (await billingModel.hasPendingPayment(tx, groupId)) return { status: "PAYMENT_PENDING" };
 
-    const created = await asaasClient.createCheckout({
-        cycle,
-        value,
-        nextDueDate: toIsoDate(todayInBrazil()), // First charge today (Brazil date)
-        description: cycle === "YEARLY" ? "Plano Premium anual da família" : "Plano Premium mensal da família",
-        imageBase64: await loadItemImage(),
-        externalReference: groupId,
-        callback: { successUrl: back("sucesso"), cancelUrl: back("cancelado"), expiredUrl: back("expirado") }
+        const open = await billingModel.findOpenCheckouts(tx, groupId, new Date(Date.now() - CANCEL_MINUTES * 60 * 1000));
+        const reuse = open[0];
+        if (reuse && reuse.cycle === cycle && reuse.createdAt.getTime() >= Date.now() - REUSE_MINUTES * 60 * 1000) {
+            return { status: "OK", url: reuse.url }; // Same page again: no Asaas call, not counted
+        }
+
+        if (await billingModel.countCheckoutsSince(tx, groupId, new Date(Date.now() - 60 * 60 * 1000)) >= CHECKOUTS_PER_HOUR) return { status: "TOO_MANY" };
+
+        // Old pages (other cycle, or too close to expiry) must be dead before a new one exists, or the family could pay both.
+        for (const old of open) {
+            const canceled = await asaasClient.cancelCheckout(old.asaasCheckoutId);
+            if (canceled === "PAID") {
+                await billingModel.markCheckoutPaidById(tx, old.id);
+                return { status: "PAYMENT_PENDING" };
+            }
+            if (canceled === "FAILED") return { status: "ASAAS_FAILED" };
+            await billingModel.closeCheckoutById(tx, old.id);
+        }
+
+        const value = PLAN_PRICES[cycle];
+        const back = (result: string) => `${billingConfig.appUrl}/settings/family?pagamento=${result}#plano`;
+
+        const created = await asaasClient.createCheckout({
+            cycle,
+            value,
+            nextDueDate: toIsoDate(todayInBrazil()), // First charge today (Brazil date)
+            description: cycle === "YEARLY" ? "Plano Premium anual da família" : "Plano Premium mensal da família",
+            imageBase64: await loadItemImage(),
+            externalReference: groupId,
+            callback: { successUrl: back("sucesso"), cancelUrl: back("cancelado"), expiredUrl: back("expirado") }
+        });
+        if (!created) return { status: "ASAAS_FAILED" };
+
+        const url = checkoutLink(created.id, created.link);
+        await billingModel.createCheckout(tx, { asaasCheckoutId: created.id, url, groupId, cycle, value });
+
+        return { status: "OK", url };
     });
-    if (!created) return { status: "ASAAS_FAILED" };
-
-    await billingModel.createCheckout({ asaasCheckoutId: created.id, groupId, cycle, value });
-
-    return { status: "OK", url: checkoutLink(created.id, created.link) };
 }
 
 type CancelResult = { status: "OK", premiumUntil: string | null } | { status: "NO_SUBSCRIPTION" | "ASAAS_FAILED" };
@@ -125,11 +158,23 @@ const linkSubscription = async (tx: Tx, event: AsaasWebhookEvent, groupId: strin
     });
 }
 
-// The checkout event has no subscription id (Asaas docs), only the customer: keep it for support.
+// The checkout event has no subscription id (Asaas docs), only the customer: keep it for support. Marking the
+// checkout paid blocks a new checkout until the subscription is linked (no second payment meanwhile).
 const onCheckoutPaid = async (tx: Tx, event: AsaasWebhookEvent) => {
-    const checkout = event.checkout?.id ? await billingModel.findCheckout(tx, event.checkout.id) : null;
-    if (!checkout) return log(event, "ignored, unknown checkout");
+    const checkoutId = event.checkout?.id;
+    const checkout = checkoutId ? await billingModel.findCheckout(tx, checkoutId) : null;
+    if (!checkoutId || !checkout) return log(event, "ignored, unknown checkout");
+
+    await lockGroup(tx, checkout.groupId);
+    const group = await billingModel.getGroupBilling(checkout.groupId, tx);
+    await billingModel.markCheckoutPaid(tx, checkoutId, Boolean(group?.asaasSubscriptionId));
     if (event.checkout?.customer) await billingModel.setCustomer(tx, checkout.groupId, event.checkout.customer);
+}
+
+// CHECKOUT_CANCELED / CHECKOUT_EXPIRED: the page is dead, so a new click opens a new one.
+const onCheckoutClosed = async (tx: Tx, event: AsaasWebhookEvent) => {
+    if (!event.checkout?.id) return log(event, "ignored, no checkout id");
+    if (await billingModel.closeCheckout(tx, event.checkout.id) === 0) log(event, "no change, unknown, paid or already closed checkout");
 }
 
 const onSubscriptionCreated = async (tx: Tx, event: AsaasWebhookEvent) => {
@@ -217,6 +262,8 @@ const onPaymentReversed = async (tx: Tx, event: AsaasWebhookEvent) => {
 
 const handlers: Record<string, (tx: Tx, event: AsaasWebhookEvent) => Promise<void>> = {
     CHECKOUT_PAID: onCheckoutPaid,
+    CHECKOUT_CANCELED: onCheckoutClosed,
+    CHECKOUT_EXPIRED: onCheckoutClosed,
     SUBSCRIPTION_CREATED: onSubscriptionCreated,
     SUBSCRIPTION_DELETED: onSubscriptionEnded,
     SUBSCRIPTION_INACTIVATED: onSubscriptionEnded,
@@ -227,7 +274,7 @@ const handlers: Record<string, (tx: Tx, event: AsaasWebhookEvent) => Promise<voi
 };
 
 // One transaction per event: the event id is saved with its changes, so a duplicate delivery does nothing and a
-// failure saves nothing (Asaas retries). Other events (PAYMENT_OVERDUE, CHECKOUT_EXPIRED...) change nothing.
+// failure saves nothing (Asaas retries). Other events (PAYMENT_OVERDUE...) change nothing.
 const handleWebhook = async (event: AsaasWebhookEvent) => {
     return await billingModel.transaction(async tx => {
         if (!await billingModel.recordEvent(tx, event.id, event.event)) return "DUPLICATE";

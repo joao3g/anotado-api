@@ -21,6 +21,7 @@ const checkout = async (req: Request, res: Response) => {
             case "OK": return res.status(200).json({ url: result.url });
             case "FOUNDER": return res.status(409).json({ code: "FOUNDER", message: "Sua família é fundadora: o Premium já é de vocês para sempre." });
             case "ALREADY_SUBSCRIBED": return res.status(409).json({ code: "ALREADY_SUBSCRIBED", message: "Sua família já tem uma assinatura ativa." });
+            case "PAYMENT_PENDING": return res.status(409).json({ code: "PAYMENT_PENDING", message: "Já existe um pagamento em análise. Aguarde a confirmação." });
             case "TOO_MANY": return res.status(429).json({ message: "Muitas tentativas. Tente de novo mais tarde." });
             case "ASAAS_FAILED": return res.status(502).json({ message: "Não foi possível abrir o pagamento. Tente de novo." });
         }

@@ -18,17 +18,46 @@ const transaction = async <T>(work: (tx: Tx) => Promise<T>) => {
     return await prisma.$transaction(work);
 }
 
+// The checkout request holds the family lock while it calls Asaas (cancel + create, 15 s timeout each), so it
+// needs more than Prisma's default 5 s.
+const checkoutTransaction = async <T>(work: (tx: Tx) => Promise<T>) => {
+    return await prisma.$transaction(work, { maxWait: 10_000, timeout: 40_000 });
+}
+
 const getGroupBilling = async (groupId: string, tx: Tx = prisma) => {
     return await tx.group.findUnique({ where: { id: groupId }, select: billingSelect });
 }
 
 // Checkouts the family opened since `since`, to limit how many Asaas pages an admin can create.
-const countCheckoutsSince = async (groupId: string, since: Date) => {
-    return await prisma.billingCheckout.count({ where: { groupId, createdAt: { gte: since } } });
+const countCheckoutsSince = async (tx: Tx, groupId: string, since: Date) => {
+    return await tx.billingCheckout.count({ where: { groupId, createdAt: { gte: since } } });
 }
 
-const createCheckout = async (data: { asaasCheckoutId: string, groupId: string, cycle: BillingCycle, value: string }) => {
-    await prisma.billingCheckout.create({ data, select: { id: true } });
+// A payment made on a checkout whose subscription is not linked yet (the webhook is on its way).
+const hasPendingPayment = async (tx: Tx, groupId: string) => {
+    return Boolean(await tx.billingCheckout.findFirst({ where: { groupId, paidAt: { not: null }, closedAt: null }, select: { id: true } }));
+}
+
+// The family's checkouts that may still be paid (not paid, not closed) opened since `since`, newest first.
+const findOpenCheckouts = async (tx: Tx, groupId: string, since: Date) => {
+    return await tx.billingCheckout.findMany({
+        where: { groupId, paidAt: null, closedAt: null, createdAt: { gte: since } },
+        orderBy: { createdAt: "desc" },
+        select: { id: true, asaasCheckoutId: true, cycle: true, url: true, createdAt: true }
+    });
+}
+
+const createCheckout = async (tx: Tx, data: { asaasCheckoutId: string, url: string, groupId: string, cycle: BillingCycle, value: string }) => {
+    await tx.billingCheckout.create({ data, select: { id: true } });
+}
+
+const closeCheckoutById = async (tx: Tx, id: string) => {
+    await tx.billingCheckout.update({ where: { id }, data: { closedAt: new Date() }, select: { id: true } });
+}
+
+// Asaas answered PAID when we tried to cancel it: same as CHECKOUT_PAID (the family waits for the webhook).
+const markCheckoutPaidById = async (tx: Tx, id: string) => {
+    await tx.billingCheckout.updateMany({ where: { id, paidAt: null }, data: { paidAt: new Date() } });
 }
 
 // After a cancel at Asaas. Only when the family still has that subscription (a newer one is never cleared by mistake).
@@ -58,8 +87,24 @@ const findGroupIdBySubscription = async (tx: Tx, asaasSubscriptionId: string) =>
     return group?.id ?? null;
 }
 
+// Also closes the family's checkouts: a paid one is no longer "waiting", and none is offered again.
 const linkSubscription = async (tx: Tx, groupId: string, data: { asaasSubscriptionId: string, asaasCustomerId: string | null, billingCycle: BillingCycle }) => {
     await tx.group.update({ where: { id: groupId }, data, select: { id: true } });
+    await tx.billingCheckout.updateMany({ where: { groupId, closedAt: null }, data: { closedAt: new Date() } });
+}
+
+// CHECKOUT_PAID. When the family already has its subscription linked (events out of order), the checkout is
+// closed at once so it never blocks a later checkout.
+const markCheckoutPaid = async (tx: Tx, asaasCheckoutId: string, closed: boolean) => {
+    const now = new Date();
+    await tx.billingCheckout.updateMany({ where: { asaasCheckoutId, paidAt: null }, data: { paidAt: now } });
+    if (closed) await tx.billingCheckout.updateMany({ where: { asaasCheckoutId, closedAt: null }, data: { closedAt: now } });
+}
+
+// CHECKOUT_CANCELED / CHECKOUT_EXPIRED: its page no longer works, so it is not offered again. A paid one stays as is.
+const closeCheckout = async (tx: Tx, asaasCheckoutId: string) => {
+    const result = await tx.billingCheckout.updateMany({ where: { asaasCheckoutId, paidAt: null, closedAt: null }, data: { closedAt: new Date() } });
+    return result.count;
 }
 
 const setCustomer = async (tx: Tx, groupId: string, asaasCustomerId: string) => {
@@ -98,7 +143,9 @@ const takePaymentMark = async (tx: Tx, paymentId: string) => {
 }
 
 export default {
-    transaction, getGroupBilling, countCheckoutsSince, createCheckout, clearSubscription,
-    recordEvent, findCheckout, findLatestCheckoutByGroup, findGroupIdBySubscription, linkSubscription, setCustomer,
+    transaction, checkoutTransaction, getGroupBilling, countCheckoutsSince, hasPendingPayment, findOpenCheckouts, createCheckout,
+    closeCheckoutById, markCheckoutPaidById, clearSubscription,
+    recordEvent, findCheckout, findLatestCheckoutByGroup, findGroupIdBySubscription, linkSubscription, markCheckoutPaid,
+    closeCheckout, setCustomer,
     clearSubscriptionById, setPaidUntil, isPaymentApplied, markPaymentApplied, takePaymentMark
 };
