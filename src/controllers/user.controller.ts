@@ -18,7 +18,7 @@ const register = async (req: Request, res: Response) => {
 
         if (!parsed.success) return res.status(400).json(z.treeifyError(parsed.error).properties);
 
-        const { login, password, email, name } = parsed.data;
+        const { login, password, email, name, utm } = parsed.data;
 
         // Without email settings (local dev, or env vars missing), nobody could confirm: the account starts confirmed.
         const emailVerificationRequired = isEmailEnabled();
@@ -29,7 +29,11 @@ const register = async (req: Request, res: Response) => {
             password,
             email,
             name,
-            emailVerifiedAt: emailVerificationRequired ? null : new Date()
+            emailVerifiedAt: emailVerificationRequired ? null : new Date(),
+            // Where the sign-up came from (see the User model). Null when there was no tag.
+            utmSource: utm?.source ?? null,
+            utmMedium: utm?.medium ?? null,
+            utmCampaign: utm?.campaign ?? null
         });
 
         res.status(201).json({ emailVerificationRequired });

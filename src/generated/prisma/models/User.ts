@@ -34,6 +34,9 @@ export type UserMinAggregateOutputType = {
   password: string | null
   phone: string | null
   avatar: string | null
+  utmSource: string | null
+  utmMedium: string | null
+  utmCampaign: string | null
   groupId: string | null
   role: $Enums.GroupRole | null
   whatsappId: string | null
@@ -52,6 +55,9 @@ export type UserMaxAggregateOutputType = {
   password: string | null
   phone: string | null
   avatar: string | null
+  utmSource: string | null
+  utmMedium: string | null
+  utmCampaign: string | null
   groupId: string | null
   role: $Enums.GroupRole | null
   whatsappId: string | null
@@ -70,6 +76,9 @@ export type UserCountAggregateOutputType = {
   password: number
   phone: number
   avatar: number
+  utmSource: number
+  utmMedium: number
+  utmCampaign: number
   groupId: number
   role: number
   whatsappId: number
@@ -90,6 +99,9 @@ export type UserMinAggregateInputType = {
   password?: true
   phone?: true
   avatar?: true
+  utmSource?: true
+  utmMedium?: true
+  utmCampaign?: true
   groupId?: true
   role?: true
   whatsappId?: true
@@ -108,6 +120,9 @@ export type UserMaxAggregateInputType = {
   password?: true
   phone?: true
   avatar?: true
+  utmSource?: true
+  utmMedium?: true
+  utmCampaign?: true
   groupId?: true
   role?: true
   whatsappId?: true
@@ -126,6 +141,9 @@ export type UserCountAggregateInputType = {
   password?: true
   phone?: true
   avatar?: true
+  utmSource?: true
+  utmMedium?: true
+  utmCampaign?: true
   groupId?: true
   role?: true
   whatsappId?: true
@@ -217,6 +235,9 @@ export type UserGroupByOutputType = {
   password: string
   phone: string | null
   avatar: string | null
+  utmSource: string | null
+  utmMedium: string | null
+  utmCampaign: string | null
   groupId: string | null
   role: $Enums.GroupRole
   whatsappId: string | null
@@ -256,6 +277,9 @@ export type UserWhereInput = {
   password?: Prisma.StringFilter<"User"> | string
   phone?: Prisma.StringNullableFilter<"User"> | string | null
   avatar?: Prisma.StringNullableFilter<"User"> | string | null
+  utmSource?: Prisma.StringNullableFilter<"User"> | string | null
+  utmMedium?: Prisma.StringNullableFilter<"User"> | string | null
+  utmCampaign?: Prisma.StringNullableFilter<"User"> | string | null
   groupId?: Prisma.StringNullableFilter<"User"> | string | null
   role?: Prisma.EnumGroupRoleFilter<"User"> | $Enums.GroupRole
   whatsappId?: Prisma.StringNullableFilter<"User"> | string | null
@@ -281,6 +305,9 @@ export type UserOrderByWithRelationInput = {
   password?: Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
   avatar?: Prisma.SortOrderInput | Prisma.SortOrder
+  utmSource?: Prisma.SortOrderInput | Prisma.SortOrder
+  utmMedium?: Prisma.SortOrderInput | Prisma.SortOrder
+  utmCampaign?: Prisma.SortOrderInput | Prisma.SortOrder
   groupId?: Prisma.SortOrderInput | Prisma.SortOrder
   role?: Prisma.SortOrder
   whatsappId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -311,6 +338,9 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   password?: Prisma.StringFilter<"User"> | string
   phone?: Prisma.StringNullableFilter<"User"> | string | null
   avatar?: Prisma.StringNullableFilter<"User"> | string | null
+  utmSource?: Prisma.StringNullableFilter<"User"> | string | null
+  utmMedium?: Prisma.StringNullableFilter<"User"> | string | null
+  utmCampaign?: Prisma.StringNullableFilter<"User"> | string | null
   groupId?: Prisma.StringNullableFilter<"User"> | string | null
   role?: Prisma.EnumGroupRoleFilter<"User"> | $Enums.GroupRole
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -334,6 +364,9 @@ export type UserOrderByWithAggregationInput = {
   password?: Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
   avatar?: Prisma.SortOrderInput | Prisma.SortOrder
+  utmSource?: Prisma.SortOrderInput | Prisma.SortOrder
+  utmMedium?: Prisma.SortOrderInput | Prisma.SortOrder
+  utmCampaign?: Prisma.SortOrderInput | Prisma.SortOrder
   groupId?: Prisma.SortOrderInput | Prisma.SortOrder
   role?: Prisma.SortOrder
   whatsappId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -358,6 +391,9 @@ export type UserScalarWhereWithAggregatesInput = {
   password?: Prisma.StringWithAggregatesFilter<"User"> | string
   phone?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   avatar?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  utmSource?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  utmMedium?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  utmCampaign?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   groupId?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   role?: Prisma.EnumGroupRoleWithAggregatesFilter<"User"> | $Enums.GroupRole
   whatsappId?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
@@ -376,6 +412,9 @@ export type UserCreateInput = {
   password: string
   phone?: string | null
   avatar?: string | null
+  utmSource?: string | null
+  utmMedium?: string | null
+  utmCampaign?: string | null
   role?: $Enums.GroupRole
   whatsappId?: string | null
   telegramId?: string | null
@@ -400,6 +439,9 @@ export type UserUncheckedCreateInput = {
   password: string
   phone?: string | null
   avatar?: string | null
+  utmSource?: string | null
+  utmMedium?: string | null
+  utmCampaign?: string | null
   groupId?: string | null
   role?: $Enums.GroupRole
   whatsappId?: string | null
@@ -424,6 +466,9 @@ export type UserUpdateInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmMedium?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmCampaign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumGroupRoleFieldUpdateOperationsInput | $Enums.GroupRole
   whatsappId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telegramId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -448,6 +493,9 @@ export type UserUncheckedUpdateInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmMedium?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmCampaign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   groupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumGroupRoleFieldUpdateOperationsInput | $Enums.GroupRole
   whatsappId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -472,6 +520,9 @@ export type UserCreateManyInput = {
   password: string
   phone?: string | null
   avatar?: string | null
+  utmSource?: string | null
+  utmMedium?: string | null
+  utmCampaign?: string | null
   groupId?: string | null
   role?: $Enums.GroupRole
   whatsappId?: string | null
@@ -490,6 +541,9 @@ export type UserUpdateManyMutationInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmMedium?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmCampaign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumGroupRoleFieldUpdateOperationsInput | $Enums.GroupRole
   whatsappId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telegramId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -507,6 +561,9 @@ export type UserUncheckedUpdateManyInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmMedium?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmCampaign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   groupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumGroupRoleFieldUpdateOperationsInput | $Enums.GroupRole
   whatsappId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -525,6 +582,9 @@ export type UserCountOrderByAggregateInput = {
   password?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   avatar?: Prisma.SortOrder
+  utmSource?: Prisma.SortOrder
+  utmMedium?: Prisma.SortOrder
+  utmCampaign?: Prisma.SortOrder
   groupId?: Prisma.SortOrder
   role?: Prisma.SortOrder
   whatsappId?: Prisma.SortOrder
@@ -543,6 +603,9 @@ export type UserMaxOrderByAggregateInput = {
   password?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   avatar?: Prisma.SortOrder
+  utmSource?: Prisma.SortOrder
+  utmMedium?: Prisma.SortOrder
+  utmCampaign?: Prisma.SortOrder
   groupId?: Prisma.SortOrder
   role?: Prisma.SortOrder
   whatsappId?: Prisma.SortOrder
@@ -561,6 +624,9 @@ export type UserMinOrderByAggregateInput = {
   password?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   avatar?: Prisma.SortOrder
+  utmSource?: Prisma.SortOrder
+  utmMedium?: Prisma.SortOrder
+  utmCampaign?: Prisma.SortOrder
   groupId?: Prisma.SortOrder
   role?: Prisma.SortOrder
   whatsappId?: Prisma.SortOrder
@@ -747,6 +813,9 @@ export type UserCreateWithoutGroupInput = {
   password: string
   phone?: string | null
   avatar?: string | null
+  utmSource?: string | null
+  utmMedium?: string | null
+  utmCampaign?: string | null
   role?: $Enums.GroupRole
   whatsappId?: string | null
   telegramId?: string | null
@@ -770,6 +839,9 @@ export type UserUncheckedCreateWithoutGroupInput = {
   password: string
   phone?: string | null
   avatar?: string | null
+  utmSource?: string | null
+  utmMedium?: string | null
+  utmCampaign?: string | null
   role?: $Enums.GroupRole
   whatsappId?: string | null
   telegramId?: string | null
@@ -822,6 +894,9 @@ export type UserScalarWhereInput = {
   password?: Prisma.StringFilter<"User"> | string
   phone?: Prisma.StringNullableFilter<"User"> | string | null
   avatar?: Prisma.StringNullableFilter<"User"> | string | null
+  utmSource?: Prisma.StringNullableFilter<"User"> | string | null
+  utmMedium?: Prisma.StringNullableFilter<"User"> | string | null
+  utmCampaign?: Prisma.StringNullableFilter<"User"> | string | null
   groupId?: Prisma.StringNullableFilter<"User"> | string | null
   role?: Prisma.EnumGroupRoleFilter<"User"> | $Enums.GroupRole
   whatsappId?: Prisma.StringNullableFilter<"User"> | string | null
@@ -840,6 +915,9 @@ export type UserCreateWithoutIncomesInput = {
   password: string
   phone?: string | null
   avatar?: string | null
+  utmSource?: string | null
+  utmMedium?: string | null
+  utmCampaign?: string | null
   role?: $Enums.GroupRole
   whatsappId?: string | null
   telegramId?: string | null
@@ -863,6 +941,9 @@ export type UserUncheckedCreateWithoutIncomesInput = {
   password: string
   phone?: string | null
   avatar?: string | null
+  utmSource?: string | null
+  utmMedium?: string | null
+  utmCampaign?: string | null
   groupId?: string | null
   role?: $Enums.GroupRole
   whatsappId?: string | null
@@ -902,6 +983,9 @@ export type UserUpdateWithoutIncomesInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmMedium?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmCampaign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumGroupRoleFieldUpdateOperationsInput | $Enums.GroupRole
   whatsappId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telegramId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -925,6 +1009,9 @@ export type UserUncheckedUpdateWithoutIncomesInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmMedium?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmCampaign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   groupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumGroupRoleFieldUpdateOperationsInput | $Enums.GroupRole
   whatsappId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -948,6 +1035,9 @@ export type UserCreateWithoutBotLinkCodeInput = {
   password: string
   phone?: string | null
   avatar?: string | null
+  utmSource?: string | null
+  utmMedium?: string | null
+  utmCampaign?: string | null
   role?: $Enums.GroupRole
   whatsappId?: string | null
   telegramId?: string | null
@@ -971,6 +1061,9 @@ export type UserUncheckedCreateWithoutBotLinkCodeInput = {
   password: string
   phone?: string | null
   avatar?: string | null
+  utmSource?: string | null
+  utmMedium?: string | null
+  utmCampaign?: string | null
   groupId?: string | null
   role?: $Enums.GroupRole
   whatsappId?: string | null
@@ -1010,6 +1103,9 @@ export type UserUpdateWithoutBotLinkCodeInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmMedium?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmCampaign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumGroupRoleFieldUpdateOperationsInput | $Enums.GroupRole
   whatsappId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telegramId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1033,6 +1129,9 @@ export type UserUncheckedUpdateWithoutBotLinkCodeInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmMedium?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmCampaign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   groupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumGroupRoleFieldUpdateOperationsInput | $Enums.GroupRole
   whatsappId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1056,6 +1155,9 @@ export type UserCreateWithoutPasswordResetTokenInput = {
   password: string
   phone?: string | null
   avatar?: string | null
+  utmSource?: string | null
+  utmMedium?: string | null
+  utmCampaign?: string | null
   role?: $Enums.GroupRole
   whatsappId?: string | null
   telegramId?: string | null
@@ -1079,6 +1181,9 @@ export type UserUncheckedCreateWithoutPasswordResetTokenInput = {
   password: string
   phone?: string | null
   avatar?: string | null
+  utmSource?: string | null
+  utmMedium?: string | null
+  utmCampaign?: string | null
   groupId?: string | null
   role?: $Enums.GroupRole
   whatsappId?: string | null
@@ -1118,6 +1223,9 @@ export type UserUpdateWithoutPasswordResetTokenInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmMedium?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmCampaign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumGroupRoleFieldUpdateOperationsInput | $Enums.GroupRole
   whatsappId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telegramId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1141,6 +1249,9 @@ export type UserUncheckedUpdateWithoutPasswordResetTokenInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmMedium?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmCampaign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   groupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumGroupRoleFieldUpdateOperationsInput | $Enums.GroupRole
   whatsappId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1164,6 +1275,9 @@ export type UserCreateWithoutEmailVerificationTokenInput = {
   password: string
   phone?: string | null
   avatar?: string | null
+  utmSource?: string | null
+  utmMedium?: string | null
+  utmCampaign?: string | null
   role?: $Enums.GroupRole
   whatsappId?: string | null
   telegramId?: string | null
@@ -1187,6 +1301,9 @@ export type UserUncheckedCreateWithoutEmailVerificationTokenInput = {
   password: string
   phone?: string | null
   avatar?: string | null
+  utmSource?: string | null
+  utmMedium?: string | null
+  utmCampaign?: string | null
   groupId?: string | null
   role?: $Enums.GroupRole
   whatsappId?: string | null
@@ -1226,6 +1343,9 @@ export type UserUpdateWithoutEmailVerificationTokenInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmMedium?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmCampaign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumGroupRoleFieldUpdateOperationsInput | $Enums.GroupRole
   whatsappId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telegramId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1249,6 +1369,9 @@ export type UserUncheckedUpdateWithoutEmailVerificationTokenInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmMedium?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmCampaign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   groupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumGroupRoleFieldUpdateOperationsInput | $Enums.GroupRole
   whatsappId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1272,6 +1395,9 @@ export type UserCreateWithoutBotDraftInput = {
   password: string
   phone?: string | null
   avatar?: string | null
+  utmSource?: string | null
+  utmMedium?: string | null
+  utmCampaign?: string | null
   role?: $Enums.GroupRole
   whatsappId?: string | null
   telegramId?: string | null
@@ -1295,6 +1421,9 @@ export type UserUncheckedCreateWithoutBotDraftInput = {
   password: string
   phone?: string | null
   avatar?: string | null
+  utmSource?: string | null
+  utmMedium?: string | null
+  utmCampaign?: string | null
   groupId?: string | null
   role?: $Enums.GroupRole
   whatsappId?: string | null
@@ -1334,6 +1463,9 @@ export type UserUpdateWithoutBotDraftInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmMedium?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmCampaign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumGroupRoleFieldUpdateOperationsInput | $Enums.GroupRole
   whatsappId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telegramId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1357,6 +1489,9 @@ export type UserUncheckedUpdateWithoutBotDraftInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmMedium?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmCampaign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   groupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumGroupRoleFieldUpdateOperationsInput | $Enums.GroupRole
   whatsappId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1380,6 +1515,9 @@ export type UserCreateWithoutFeedbacksInput = {
   password: string
   phone?: string | null
   avatar?: string | null
+  utmSource?: string | null
+  utmMedium?: string | null
+  utmCampaign?: string | null
   role?: $Enums.GroupRole
   whatsappId?: string | null
   telegramId?: string | null
@@ -1403,6 +1541,9 @@ export type UserUncheckedCreateWithoutFeedbacksInput = {
   password: string
   phone?: string | null
   avatar?: string | null
+  utmSource?: string | null
+  utmMedium?: string | null
+  utmCampaign?: string | null
   groupId?: string | null
   role?: $Enums.GroupRole
   whatsappId?: string | null
@@ -1442,6 +1583,9 @@ export type UserUpdateWithoutFeedbacksInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmMedium?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmCampaign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumGroupRoleFieldUpdateOperationsInput | $Enums.GroupRole
   whatsappId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telegramId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1465,6 +1609,9 @@ export type UserUncheckedUpdateWithoutFeedbacksInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmMedium?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmCampaign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   groupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumGroupRoleFieldUpdateOperationsInput | $Enums.GroupRole
   whatsappId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1488,6 +1635,9 @@ export type UserCreateManyGroupInput = {
   password: string
   phone?: string | null
   avatar?: string | null
+  utmSource?: string | null
+  utmMedium?: string | null
+  utmCampaign?: string | null
   role?: $Enums.GroupRole
   whatsappId?: string | null
   telegramId?: string | null
@@ -1505,6 +1655,9 @@ export type UserUpdateWithoutGroupInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmMedium?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmCampaign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumGroupRoleFieldUpdateOperationsInput | $Enums.GroupRole
   whatsappId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telegramId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1528,6 +1681,9 @@ export type UserUncheckedUpdateWithoutGroupInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmMedium?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmCampaign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumGroupRoleFieldUpdateOperationsInput | $Enums.GroupRole
   whatsappId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telegramId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1551,6 +1707,9 @@ export type UserUncheckedUpdateManyWithoutGroupInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmMedium?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  utmCampaign?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumGroupRoleFieldUpdateOperationsInput | $Enums.GroupRole
   whatsappId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telegramId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1608,6 +1767,9 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   password?: boolean
   phone?: boolean
   avatar?: boolean
+  utmSource?: boolean
+  utmMedium?: boolean
+  utmCampaign?: boolean
   groupId?: boolean
   role?: boolean
   whatsappId?: boolean
@@ -1634,6 +1796,9 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   password?: boolean
   phone?: boolean
   avatar?: boolean
+  utmSource?: boolean
+  utmMedium?: boolean
+  utmCampaign?: boolean
   groupId?: boolean
   role?: boolean
   whatsappId?: boolean
@@ -1653,6 +1818,9 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   password?: boolean
   phone?: boolean
   avatar?: boolean
+  utmSource?: boolean
+  utmMedium?: boolean
+  utmCampaign?: boolean
   groupId?: boolean
   role?: boolean
   whatsappId?: boolean
@@ -1672,6 +1840,9 @@ export type UserSelectScalar = {
   password?: boolean
   phone?: boolean
   avatar?: boolean
+  utmSource?: boolean
+  utmMedium?: boolean
+  utmCampaign?: boolean
   groupId?: boolean
   role?: boolean
   whatsappId?: boolean
@@ -1680,7 +1851,7 @@ export type UserSelectScalar = {
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "emailVerifiedAt" | "pendingEmail" | "login" | "password" | "phone" | "avatar" | "groupId" | "role" | "whatsappId" | "telegramId" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "emailVerifiedAt" | "pendingEmail" | "login" | "password" | "phone" | "avatar" | "utmSource" | "utmMedium" | "utmCampaign" | "groupId" | "role" | "whatsappId" | "telegramId" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   group?: boolean | Prisma.User$groupArgs<ExtArgs>
   botLinkCode?: boolean | Prisma.User$botLinkCodeArgs<ExtArgs>
@@ -1719,6 +1890,9 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     password: string
     phone: string | null
     avatar: string | null
+    utmSource: string | null
+    utmMedium: string | null
+    utmCampaign: string | null
     groupId: string | null
     role: $Enums.GroupRole
     whatsappId: string | null
@@ -2164,6 +2338,9 @@ export interface UserFieldRefs {
   readonly password: Prisma.FieldRef<"User", 'String'>
   readonly phone: Prisma.FieldRef<"User", 'String'>
   readonly avatar: Prisma.FieldRef<"User", 'String'>
+  readonly utmSource: Prisma.FieldRef<"User", 'String'>
+  readonly utmMedium: Prisma.FieldRef<"User", 'String'>
+  readonly utmCampaign: Prisma.FieldRef<"User", 'String'>
   readonly groupId: Prisma.FieldRef<"User", 'String'>
   readonly role: Prisma.FieldRef<"User", 'GroupRole'>
   readonly whatsappId: Prisma.FieldRef<"User", 'String'>

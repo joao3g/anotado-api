@@ -23,6 +23,12 @@ model User {
     phone    String? // Brazilian phone, digits only (10 or 11 digits with area code)
     avatar   String? // Profile photo as "data:image/jpeg;base64,..." (resized to 256x256 by the browser, max 90,000 chars)
 
+	// Where the sign-up came from: utm_source / utm_medium / utm_campaign of the link the person first opened
+	// (saved by the browser up to 30 days). Lowercase [a-z0-9._-], max 100 chars. Null = unknown or direct visit.
+	utmSource   String?
+	utmMedium   String?
+	utmCampaign String?
+
 	group Group? @relation(fields: [groupId], references: [id])
 	groupId String?
 	// Role inside the family. MEMBER when joining with an invite code, ADMIN when creating the family.
