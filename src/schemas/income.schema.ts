@@ -42,4 +42,11 @@ const remove = z.object({
     id: z.string()
 });
 
-export default { create, getById, getByDate, getByUser, getByGroup, totalByRange, update, remove };
+// Copies existing incomes into the month of `date`. onlyIfEmpty: refuse when that month already has any income.
+const duplicate = z.object({
+    ids: z.array(z.string()).min(1).max(200).refine(ids => new Set(ids).size === ids.length, "Repeated id"),
+    date: z.iso.date(),
+    onlyIfEmpty: z.boolean().optional()
+});
+
+export default { duplicate, create, getById, getByDate, getByUser, getByGroup, totalByRange, update, remove };
