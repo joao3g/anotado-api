@@ -30,6 +30,27 @@ const create = async (req: Request, res: Response) => {
     }
 }
 
+const duplicate = async (req: Request, res: Response) => {
+    try {
+        if (!req.user) return res.status(401).json({ message: "Authentication failed!" });
+
+        const parsed = incomeSchema.duplicate.safeParse(req.body);
+
+        if (!parsed.success) return res.status(400).json(z.treeifyError(parsed.error).properties);
+
+        const status = await incomeService.duplicate(req.user.login, parsed.data);
+
+        if (status === "MONTH_NOT_EMPTY") return res.status(409).json({ code: "MONTH_NOT_EMPTY", message: "Este mês já tem entradas." });
+        // Same 404 for "does not exist" and "belongs to another group".
+        if (status === "NOT_FOUND") return res.status(404).json({ message: "Income not found!" });
+
+        return res.sendStatus(201);
+    } catch (error) {
+        console.error("[duplicateIncome]: ", error);
+        return res.status(500).json({ message: "Failed to duplicate income!" })
+    }
+}
+
 const getById = async (req: Request, res: Response) => {
     try {
         if (!req.user) return res.status(401).json({ message: "Authentication failed!" });
@@ -213,4 +234,4 @@ const remove = async (req: Request, res: Response) => {
     }
 }
 
-export default { create, getById, getByMonth, getCarryover, getByGroup, getByUser, totalByRange, update, remove };
+export default { create, duplicate, getById, getByMonth, getCarryover, getByGroup, getByUser, totalByRange, update, remove };

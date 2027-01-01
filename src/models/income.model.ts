@@ -43,6 +43,19 @@ const getByIdInGroup = async (id: string, groupId: string) => {
     });
 }
 
+// Only the group's own incomes come back: ids from another group are left out.
+const getManyByIdInGroup = async (ids: string[], groupId: string) => {
+    return await prisma.income.findMany({
+        where: { id: { in: ids }, groupId },
+        select: { title: true, amount: true }
+    });
+}
+
+// One INSERT: either every row is created or none. `date` must already be day 1.
+const createMany = async (data: Prisma.IncomeCreateManyInput[]) => {
+    return await prisma.income.createMany({ data });
+}
+
 // groupId required: a user id from another group returns an empty list.
 const getByUser = async (userId: string, groupId: string) => {
     return await prisma.income.findMany({
@@ -107,4 +120,4 @@ const remove = async (id: string, groupId: string) => {
     return result.count;
 }
 
-export default { create, getByIdInGroup, getByGroup, getByUser, getByDate, getTotalByRange, getMonthlyTotals, update, remove };
+export default { create, createMany, getManyByIdInGroup, getByIdInGroup, getByGroup, getByUser, getByDate, getTotalByRange, getMonthlyTotals, update, remove };
